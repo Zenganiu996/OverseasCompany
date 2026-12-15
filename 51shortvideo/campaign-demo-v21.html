@@ -162,14 +162,21 @@
 .share-hero .badge{display:inline-block;font-size:10px;letter-spacing:.08em;color:#ffe7b0;border:1px solid #f0d09066;border-radius:999px;padding:2px 9px;margin-bottom:8px}
 .share-hero h2{margin:0 0 4px;font-size:18px;color:#ffe9b0}
 .share-hero p{margin:0;font-size:12px;color:#e5d8b8}
-.share-card{margin:0 12px 10px;padding:12px;border-radius:12px;background:#ffffff0f;border:1px solid #f0d09033}
-.share-top{display:flex;gap:12px;align-items:stretch}
-.share-code{flex:1;min-width:0;text-align:left}
-.share-code .lab{font-size:11px;color:#c9b896}
-.share-code .code{margin:4px 0;font-size:28px;font-weight:800;letter-spacing:.12em;color:var(--gold);line-height:1.1}
-.share-code .tip{font-size:11px;color:#a8bdb2;line-height:1.4}
-.share-qr{width:88px;height:88px;flex:0 0 auto;border-radius:8px;background:#fffdf6;padding:6px;border:1px solid #f0d09088}
-.share-qr svg{width:100%;height:100%;display:block}
+/* 通用邀请分享卡 · 信息示意（UI 另设视觉） */
+.iv-share-card{margin:0 12px 10px;padding:16px 14px;border-radius:12px;background:#fff;color:#1c1c1f;border:1px dashed #c5d0c9;box-shadow:0 6px 18px #0004}
+.iv-share-card .wire{font-size:10px;color:#9a9aa2;letter-spacing:.04em;margin:0 0 10px}
+.iv-share-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.iv-share-logo{width:36px;height:36px;border-radius:8px;background:#24543d;color:#ffe7b0;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.iv-share-app{font-size:15px;font-weight:800;color:#1c1c1f}
+.iv-share-slogan{margin:0 0 14px;font-size:14px;font-weight:650;color:#24352c;line-height:1.4}
+.iv-share-code{margin:0 0 6px;padding:10px 12px;border-radius:8px;background:#f6f5f3;border:1px solid #e4e2de;text-align:center}
+.iv-share-code .lab{font-size:11px;color:#8a8a92}
+.iv-share-code .val{margin-top:4px;font-size:22px;font-weight:800;letter-spacing:.16em;color:#1c1c1f}
+.iv-share-bind{margin:0 0 14px;font-size:12px;color:#5e5e66;text-align:center}
+.iv-share-qrwrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.iv-share-qrwrap .box{width:88px;height:88px;border-radius:8px;background:#fff;border:1px solid #e4e2de;padding:6px}
+.iv-share-qrwrap .box svg{width:100%;height:100%;display:block}
+.iv-share-qrwrap .cap{font-size:11px;color:#8a8a92}
 .invite-col{display:flex;flex-direction:column;align-items:stretch;width:100%}
 .invite-col .btn{width:100%;margin:0}
 .deal-head .link-rec{padding:0;font-size:12px;font-weight:400;color:#9fd0b5;flex:0 0 auto;margin-left:auto}
@@ -890,16 +897,31 @@ function openInviteRecords(){if(!requireLogin())return;modal={type:'inviteRec'};
 function openCoinLog(){modal={type:'coinLog'};renderModal();}
 function shareInviteImg(){toast('已保存邀请海报（演示）');}
 function copyInviteLink(){toast('邀请链接已复制（演示）');}
+function inviteShareCardHtml(opt){
+  opt=opt||{};
+  const slogan=opt.slogan||'不止好看，还有点撩';
+  const code=opt.code||inviteCode();
+  const bind=opt.bind||'注册自动绑定';
+  const qrCap=opt.qrCap||'扫码加入';
+  return '<div class="iv-share-card" data-card="invite-share">'+
+    '<p class="wire">信息示意 · 排版交给 UI</p>'+
+    '<div class="iv-share-row"><div class="iv-share-logo" aria-hidden="true">51</div><div class="iv-share-app">51短视频</div></div>'+
+    '<p class="iv-share-slogan">'+esc(slogan)+'</p>'+
+    '<div class="iv-share-code"><div class="lab">邀请码</div><div class="val">'+esc(code)+'</div></div>'+
+    '<p class="iv-share-bind">'+esc(bind)+'</p>'+
+    '<div class="iv-share-qrwrap"><div class="box">'+fakeQrSvg()+'</div><span class="cap">'+esc(qrCap)+'</span></div>'+
+    '</div>';
+}
 function shareSheetHtml(){
   const skuName=inviteSkuName();
   return '<div class="share-sheet">'+
     '<button type="button" class="x" aria-label="关闭" onclick="closeModal()">×</button>'+
-    '<div class="share-hero"><span class="badge">活动好礼 2</span><h2>我的专属邀请</h2><p>每邀 1 人得 '+esc(skuName)+'，额外 +'+PWA.inviteCoin+' 金币 · 受活动发奖上限约束</p></div>'+
-    '<div class="share-card"><div class="share-top"><div class="share-code"><div class="lab">邀请码</div><div class="code">'+inviteCode()+'</div><div class="tip">也可复制链接分享，注册后自动关联</div></div><div class="share-qr">'+fakeQrSvg()+'</div></div></div>'+
+    '<div class="share-hero"><h2>邀请好友</h2><p>通用邀请分享卡 · 活动奖励另计：'+esc(skuName)+' +'+PWA.inviteCoin+' 金币</p></div>'+
+    inviteShareCardHtml()+
     '<div class="share-steps"><h3>怎么邀 · 3 步</h3><ol>'+
-    '<li>分享邀请链接、邀请码或二维码给好友</li>'+
-    '<li>好友经分享链接注册会自动关联；也可到「我的」补填邀请码（规则跟日常邀请）</li>'+
-    '<li>每成功 1 人到账 <em>'+esc(skuName)+'</em> + <em>'+PWA.inviteCoin+' 金币</em>（达上限则稍后发放）</li>'+
+    '<li>保存下方卡片或复制邀请链接发给好友</li>'+
+    '<li>好友扫码 / 打开链接注册会自动绑定；也可到「我的」补填邀请码</li>'+
+    '<li>绑定成功后按当前活动或日常规则发奖（本 Demo 活动：<em>'+esc(skuName)+'</em> + <em>'+PWA.inviteCoin+' 金币</em>）</li>'+
     '</ol></div>'+
     '<div class="share-acts"><button type="button" class="btn block" style="margin:0" onclick="shareInviteImg()">保存图片分享</button>'+
     '<button type="button" class="btn block ghost" style="margin:0" onclick="copyInviteLink()">复制邀请链接</button></div></div>';

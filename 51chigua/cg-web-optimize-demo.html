@@ -59,7 +59,8 @@
   /* 与站内文章正文同宽 */
   .article, .comm-wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 18px 0 80px; }
   .vp.h5 .article, .vp.h5 .comm-wrap { width: calc(100% - 28px); padding-top: 14px; }
-  .more-wrap { padding: 8px 0 24px; }
+  .feed-foot { margin: 8px 0 8px; }
+  .more-wrap { padding: 8px 0 4px; }
   .more-btn {
     width: 100%; height: 44px; border-radius: 10px; border: 1px solid #3a3a48;
     background: #232433; color: #e8e8ee; font-weight: 650;
@@ -199,6 +200,38 @@
   .cmt-box { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 16px; }
   .cmt-hd { display: flex; align-items: center; margin-bottom: 12px; }
   .cmt-hd b { font-size: 15px; }
+  .detail-url {
+    margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: #1a1a24; border: 1px solid var(--line);
+    font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all;
+  }
+  .detail-url b { color: var(--pink2); font-weight: 650; }
+  .pager {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px;
+    margin: 8px 0 0; padding: 8px 0 0;
+  }
+  .pager button {
+    min-width: 32px; height: 32px; padding: 0 10px; border-radius: 8px;
+    background: var(--bg3); color: var(--text); font-size: 13px; border: 1px solid var(--line);
+  }
+  .pager button.on { background: var(--pink); border-color: var(--pink); color: #fff; font-weight: 650; }
+  .pager button:disabled { opacity: .4; cursor: not-allowed; }
+  .pager .pg-info { font-size: 12px; color: var(--muted); margin: 0 6px; }
+  .scope-box {
+    display: grid; grid-template-columns: repeat(2, minmax(140px, 1fr)); gap: 10px 20px; margin: 8px 0 14px;
+    padding: 12px 14px; border: 1px dashed #d0d0d8; border-radius: 10px; background: #fafafa;
+  }
+  .admin .scope-box label {
+    display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: #333;
+    cursor: pointer; white-space: nowrap; line-height: 1.3;
+  }
+  .admin .scope-box input[type="checkbox"] {
+    width: 16px; height: 16px; flex: none; margin: 0; padding: 0; border-radius: 3px;
+    accent-color: #2563eb;
+  }
+  .admin .av-demo {
+    display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center;
+    font-size: 12px; color: #fff; margin-right: 4px;
+  }
   .cmt { display: grid; grid-template-columns: 36px 1fr auto; gap: 8px 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .cmt .av { width: 36px; height: 36px; }
   .cmt .meta { grid-column: 2; }
@@ -297,7 +330,7 @@
   #pop-app { width: 340px; background: #141418; }
 
   .hist-list { display: flex; flex-direction: column; gap: 4px; }
-  .hist-item { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; text-align: left; }
+  .hist-item { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; text-align: left; width: 100%; background: transparent; border: 0; color: inherit; cursor: pointer; }
   .hist-item:hover { background: #272733; }
   .hist-item .th { width: 64px; height: 40px; border-radius: 6px; background: linear-gradient(135deg, #3b3550, #2a2f45); flex: none; position: relative; }
   .hist-item .th.v::after { content: "▶"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; color: #fff; }
@@ -340,18 +373,22 @@
       <!-- 1 社区 -->
       <section class="sheet on" data-sheet="s1">
         <div class="comm-wrap" id="comm-list">
-          <div class="crumb">需求 1 / 社区精选 · 单页信息流</div>
+          <div class="crumb">需求 1 / 社区精选 · 分页列表</div>
           <div class="sheet-note">
-            <strong>看点：</strong>单路径信息流；总展示上限默认 30（取最新）；单次加载条数后台可配。点卡片进详情（Demo 暂同路径展开）；互动 / 视频弹下载窗；底栏「查看更多精彩社区内容」→ 下载弹窗。翻页/瀑布流、详情是否独立 URL 待与 Su / SEO 确认。
+            <strong>看点：</strong>单信息流分页（与整站分页一致）；总上限默认 30、每页条数可配；点卡片进独立详情路径；末页「查看更多精彩社区内容」→ 下载弹窗；头像素材池随机。
           </div>
           <div id="feed-list"></div>
-          <div class="more-wrap">
-            <button type="button" class="more-btn" id="feed-more" data-dl-guide>查看更多精彩社区内容</button>
+          <div class="feed-foot">
+            <div class="more-wrap" id="feed-more-wrap" hidden>
+              <button type="button" class="more-btn" id="feed-more" data-dl-guide>查看更多精彩社区内容</button>
+            </div>
+            <div class="pager" id="feed-pager"></div>
           </div>
         </div>
 
         <div class="comm-wrap" id="comm-detail" hidden>
           <button type="button" class="comm-back" id="comm-back">‹ 返回社区</button>
+          <div class="detail-url">独立详情路径（示意）：<b id="detail-path">/community/post/—</b></div>
           <div id="detail-main"></div>
           <div class="cmt-box">
             <div class="cmt-hd">
@@ -376,7 +413,7 @@
         <main class="article">
           <div class="crumb">需求 2 / 悬浮快捷入口与留存</div>
           <div class="sheet-note">
-            <strong>看点：</strong>下载 APP、浏览记录固定；中间 3 个入口后台可配（图标/名称/链接/顺序）；返回顶部固定。浏览记录浮窗内展示最近 30 分钟、最多 10 条，不跳二级。下载走独立渠道链接。
+            <strong>看点：</strong>下载 APP、浏览记录固定；中间 1～3 个入口可配；返回顶部固定。浏览记录 30 分钟 / 最多 10 条，点击进对应详情。下载走独立渠道链接；展示页面范围见后台示意。
           </div>
           <h1>文章标题占位：本周热点事件进展汇总（Demo）</h1>
           <div class="a-meta"><span>瓜小哥</span><span>2026-12-15</span><span>今日吃瓜</span><span>1,280 浏览</span></div>
@@ -393,7 +430,18 @@
           <div class="crumb" style="color:#8a8a93">需求 3 / Web 管理后台 · 悬浮侧栏</div>
           <div class="panel">
             <h2>悬浮侧栏配置</h2>
-            <p class="sub">固定项：下载 APP、浏览记录、返回顶部。中间 3 个入口可配图标、名称、跳转链接与顺序。此处渠道仅用于悬浮「下载 APP」，与社区下载弹窗渠道分开统计。</p>
+            <p class="sub">固定项：下载 APP、浏览记录、返回顶部。中间入口启用 1～3 个。展示页面范围为示意勾选，具体批量交互由研发落地。渠道仅用于悬浮「下载 APP」。</p>
+            <div style="margin-bottom:12px">
+              <label>展示页面范围（示意 · 交互由研发定）</label>
+              <div class="scope-box" id="cfg-scope">
+                <label><input type="checkbox" data-scope="home" checked /> 首页</label>
+                <label><input type="checkbox" data-scope="article" checked /> 文章详情</label>
+                <label><input type="checkbox" data-scope="community" checked /> 社区精选</label>
+                <label><input type="checkbox" data-scope="topic" /> 专题页</label>
+                <label><input type="checkbox" data-scope="search" /> 搜索结果</label>
+                <label><input type="checkbox" data-scope="wish" /> 心愿墙</label>
+              </div>
+            </div>
             <div style="margin-bottom:12px">
               <label>悬浮下载渠道链接（独立统计）</label>
               <input id="cfg-dl-url" type="text" value="https://51cg1.com/app.html?ch=web_float" />
@@ -412,14 +460,14 @@
           <div class="crumb" style="color:#8a8a93">需求 4 / Web 管理后台 · 社区帖子</div>
           <div class="panel">
             <h2>社区配置</h2>
-            <p class="sub">总展示上限 / 单次加载见下。社区页互动、底栏「查看更多」弹出的下载引导，使用本页「社区下载弹窗渠道链接」，与悬浮侧栏下载渠道分开配置、分开统计。</p>
+            <p class="sub">总展示上限 / 每页条数见下。社区互动与末页「查看更多」弹窗走「社区下载弹窗渠道链接」，与悬浮渠道分开统计。</p>
             <div class="row">
               <div>
                 <label>总展示上限（取最新，默认 30）</label>
                 <input id="cfg-page-size" type="number" min="1" max="100" value="30" />
               </div>
               <div>
-                <label>单次加载条数（续载兜底，可配）</label>
+                <label>每页条数（分页，默认 10）</label>
                 <input id="cfg-batch-size" type="number" min="1" max="50" value="10" />
               </div>
             </div>
@@ -523,7 +571,7 @@
         <h3 id="post-dlg-title">新增帖子</h3>
         <button type="button" class="dlg-x" id="post-dlg-x" aria-label="关闭">✕</button>
       </div>
-      <p class="sub">视频独立上传封面图并填写时长；图片另选。合计最多 3 个媒体，视频封面排在图片左侧。Web 不播真实视频。</p>
+      <p class="sub">图片与视频封面均填写链接；有视频封面时填时长。合计最多 3 个媒体，视频封面排在图片左侧。</p>
       <input type="hidden" id="post-edit-id" value="" />
       <div class="row">
         <div>
@@ -555,22 +603,21 @@
         <button type="button" class="btn" id="cmt-add" style="margin-top:6px">添加一级评论</button>
         <p class="sub" style="margin:6px 0 0">可添加一级评论；每条一级下可「添加回复」配置二级评论。前台评论数 = 一级与二级合计。</p>
       </div>
-      <label>视频封面（可选，独立上传）</label>
-      <div class="video-box">
-        <label class="pick" id="post-video-pick" style="width:88px;height:72px;margin:0">未上传<br>点击上传</label>
+      <div class="row">
         <div>
-          <label>时长</label>
-          <input id="post-video-dur" type="text" placeholder="如 00:42" value="00:42" />
-          <p class="sub" style="margin:6px 0 0">只传图片作封面；有封面时时长必填。</p>
+          <label>视频封面链接（可选）</label>
+          <input id="post-video-url" type="text" placeholder="https://.../cover.jpg" value="" />
+        </div>
+        <div>
+          <label>视频时长（有封面链接时必填）</label>
+          <input id="post-video-dur" type="text" placeholder="如 00:42" value="" />
         </div>
       </div>
       <div style="margin-bottom:10px">
-        <label>图片（有视频时最多 2 张，无视频时最多 3 张）</label>
-        <div class="media-pick" id="post-imgs">
-          <label class="pick" data-img="0">图1<br>空</label>
-          <label class="pick" data-img="1">图2<br>空</label>
-          <label class="pick" data-img="2">图3<br>空</label>
-        </div>
+        <label>图片链接（有视频时最多 2 张，无视频时最多 3 张；空行忽略）</label>
+        <input id="post-img-0" type="text" placeholder="图片 1 链接" style="margin-bottom:6px" />
+        <input id="post-img-1" type="text" placeholder="图片 2 链接" style="margin-bottom:6px" />
+        <input id="post-img-2" type="text" placeholder="图片 3 链接" />
       </div>
       <div class="btn-row">
         <button type="button" class="btn primary" id="post-save">保存帖子</button>
@@ -597,28 +644,43 @@
     toastTimer = setTimeout(() => { el.hidden = true; }, 1800);
   }
 
-  let pageSize = 30;
-  let batchSize = 10;
+  let totalLimit = 30;
+  let perPage = 10;
+  let currentPage = 1;
   let dlChannel = "https://51cg1.com/app.html?ch=web_float";
   let guideDlChannel = "https://51cg1.com/app.html?ch=web_community";
+  const AVATAR_POOL = [
+    { bg: "#e85d75", t: "瓜" }, { bg: "#5b8def", t: "夜" }, { bg: "#3cb371", t: "岸" },
+    { bg: "#c9a227", t: "风" }, { bg: "#8b7cf6", t: "岛" }, { bg: "#de6b3d", t: "镜" }
+  ];
+  function avatarHtml(seed) {
+    const a = AVATAR_POOL[Math.abs(Number(seed) || 0) % AVATAR_POOL.length];
+    return '<div class="av" style="background:' + a.bg + ";display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff\">" + a.t + "</div>";
+  }
   let slots = [
-    { icon: "★", name: "求瓜心愿墙", url: "/wish", order: 1 },
-    { icon: "🔗", name: "永久地址", url: "/home-road", order: 2 },
-    { icon: "🎁", name: "福利专题", url: "/topic/welfare", order: 3 }
+    { on: true, icon: "★", name: "求瓜心愿墙", url: "/wish", order: 1 },
+    { on: true, icon: "🔗", name: "永久地址", url: "/home-road", order: 2 },
+    { on: false, icon: "🎁", name: "福利专题", url: "/topic/welfare", order: 3 }
   ];
   let posts = [
-    { id: 1, title: "沿着江岸走一走，收集城市里的温柔瞬间", author: "城市漫游者", body: "下班后换条路回家，才发现熟悉的城市还有这么多值得停留的地方。", video: { dur: "00:42" }, images: 2, likes: "94", views: "2.9千", tm: "11月25日 18:20", cmtList: [{ name: "晚风来信", text: "内容很不错，收藏了。", replies: [{ name: "城市漫游者", text: "谢谢支持～" }] }, { name: "小岛日记", text: "求更多更新～", replies: [] }] },
-    { id: 2, title: "社区内容占位：纯图两张", author: "夜色信使", body: "无视频时仅横排图片；媒体可为空。", video: null, images: 2, likes: "28", views: "1.2千", tm: "11月24日 21:08", cmtList: [{ name: "路人甲", text: "图很好看。", replies: [{ name: "夜色信使", text: "下一组更精彩。" }] }] },
-    { id: 3, title: "下班路过的街角，随手拍了一段", author: "镜头里的风", body: "视频位只是封面图，前端画成播放样式。", video: { dur: "01:18" }, images: 1, likes: "156", views: "5.1千", tm: "11月23日 16:40", cmtList: [{ name: "街拍迷", text: "光影不错。", replies: [] }] },
-    { id: 4, title: "纯文字帖占位：可以没有媒体", author: "文字党", body: "媒体区 0 个时不展示格子。", video: null, images: 0, likes: "9", views: "360", tm: "11月22日 09:12", cmtList: [] }
+    { id: 1, title: "沿着江岸走一走，收集城市里的温柔瞬间", author: "城市漫游者", body: "下班后换条路回家，才发现熟悉的城市还有这么多值得停留的地方。", video: { url: "https://cdn.example/cover1.jpg", dur: "00:42" }, images: ["https://cdn.example/a1.jpg", "https://cdn.example/a2.jpg"], likes: "94", views: "2.9千", tm: "11月25日 18:20", cmtList: [{ name: "晚风来信", text: "内容很不错，收藏了。", replies: [{ name: "城市漫游者", text: "谢谢支持～" }] }, { name: "小岛日记", text: "求更多更新～", replies: [] }] },
+    { id: 2, title: "社区内容占位：纯图两张", author: "夜色信使", body: "无视频时仅横排图片；媒体可为空。", video: null, images: ["https://cdn.example/b1.jpg", "https://cdn.example/b2.jpg"], likes: "28", views: "1.2千", tm: "11月24日 21:08", cmtList: [{ name: "路人甲", text: "图很好看。", replies: [{ name: "夜色信使", text: "下一组更精彩。" }] }] },
+    { id: 3, title: "下班路过的街角，随手拍了一段", author: "镜头里的风", body: "视频位只是封面图，前端画成播放样式。", video: { url: "https://cdn.example/cover3.jpg", dur: "01:18" }, images: ["https://cdn.example/c1.jpg"], likes: "156", views: "5.1千", tm: "11月23日 16:40", cmtList: [{ name: "街拍迷", text: "光影不错。", replies: [] }] },
+    { id: 4, title: "纯文字帖占位：可以没有媒体", author: "文字党", body: "媒体区 0 个时不展示格子。", video: null, images: [], likes: "9", views: "360", tm: "11月22日 09:12", cmtList: [] },
+    { id: 5, title: "雨后的天桥，适合慢慢走", author: "慢行记", body: "分页示意用帖 · 第 5 条。", video: null, images: ["https://cdn.example/d1.jpg"], likes: "41", views: "880", tm: "11月21日 19:05", cmtList: [] },
+    { id: 6, title: "咖啡馆角落的一小时", author: "小憩片刻", body: "分页示意用帖 · 第 6 条。", video: { url: "https://cdn.example/cover6.jpg", dur: "00:28" }, images: [], likes: "63", views: "1.5千", tm: "11月20日 14:22", cmtList: [] },
+    { id: 7, title: "夜里的便利店灯牌", author: "霓虹笔记", body: "分页示意用帖 · 第 7 条。", video: null, images: ["https://cdn.example/e1.jpg", "https://cdn.example/e2.jpg"], likes: "22", views: "640", tm: "11月19日 22:41", cmtList: [] },
+    { id: 8, title: "周末市集扫货清单", author: "市集达人", body: "分页示意用帖 · 第 8 条。", video: null, images: [], likes: "17", views: "520", tm: "11月18日 11:30", cmtList: [] },
+    { id: 9, title: "通勤路上的耳机歌单", author: "耳边风景", body: "分页示意用帖 · 第 9 条。", video: { url: "https://cdn.example/cover9.jpg", dur: "00:55" }, images: ["https://cdn.example/f1.jpg"], likes: "88", views: "3.2千", tm: "11月17日 08:16", cmtList: [] },
+    { id: 10, title: "阳台绿植一周观察", author: "绿手指", body: "分页示意用帖 · 第 10 条。", video: null, images: ["https://cdn.example/g1.jpg"], likes: "35", views: "910", tm: "11月16日 17:48", cmtList: [] },
+    { id: 11, title: "末页示意：还有更多内容", author: "社区编辑", body: "第 11 条 · 默认每页 10 条时落在第 2 页，用于演示分页与「查看更多」。", video: null, images: [], likes: "12", views: "410", tm: "11月15日 10:02", cmtList: [] },
+    { id: 12, title: "末页示意：继续往下翻", author: "社区编辑", body: "第 12 条 · 与上条同页，末页底栏顺序为「查看更多」在上、分页器在下。", video: null, images: ["https://cdn.example/h1.jpg"], likes: "8", views: "290", tm: "11月14日 15:33", cmtList: [] }
   ];
-  let videoOn = false;
-  let imgDraft = [false, false, false];
   let cmtDraft = [];
   let hist = [
-    { t: "文章标题占位：本周热点事件进展汇总", tm: "刚刚", v: true },
-    { t: "社区帖：沿着江岸走一走", tm: "12 分钟前", v: false },
-    { t: "文章标题占位：官方公告与地址说明", tm: "8 分钟前", v: false }
+    { t: "社区帖：沿着江岸走一走", tm: "刚刚", postId: 1 },
+    { t: "社区帖：社区内容占位：纯图两张", tm: "12 分钟前", postId: 2 },
+    { t: "社区帖：下班路过的街角", tm: "8 分钟前", postId: 3 }
   ].slice(0, 10);
 
   const guideDlg = document.getElementById("guide-dlg");
@@ -646,27 +708,30 @@
   document.getElementById("guide-dl").addEventListener("click", () => startDownload("社区弹窗", guideDlChannel));
 
   function mediaCount(p) {
-    return (p.video ? 1 : 0) + (p.images || 0);
+    const imgs = Array.isArray(p.images) ? p.images.filter(Boolean).length : (p.images || 0);
+    return (p.video && p.video.url ? 1 : 0) + imgs;
   }
   function mediaHtml(p) {
-    const n = mediaCount(p);
+    const imgs = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
+    const n = (p.video && p.video.url ? 1 : 0) + imgs.length;
     if (!n) return "";
     let cells = "";
-    if (p.video) {
+    if (p.video && p.video.url) {
       cells += '<button type="button" class="ph video" data-video-guide aria-label="播放"><span class="play">▶</span><span class="dur">' + (p.video.dur || "00:00") + "</span></button>";
     }
-    for (let i = 0; i < (p.images || 0); i++) cells += '<div class="ph" data-zoom>图</div>';
+    imgs.forEach(() => { cells += '<div class="ph" data-zoom>图</div>'; });
     return '<div class="post-imgs count-' + Math.min(n, 3) + '">' + cells + "</div>";
   }
   function mediaLabel(p) {
     const parts = [];
-    if (p.video) parts.push("视频封面 " + (p.video.dur || ""));
-    if (p.images) parts.push("图×" + p.images);
+    if (p.video && p.video.url) parts.push("视频封面 " + (p.video.dur || ""));
+    const n = Array.isArray(p.images) ? p.images.filter(Boolean).length : 0;
+    if (n) parts.push("图×" + n);
     return parts.length ? parts.join(" / ") : "无媒体";
   }
   function postCard(p) {
     return '<article class="post" data-open-detail data-id="' + p.id + '">' +
-      '<div class="post-hd"><div class="av"></div><div class="post-user"><div class="n">' + p.author + ' <span class="lv">LV.1</span></div><div class="tm">' + p.tm + '</div></div>' +
+      '<div class="post-hd">' + avatarHtml(p.id) + '<div class="post-user"><div class="n">' + p.author + ' <span class="lv">LV.1</span></div><div class="tm">' + p.tm + '</div></div>' +
       '<button type="button" class="btn-follow" data-dl-guide>＋关注</button></div>' +
       '<h3 class="post-title">' + p.title + "</h3>" +
       '<p class="post-body">' + p.body + "</p>" +
@@ -675,19 +740,40 @@
       '<button type="button" class="act" data-open-detail>💬 ' + countCmts(p.cmtList) + "</button>" +
       '<span class="act">👁 ' + p.views + "</span></div></article>";
   }
+  function paintPager(pages, hasItems) {
+    const box = document.getElementById("feed-pager");
+    if (!box) return;
+    if (!hasItems || pages < 1) { box.innerHTML = ""; return; }
+    let html = '<button type="button" data-pg="prev"' + (currentPage <= 1 ? " disabled" : "") + ">上一页</button>";
+    for (let i = 1; i <= pages; i++) {
+      html += '<button type="button" data-pg="' + i + '" class="' + (i === currentPage ? "on" : "") + '">' + i + "</button>";
+    }
+    html += '<button type="button" data-pg="next"' + (currentPage >= pages ? " disabled" : "") + ">下一页</button>";
+    html += '<span class="pg-info">示意路径 page=' + currentPage + "</span>";
+    box.innerHTML = html;
+  }
   function paintFeed() {
-    const list = posts.slice(0, pageSize);
+    const all = posts.slice(0, totalLimit);
+    const pages = Math.max(1, Math.ceil(all.length / perPage) || 1);
+    if (currentPage > pages) currentPage = pages;
+    const start = (currentPage - 1) * perPage;
+    const list = all.slice(start, start + perPage);
     document.getElementById("feed-list").innerHTML = list.map(postCard).join("") || '<div class="hist-empty">暂无社区内容</div>';
+    paintPager(pages, !!all.length);
+    const moreWrap = document.getElementById("feed-more-wrap");
+    if (moreWrap) moreWrap.hidden = !(all.length && currentPage >= pages);
   }
   function openDetail(id) {
-    const p = posts.find((x) => x.id === id) || posts[0];
-    if (!p) return;
+    const p = posts.find((x) => String(x.id) === String(id));
+    if (!p) { toast("内容不存在或已删除"); return; }
+    document.getElementById("detail-path").textContent = "/community/post/" + p.id;
     document.getElementById("detail-main").innerHTML =
-      '<div class="post-hd"><div class="av"></div><div class="post-user"><div class="n">' + p.author + ' <span class="lv">LV.1</span></div><div class="tm">' + p.tm + '</div></div>' +
+      '<div class="post-hd">' + avatarHtml(p.id) + '<div class="post-user"><div class="n">' + p.author + ' <span class="lv">LV.1</span></div><div class="tm">' + p.tm + '</div></div>' +
       '<button type="button" class="btn-follow" data-dl-guide>＋关注</button></div>' +
       '<h3 class="post-title">' + p.title + "</h3>" +
-      '<p class="post-body">' + p.body + " 详情相对列表仅多评论区；评论只读，发评等引导下载。</p>" +
+      '<p class="post-body">' + p.body + "</p>" +
       mediaHtml(p);
+    pushHist(p);
     const list = p.cmtList || [];
     document.getElementById("cmt-count").textContent = String(countCmts(list));
     document.getElementById("cmt-list").innerHTML = list.length
@@ -698,7 +784,7 @@
             "<div><b>" + r.name + "</b> " + r.text + "</div>"
           ).join("") + "</div>"
           : "";
-        return '<div class="cmt"><div class="av"></div><div class="meta"><span class="n">' + c.name + ' <span class="lv">LV.1</span></span></div>' +
+        return '<div class="cmt">' + avatarHtml((c.name || "").length + 3) + '<div class="meta"><span class="n">' + c.name + ' <span class="lv">LV.1</span></span></div>' +
           '<button type="button" class="like" data-dl-guide>👍</button><div class="txt">' + c.text + "</div>" +
           '<div class="sub"><button type="button" data-dl-guide>回复</button></div>' + nest + "</div>";
       }).join("")
@@ -746,15 +832,46 @@
     ["qr", "guide-qr"].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
   })();
 
+  function pushHist(p) {
+    hist = [{ t: p.title, tm: "刚刚", postId: p.id }, ...hist.filter((h) => h.postId !== p.id)].slice(0, 10);
+    paintHist();
+  }
   function paintHist() {
     const list = document.getElementById("hist-list");
     document.getElementById("hist-clear").hidden = !hist.length;
     list.innerHTML = hist.length
-      ? hist.map((h) => '<div class="hist-item"><span class="th' + (h.v ? " v" : "") + '"></span><span><span class="tt">' + h.t + '</span><span class="tm">' + h.tm + "</span></span></div>").join("")
+      ? hist.map((h, i) => '<button type="button" class="hist-item" data-hist="' + i + '" style="width:100%;text-align:left"><span class="th"></span><span><span class="tt">' + h.t + '</span><span class="tm">' + h.tm + "</span></span></button>").join("")
       : '<div class="hist-empty">暂无浏览记录</div>';
   }
   paintHist();
   document.getElementById("hist-clear").addEventListener("click", () => { hist = []; paintHist(); toast("浏览记录已清空"); });
+  document.getElementById("hist-list").addEventListener("click", (e) => {
+    const row = e.target.closest("[data-hist]");
+    if (!row) return;
+    const h = hist[Number(row.dataset.hist)];
+    if (!h || h.postId == null) { toast("内容不存在或已删除"); return; }
+    hidePops();
+    mask.hidden = true;
+    document.querySelectorAll(".req-tab").forEach((t) => t.classList.toggle("on", t.dataset.sheet === "s1"));
+    document.querySelectorAll("section.sheet").forEach((s) => s.classList.toggle("on", s.dataset.sheet === "s1"));
+    openDetail(h.postId);
+  });
+  function goFeedPage(v) {
+    const all = posts.slice(0, totalLimit);
+    const pages = Math.max(1, Math.ceil(all.length / perPage) || 1);
+    if (v === "prev") currentPage = Math.max(1, currentPage - 1);
+    else if (v === "next") currentPage = Math.min(pages, currentPage + 1);
+    else currentPage = Math.max(1, Math.min(pages, Number(v) || 1));
+    paintFeed();
+    scroller.scrollTop = 0;
+  }
+  document.getElementById("comm-list").addEventListener("click", (e) => {
+    const btn = e.target.closest("#feed-pager [data-pg]");
+    if (!btn || btn.hasAttribute("disabled")) return;
+    e.preventDefault();
+    goFeedPage(btn.getAttribute("data-pg"));
+  });
+  window.__cgFeed = { goPage: goFeedPage, paint: paintFeed, get page() { return currentPage; } };
 
   function hidePops() {
     Object.values(pops).forEach((p) => { p.hidden = true; p.classList.remove("open"); });
@@ -796,7 +913,7 @@
   });
 
   function paintSlots() {
-    const sorted = slots.slice().sort((a, b) => a.order - b.order);
+    const sorted = slots.filter((s) => s.on).slice().sort((a, b) => a.order - b.order);
     document.getElementById("fbar-slots").innerHTML = sorted.map((s, i) =>
       '<button type="button" class="fb-item" data-slot="' + i + '"><span style="font-size:16px;line-height:20px">' + s.icon + "</span>" + s.name + "</button>"
     ).join("");
@@ -808,8 +925,10 @@
     });
     const box = document.getElementById("cfg-slots");
     if (box) {
-      box.innerHTML = sorted.map((s, i) =>
-        '<div class="row3" data-si="' + i + '">' +
+      const all = slots.slice().sort((a, b) => a.order - b.order);
+      box.innerHTML = all.map((s, i) =>
+        '<div class="row3" data-si="' + i + '" style="grid-template-columns:56px 72px 1fr 1fr 72px;align-items:end">' +
+        '<div><label>启用</label><input data-f="on" type="checkbox"' + (s.on ? " checked" : "") + ' style="width:auto;height:20px" /></div>' +
         '<div><label>图标</label><input data-f="icon" value="' + s.icon + '" /></div>' +
         '<div><label>名称</label><input data-f="name" value="' + s.name + '" /></div>' +
         '<div><label>跳转链接</label><input data-f="url" value="' + s.url + '" /></div>' +
@@ -824,23 +943,28 @@
   document.getElementById("cfg-save").addEventListener("click", () => {
     dlChannel = document.getElementById("cfg-dl-url").value.trim() || dlChannel;
     const rows = [...document.querySelectorAll("#cfg-slots .row3")];
-    slots = rows.map((row) => ({
+    const next = rows.map((row) => ({
+      on: !!(row.querySelector('[data-f="on"]') && row.querySelector('[data-f="on"]').checked),
       icon: row.querySelector('[data-f="icon"]').value || "☆",
       name: row.querySelector('[data-f="name"]').value || "入口",
       url: row.querySelector('[data-f="url"]').value || "/",
       order: Number(row.querySelector('[data-f="order"]').value) || 1
     }));
+    const onCount = next.filter((s) => s.on).length;
+    if (onCount < 1 || onCount > 3) { toast("请启用 1～3 个中间入口"); return; }
+    slots = next;
     paintSlots();
-    toast("侧栏配置已保存");
+    toast("侧栏配置已保存（含展示范围示意）");
   });
   document.getElementById("cfg-comm-save").addEventListener("click", () => {
-    pageSize = Math.max(1, Math.min(100, Number(document.getElementById("cfg-page-size").value) || 30));
-    batchSize = Math.max(1, Math.min(50, Number(document.getElementById("cfg-batch-size").value) || 10));
-    if (batchSize > pageSize) batchSize = pageSize;
-    document.getElementById("cfg-batch-size").value = batchSize;
+    totalLimit = Math.max(1, Math.min(100, Number(document.getElementById("cfg-page-size").value) || 30));
+    perPage = Math.max(1, Math.min(50, Number(document.getElementById("cfg-batch-size").value) || 10));
+    if (perPage > totalLimit) perPage = totalLimit;
+    document.getElementById("cfg-batch-size").value = perPage;
     guideDlChannel = document.getElementById("cfg-guide-dl-url").value.trim() || guideDlChannel;
+    currentPage = 1;
     paintFeed();
-    toast("已保存：总上限 " + pageSize + " / 单次 " + batchSize + " / 社区下载渠道");
+    toast("已保存：总上限 " + totalLimit + " / 每页 " + perPage + " / 社区下载渠道");
   });
 
   const postDlg = document.getElementById("post-dlg");
@@ -851,22 +975,6 @@
       '</span></td><td><button type="button" class="btn" data-edit="' + p.id + '">编辑</button> ' +
       '<button type="button" class="btn danger" data-del="' + p.id + '">删除</button></td></tr>'
     ).join("") || "<tr><td colspan='3'>暂无帖子</td></tr>";
-  }
-  function syncImgPick() {
-    const maxImg = videoOn ? 2 : 3;
-    document.querySelectorAll("#post-imgs .pick").forEach((el, i) => {
-      el.hidden = i >= maxImg;
-      if (i >= maxImg) imgDraft[i] = false;
-      el.classList.toggle("on", !!imgDraft[i]);
-      el.innerHTML = imgDraft[i] ? ("图" + (i + 1) + "<br>已选") : ("图" + (i + 1) + "<br>空");
-    });
-  }
-  function syncVideoPick() {
-    const el = document.getElementById("post-video-pick");
-    el.classList.toggle("on", videoOn);
-    el.innerHTML = videoOn ? "已上传<br>封面图" : "未上传<br>点击上传";
-    document.getElementById("post-video-dur").disabled = !videoOn;
-    syncImgPick();
   }
   function countCmts(list) {
     return (list || []).reduce((n, c) => n + 1 + ((c.replies && c.replies.length) || 0), 0);
@@ -929,12 +1037,13 @@
     document.getElementById("post-body").value = "";
     document.getElementById("post-likes").value = "0";
     document.getElementById("post-views").value = "0";
-    document.getElementById("post-video-dur").value = "00:42";
-    videoOn = false;
-    imgDraft = [false, false, false];
+    document.getElementById("post-video-url").value = "";
+    document.getElementById("post-video-dur").value = "";
+    document.getElementById("post-img-0").value = "";
+    document.getElementById("post-img-1").value = "";
+    document.getElementById("post-img-2").value = "";
     cmtDraft = [];
     paintCmtCfg();
-    syncVideoPick();
   }
   function openPostDlg(mode) {
     document.getElementById("post-dlg-title").textContent = mode === "edit" ? "编辑帖子" : "新增帖子";
@@ -984,26 +1093,17 @@
   });
   document.getElementById("post-dlg-x").addEventListener("click", closePostDlg);
   document.getElementById("post-dlg-cancel").addEventListener("click", closePostDlg);
-  document.getElementById("post-video-pick").addEventListener("click", () => {
-    videoOn = !videoOn;
-    if (!videoOn) document.getElementById("post-video-dur").value = "00:42";
-    syncVideoPick();
-  });
-  document.getElementById("post-imgs").addEventListener("click", (e) => {
-    const pick = e.target.closest(".pick");
-    if (!pick || pick.hidden) return;
-    const i = Number(pick.dataset.img);
-    imgDraft[i] = !imgDraft[i];
-    syncImgPick();
-  });
   document.getElementById("post-save").addEventListener("click", () => {
     const title = document.getElementById("post-title").value.trim();
     const body = document.getElementById("post-body").value.trim();
+    const vUrl = document.getElementById("post-video-url").value.trim();
     const dur = document.getElementById("post-video-dur").value.trim();
     if (!title) { toast("请填写标题"); return; }
-    if (videoOn && !dur) { toast("请填写视频时长"); return; }
-    const images = imgDraft.filter(Boolean).length;
-    const video = videoOn ? { dur: dur } : null;
+    if (vUrl && !dur) { toast("请填写视频时长"); return; }
+    const images = [0, 1, 2].map((i) => document.getElementById("post-img-" + i).value.trim()).filter(Boolean);
+    const video = vUrl ? { url: vUrl, dur: dur } : null;
+    const maxImg = video ? 2 : 3;
+    if (images.length > maxImg) { toast(video ? "有视频时图片最多 2 张" : "图片最多 3 张"); return; }
     if (mediaCount({ video, images }) > 3) { toast("媒体最多 3 个"); return; }
     readCmtDraft();
     const cmtList = sanitizeCmtList(cmtDraft);
@@ -1047,17 +1147,18 @@
       document.getElementById("post-body").value = p.body;
       document.getElementById("post-likes").value = p.likes;
       document.getElementById("post-views").value = p.views;
-      videoOn = !!p.video;
-      document.getElementById("post-video-dur").value = (p.video && p.video.dur) || "00:42";
-      imgDraft = [false, false, false];
-      for (let i = 0; i < (p.images || 0); i++) imgDraft[i] = true;
+      document.getElementById("post-video-url").value = (p.video && p.video.url) || "";
+      document.getElementById("post-video-dur").value = (p.video && p.video.dur) || "";
+      const imgs = Array.isArray(p.images) ? p.images : [];
+      document.getElementById("post-img-0").value = imgs[0] || "";
+      document.getElementById("post-img-1").value = imgs[1] || "";
+      document.getElementById("post-img-2").value = imgs[2] || "";
       cmtDraft = (p.cmtList || []).map((c) => ({
         name: c.name,
         text: c.text,
         replies: (c.replies || []).map((r) => ({ name: r.name, text: r.text }))
       }));
       paintCmtCfg();
-      syncVideoPick();
       openPostDlg("edit");
     }
   });
@@ -1095,7 +1196,6 @@
 
   paintFeed();
   paintPostTable();
-  syncVideoPick();
 })();
 </script>
 </body>

@@ -62,12 +62,19 @@
     display: grid; grid-template-columns: minmax(240px, 36%) 1fr; gap: 20px;
     background: #fff; border: 1px solid #e4e2de; border-radius: 12px; padding: 16px; margin: 16px 0;
   }
-  #view-prd .shot-ph {
-    border-radius: 8px; border: 1px dashed #d5d1cb; background: #faf9f7;
-    padding: 18px 14px; color: #5e5e66; font-size: 13px; line-height: 1.55;
+  #view-prd .shots { display: flex; flex-direction: column; gap: 12px; }
+  #view-prd .shots figure { margin: 0; }
+  #view-prd .shots img {
+    width: 100%; height: auto; display: block; border-radius: 8px;
+    border: 1px solid #e4e2de; cursor: zoom-in; background: #111;
   }
-  #view-prd .shot-ph b { display: block; color: #1c1c1f; margin-bottom: 4px; font-weight: 650; }
-  #view-prd figcaption { color: #5e5e66; font-size: 12px; }
+  #view-prd figcaption { color: #5e5e66; font-size: 12px; margin-top: 6px; }
+  #lightbox {
+    display: none; position: fixed; inset: 0; z-index: 20000;
+    background: rgba(0,0,0,.82); align-items: center; justify-content: center; cursor: zoom-out; padding: 24px;
+  }
+  #lightbox.is-open { display: flex; }
+  #lightbox img { max-width: min(96vw, 1100px); max-height: 92vh; object-fit: contain; border-radius: 8px; }
   #view-prd .check td:last-child { white-space: nowrap; width: 72px; text-align: center; }
   #view-prd .prd-del { text-decoration: line-through; color: #8a8a93; }
   @media (max-width: 1100px) {
@@ -107,9 +114,9 @@
     <div class="wrap">
       <h1>51吃瓜网 · Web 优化 PRD</h1>
       <div class="meta">
-        <span>版本 1.4</span>
+        <span>版本 1.5</span>
         <span>2026-12-15</span>
-        <span>状态：待开发评审</span>
+        <span>状态：评审后修订 · 推 UI</span>
         <span>适用端：Web PC / H5</span>
         <span>对照站：51cg1.com</span>
         <span>可点原型见顶栏「可点 Demo」</span>
@@ -118,7 +125,7 @@
       <section id="sec-purpose">
         <h2>版本目的 / 需求背景</h2>
         <p>51吃瓜网 Web 新增社区精选单页用于向 APP 导流，并统一全服悬浮快捷入口以提升下载与 Web 留存。页面以内容展示为主，互动点击统一弹出下载引导；内容与 APP 社区解耦，由 Web 管理后台手工维护。</p>
-        <p>本期范围：社区精选单页信息流（含详情评论区）+ 悬浮侧栏 + Web 管理后台（侧栏配置、帖子上传）。页面加 No Index；正文宽度与站内文章页一致。</p>
+        <p>本期范围：社区精选列表（分页）+ 独立详情页（含评论区）+ 悬浮侧栏 + Web 管理后台（侧栏展示范围与入口配置、社区帖子维护）。正文宽度与站内文章页一致。</p>
       </section>
 
       <section id="sec-matrix">
@@ -129,76 +136,73 @@
           </thead>
           <tbody>
             <tr>
-              <td>CGW-01</td><td>社区</td><td>社区精选单页</td>
-              <td>单路径信息流 + 详情评论区；互动 / 视频弹出下载引导；底栏「查看更多精彩社区内容」同弹窗。</td>
-              <td>No Index；与 APP 社区解耦</td>
+              <td>CGW-01</td><td>社区</td><td>社区精选列表与详情</td>
+              <td>单信息流分页列表 + 独立详情 URL；互动 / 视频弹出下载引导；末页「查看更多精彩社区内容」同弹窗。</td>
+              <td>与 APP 社区解耦</td>
             </tr>
             <tr>
               <td>CGW-02</td><td>留存入口</td><td>悬浮快捷侧栏</td>
-              <td>下载 APP、浏览记录固定；中间 3 入口可配；返回顶部固定；悬浮下载走独立渠道链接。</td>
-              <td>浏览记录 30 分钟 / 最多 10 条</td>
+              <td>下载 APP、浏览记录固定；中间 1～3 入口可配；返回顶部固定；悬浮下载走独立渠道链接。</td>
+              <td>浏览记录 30 分钟 / 最多 10 条，可点进详情</td>
             </tr>
             <tr>
               <td>CGW-03</td><td>后台</td><td>侧栏配置</td>
-              <td>配置悬浮下载渠道链接、3 个入口的图标 / 名称 / 链接 / 顺序。</td>
-              <td>Web 管理后台</td>
+              <td>配置悬浮下载渠道、展示页面范围（示意）、1～3 个入口的图标 / 名称 / 链接 / 顺序。</td>
+              <td>展示范围交互由研发落地</td>
             </tr>
             <tr>
               <td>CGW-04</td><td>后台</td><td>社区帖子与配置</td>
-              <td>总展示上限、单次加载、社区下载弹窗渠道均可配；帖子可填赞/浏览，评论数=评论条数；视频封面+时长。</td>
-              <td>翻页/瀑布流、详情 URL 待 Su/SEO 确认</td>
+              <td>总展示上限、每页条数、社区下载渠道可配；帖子图/封面填链接；赞/浏览可填；一二级评论；头像素材池随机。</td>
+              <td>—</td>
             </tr>
           </tbody>
         </table>
-        <p class="note">已移除：<span class="prd-del">播放器改动 / 分类 Tab / 标签聚合 / 悬浮写死心愿墙与永久地址</span>。</p>
       </section>
 
       <section id="cgw-01">
-        <h2><span class="id">CGW-01</span>社区精选 · 单页信息流</h2>
+        <h2><span class="id">CGW-01</span>社区精选 · 列表与详情</h2>
         <div class="pair">
-          <div>
-            <div class="shot-ph">
-              <b>Demo · Tab「1 社区引流」</b>
-              单信息流、详情评论区、底栏「查看更多精彩社区内容」、下载弹窗。
-            </div>
-            <figcaption>顶栏切「可点 Demo」→「1 社区引流」</figcaption>
+          <div class="shots">
+            <figure>
+              <img src="prd-screens/cgw-01-feed-h5.png" alt="H5 社区精选列表 · 分页信息流" />
+              <figcaption>H5 · 社区精选列表（分页信息流）</figcaption>
+            </figure>
+            <figure>
+              <img src="prd-screens/cgw-01-lastpage-h5.png" alt="H5 末页分页器与查看更多按钮" />
+              <figcaption>H5 · 末页底栏：「查看更多」在上、分页器在下</figcaption>
+            </figure>
+            <figure>
+              <img src="prd-screens/cgw-01-detail-h5.png" alt="H5 独立详情路径与评论区" />
+              <figcaption>H5 · 独立详情路径（示意 /community/post/{id}）+ 评论区</figcaption>
+            </figure>
           </div>
           <div>
             <h3>功能逻辑</h3>
-            <p>社区精选为单页面导流页：只保留社区首页一条路径，内容前端渲染，避免新增大量 URL。页面做 No Index。列表为独立信息流，移除分类 Tab 与标签聚合。正文内容区宽度与站内文章页一致。</p>
-            <p>列表卡片可进详情；详情相对列表仅多评论区（评论只读展示）。关注、点赞、发评、回复、视频封面等入口点击后，弹出下载引导弹窗。内容与 APP 社区解耦，由 Web 管理后台手工上传维护。</p>
-            <p>列表按发布时间取最新内容。总展示上限后台可配，默认 30（总共最多展示最新 30 条）。单次加载条数后台可配，滑到底且未达总上限时按该条数续载。全部展示完后，底部固定按钮「查看更多精彩社区内容」，点击弹出同一下载引导弹窗。</p>
+            <p>社区精选为导流内容页：列表为单信息流，采用与整站一致的分页翻页（非滑到底无限加载）。正文内容区宽度与站内文章页一致。内容与 APP 社区解耦，由 Web 管理后台手工维护。</p>
+            <p>点击卡片标题 / 正文 / 评论数进入独立详情页（独立路由地址）。详情相对列表仅多评论区（评论只读）。关注、点赞、发评、回复、视频封面等入口点击后，弹出下载引导弹窗。</p>
+            <p>列表按发布时间取最新内容。总展示上限后台可配，默认 30；每页条数后台可配（Demo 默认 10），不得超过总上限。列表底部为底栏：末页时先展示「查看更多精彩社区内容」，其下为分页器；点击「查看更多」弹出同一下载引导弹窗。</p>
 
             <h3>业务规则</h3>
             <h4>1. 列表</h4>
             <ul>
               <li>单信息流，无分类切换、无话题标签。</li>
               <li>卡片含：头像、昵称、等级、时间、「＋关注」、标题、正文、媒体区（可选）、赞 / 评 / 浏览数。</li>
+              <li>头像从前台素材池随机选取展示（素材由 UI 提供）。</li>
               <li>赞数、浏览数为运营在后台填写的展示字段；评论数等于后台已配置的一级与二级评论合计；前台只读展示。</li>
-              <li>媒体横排 0～3；视频封面（图片素材）在左、图片在右；视频封面带播放钮与时长，点击弹出下载引导弹窗；Web 端以封面样式展示。</li>
+              <li>媒体横排 0～3；视频封面在左、图片在右；视频封面带播放钮与时长，点击弹出下载引导弹窗；Web 端以封面样式展示。</li>
               <li>点击「＋关注」或点赞 → 弹出下载引导弹窗。</li>
-              <li>点击评论数或卡片标题 / 正文等 → 进入详情。</li>
+              <li>点击评论数或卡片标题 / 正文等 → 进入独立详情页。</li>
               <li>点击图片 → 灯箱放大。</li>
-              <li>列表取最新内容；总展示上限后台可配，默认 30（即总共最多展示最新 30 条，不是单次加载数）。</li>
-              <li>单次加载条数后台可配（续载兜底，Demo 默认 10），避免总上限较大时一次请求打满；单次加载数不得超过总展示上限。</li>
-              <li>滑到列表底部且未达总展示上限时，按单次加载条数自动请求下一批。</li>
-              <li>全部展示完毕后，底部按钮文案：「查看更多精彩社区内容」→ 弹出下载引导弹窗。</li>
-            </ul>
-            <h4>1.1 加载形态（待与技术 / SEO 确认）</h4>
-            <ul>
-              <li>续载交互最终采用「传统翻页」还是「瀑布流滑到底续载」，上线前与技术、SEO 评审确认后再进验收；产品侧已要求总上限与单次加载两条配置均可后台调整。</li>
+              <li>总展示上限后台可配，默认 30（总共最多展示最新 30 条）。</li>
+              <li>每页条数后台可配，Demo 默认 10；不得超过总展示上限。</li>
+              <li>列表底部为分页器（上一页 / 页码 / 下一页），有内容即展示（仅一页时上一页 / 下一页禁用），样式与整站分页页对齐；路径按页递增（如 page=1、page=2），具体拼法由研发按站内规范落地。</li>
+              <li>仅在末页、分页器上方展示「查看更多精彩社区内容」→ 弹出下载引导弹窗；非末页不展示该按钮。</li>
             </ul>
             <h4>2. 详情</h4>
             <ul>
-              <li>内容同列表，并增加评论区；提供返回列表。</li>
+              <li>详情使用独立路由地址（Demo 示意为独立路径页）；内容同列表，并增加评论区；提供返回列表。</li>
               <li>详情评论由后台配置一级评论，以及挂在一级下的二级回复（昵称 + 文案），只读展示；按配置时间倒序排列；卡片「评论数」= 一级与二级合计。</li>
               <li>「关注」「点赞」「回复」、底栏输入与互动图标 → 弹出下载引导弹窗。</li>
-            </ul>
-            <h4>2.1 详情路由 / URL（待与 Su / SEO 确认）</h4>
-            <ul>
-              <li>候选 A：同路径前端展开（地址栏无新 URL，列表与详情共用当前页）。</li>
-              <li>候选 B：详情独立 URL（可被收录或分享的单独地址）。</li>
-              <li>Demo 暂按候选 A 演示；是否与 SEO 口径一致，上线前与 Su / SEO 确认后再写入验收。</li>
             </ul>
             <h4>3. 下载引导弹窗</h4>
             <ul>
@@ -211,7 +215,7 @@
             <h3>页面交互</h3>
             <ul>
               <li>列表 / 详情的关注、点赞、发评、回复等入口可点，点击后弹出下载引导弹窗。</li>
-              <li>底栏「查看更多精彩社区内容」点击 → 弹出下载引导弹窗。</li>
+              <li>分页器切换页码后刷新当前页列表；切到末页时，分页器上方出现「查看更多精彩社区内容」，点击 → 弹出下载引导弹窗。</li>
               <li>图片灯箱：点遮罩或 Esc 关闭。</li>
             </ul>
 
@@ -223,7 +227,7 @@
             </ul>
 
             <h3>数据流转</h3>
-            <p>列表 / 详情读 Web 管理后台维护的精选帖（按最新排序，受总展示上限约束）；互动仅触发下载弹窗。总展示上限、单次加载条数、社区下载弹窗渠道链接均读后台社区配置。详情是同路径展开还是独立 URL，待与 Su / SEO 确认后由前端落地。</p>
+            <p>列表 / 详情读 Web 管理后台维护的精选帖（按最新排序，受总展示上限与每页条数约束）。互动仅触发下载弹窗。总展示上限、每页条数、社区下载弹窗渠道链接均读后台社区配置。详情走独立路由渲染。</p>
           </div>
         </div>
       </section>
@@ -232,22 +236,27 @@
         <h2><span class="id">CGW-02</span>悬浮快捷侧栏</h2>
         <div class="pair">
           <div>
-            <div class="shot-ph">
-              <b>Demo · Tab「2 悬浮快捷入口」</b>
-              下载 / 浏览记录固定；中间 3 配置位；返回顶部。
+            <div class="shots">
+              <figure>
+                <img src="prd-screens/cgw-02-float.png" alt="PC 悬浮侧栏：下载、浏览记录、1～3 配置位、顶部" />
+                <figcaption>PC · 悬浮侧栏（下载 / 浏览记录 / 1～3 配置位 / 顶部）</figcaption>
+              </figure>
+              <figure>
+                <img src="prd-screens/cgw-02-float-h5.png" alt="H5 悬浮侧栏圆形图标列：下载、浏览记录、配置入口、顶部" />
+                <figcaption>H5 · 右侧圆形图标列（下载 / 浏览记录 / 配置入口 / 顶部）</figcaption>
+              </figure>
             </div>
-            <figcaption>顶栏切「可点 Demo」→「2 悬浮快捷入口」</figcaption>
           </div>
           <div>
             <h3>功能逻辑</h3>
-            <p>全服右侧悬浮栏顺序：下载 APP → 浏览记录 → 可配置入口×3 → 返回顶部。下载与浏览记录、返回顶部为固定项；中间 3 个入口的图标、名称、跳转链接与相互顺序由后台配置。悬浮下载使用独立渠道链接，与社区页下载弹窗渠道分开统计。</p>
+            <p>右侧悬浮栏顺序：下载 APP → 浏览记录 → 可配置入口（1～3 个，按已启用项展示）→ 返回顶部。下载与浏览记录、返回顶部为固定项；中间入口的启用数量、图标、名称、跳转链接与相互顺序由后台配置。是否在当前页展示，由后台「展示页面范围」决定。悬浮下载使用独立渠道链接，与社区页下载弹窗渠道分开统计。H5 侧栏 icon 需保证可识别（UI 重点）。</p>
 
             <h3>业务规则</h3>
             <ul>
               <li>「下载 APP」用品牌 logo 角标；面板文案：主标题「51吃瓜 - 免费带你吃瓜」，卖点「全网首发 · 热门大瓜 · 每日更新 · 福利资源」；PC 扫码，H5 统一「下载 APP」按钮；不分 Android / iOS，均进同一下载落地页。</li>
               <li>悬浮下载跳转使用侧栏后台「悬浮下载渠道链接」（如带 ch 参数），与社区下载弹窗、站内其他入口分开统计。</li>
-              <li>浏览记录仅本机：最近 30 分钟内、最多 10 条；可清空；仅在浮窗内展示，不跳转二级页。</li>
-              <li>3 个配置入口点击后按后台链接跳转。</li>
+              <li>浏览记录仅本机：最近 30 分钟内、最多 10 条；可清空；点击条目进入对应帖子独立详情页。</li>
+              <li>中间配置位启用 1～3 个；未启用的不展示；点击后按后台链接跳转。</li>
               <li>「返回顶部」滚动回当前页顶。</li>
             </ul>
 
@@ -255,7 +264,7 @@
             <ul>
               <li>PC：下载 / 浏览记录悬停展开面板；配置入口点击跳转；顶部回顶。</li>
               <li>H5：下载 / 浏览记录点击底部弹层；点遮罩或「关闭」关弹层。</li>
-              <li>浏览记录条目只展示，不可点进详情。</li>
+              <li>浏览记录条目可点，进入对应详情；目标已删除 → Toast「内容不存在或已删除」。</li>
             </ul>
 
             <h3>异常</h3>
@@ -266,7 +275,7 @@
             </ul>
 
             <h3>数据流转</h3>
-            <p>浏览记录读写本机并按「30 分钟 + 最多 10 条」过滤。侧栏配置与渠道链接读后台。运营浮窗可并存。</p>
+            <p>浏览记录读写本机并按「30 分钟 + 最多 10 条」过滤。侧栏展示范围、入口与渠道链接读后台。运营浮窗可并存。</p>
           </div>
         </div>
       </section>
@@ -274,20 +283,20 @@
       <section id="cgw-03">
         <h2><span class="id">CGW-03</span>后台 · 侧栏与条数配置</h2>
         <div class="pair">
-          <div>
-            <div class="shot-ph">
-              <b>Demo · Tab「3 后台·侧栏配置」</b>
-              渠道链接、3 入口配置。
-            </div>
-            <figcaption>顶栏切「可点 Demo」→「3 后台·侧栏配置」</figcaption>
+          <div class="shots">
+            <figure>
+              <img src="prd-screens/cgw-03-admin-sidebar.png" alt="后台侧栏配置：展示范围、渠道链接、1～3 入口" />
+              <figcaption>Demo · 后台侧栏配置（展示范围示意 / 渠道链接 / 1～3 入口）</figcaption>
+            </figure>
           </div>
           <div>
             <h3>功能逻辑</h3>
-            <p>Web 管理后台提供悬浮侧栏配置：悬浮下载渠道链接、中间 3 个入口的图标 / 名称 / 跳转链接 / 顺序。保存后前台悬浮栏按配置生效。社区条数与社区下载弹窗渠道归社区后台，不在本页。</p>
+            <p>Web 管理后台提供悬浮侧栏配置：展示页面范围、悬浮下载渠道链接、中间 1～3 个入口的启用 / 图标 / 名称 / 跳转链接 / 顺序。保存后前台按配置生效。社区条数与社区下载弹窗渠道归社区后台，不在本页。</p>
             <h3>业务规则</h3>
             <ul>
+              <li>展示页面范围：配置侧栏在哪些页面出现；Demo 以路由勾选示意，具体交互（批量选择、路由树等）由研发按后台规范落地。</li>
               <li>悬浮下载渠道链接必填有效 URL，仅用于悬浮「下载 APP」与该入口统计。</li>
-              <li>3 个入口均可编辑；顺序数字决定展示先后。</li>
+              <li>中间入口可配 1～3 个（启用态）；顺序数字决定展示先后；未启用不展示。</li>
             </ul>
             <h3>页面交互</h3>
             <ul>
@@ -296,9 +305,10 @@
             <h3>异常</h3>
             <ul>
               <li>链接格式非法 → Toast「请填写有效链接」，不保存该项。</li>
+              <li>启用的中间入口数量须为 1～3；否则 Toast「请启用 1～3 个中间入口」，不保存。</li>
             </ul>
             <h3>数据流转</h3>
-            <p>配置写入 Web 管理后台；前台拉取后渲染悬浮栏。</p>
+            <p>配置写入 Web 管理后台；前台按展示范围与入口配置渲染悬浮栏。</p>
           </div>
         </div>
       </section>
@@ -306,23 +316,23 @@
       <section id="cgw-04">
         <h2><span class="id">CGW-04</span>后台 · 社区帖子与配置</h2>
         <div class="pair">
-          <div>
-            <div class="shot-ph">
-              <b>Demo · Tab「4 后台·帖子管理」</b>
-              社区条数配置；列表 + 新增/编辑弹窗；视频独立上传封面+时长。
-            </div>
-            <figcaption>顶栏切「可点 Demo」→「4 后台·帖子管理」</figcaption>
+          <div class="shots">
+            <figure>
+              <img src="prd-screens/cgw-04-admin-posts.png" alt="后台帖子管理：社区配置与帖子列表" />
+              <figcaption>Demo · 后台帖子管理（社区配置 / 列表 / 填链接）</figcaption>
+            </figure>
           </div>
           <div>
             <h3>功能逻辑</h3>
-            <p>Web 管理后台的社区模块含两块：社区配置与帖子列表管理。社区配置含：总展示上限（默认 30）、单次加载条数（Demo 默认 10）、社区下载弹窗渠道链接（与悬浮下载渠道分开，便于独立统计）。新增、编辑帖子均通过弹窗完成。弹窗可填赞数、浏览数（展示用数值），并配置详情评论：可添加一级评论，也可在一级下添加二级回复；评论数由一级与二级合计自动得出。视频为独立上传项：只传封面图并填写时长；图片另行选择。内容与 APP 社区解耦。</p>
+            <p>Web 管理后台的社区模块含两块：社区配置与帖子列表管理。社区配置含：总展示上限（默认 30）、每页条数（Demo 默认 10）、社区下载弹窗渠道链接（与悬浮下载渠道分开，便于独立统计）。新增、编辑帖子均通过弹窗完成。弹窗可填赞数、浏览数，配置一二级评论；图片与视频封面均填写资源链接（视频另填时长）。前台头像从 UI 素材池随机展示。内容与 APP 社区解耦。</p>
             <h3>业务规则</h3>
             <ul>
-              <li>总展示上限可配，默认 30，前台总共最多展示最新对应条数；不是单次加载数。</li>
-              <li>单次加载条数可配，用于滑到底续载时每批请求量；不得超过总展示上限；默认值可先落后台，性能相关再与技术微调。</li>
-              <li>社区下载弹窗渠道链接必填有效 URL；社区页互动 / 底栏「查看更多」弹出的下载引导均走此链接，与悬浮下载渠道分开统计。</li>
+              <li>总展示上限可配，默认 30，前台总共最多展示最新对应条数。</li>
+              <li>每页条数可配，用于分页每页展示量；不得超过总展示上限。</li>
+              <li>社区下载弹窗渠道链接必填有效 URL；社区页互动 / 末页「查看更多」弹出的下载引导均走此链接，与悬浮下载渠道分开统计。</li>
               <li>上述三项归属社区配置，不在侧栏配置页。</li>
-              <li>标题必填；有视频封面时时长必填。</li>
+              <li>标题必填；填写视频封面链接时时长必填。</li>
+              <li>图片、视频封面均通过填写链接配置（与站内填链方式一致）。</li>
               <li>点赞数、浏览数由运营填写，前台卡片只读展示。</li>
               <li>详情评论：可「添加一级评论」；每条一级旁可「添加回复」配置二级评论（昵称、内容）；删除一级时其下二级一并删除。</li>
               <li>前台只读展示一级与嵌套二级，按时间倒序；卡片「评论数」= 一级与二级合计；用户点「回复」弹出下载引导弹窗。</li>
@@ -331,7 +341,7 @@
             </ul>
             <h3>页面交互</h3>
             <ul>
-              <li>「保存社区配置」后前台按总展示上限取最新内容，并记住单次加载条数与社区下载弹窗渠道；Demo Toast 提示已保存。</li>
+              <li>「保存社区配置」后前台按总展示上限与每页条数取数，并记住社区下载弹窗渠道；Demo Toast 提示已保存。</li>
               <li>点「新增帖子」或列表「编辑」打开弹窗；点「取消」、✕ 或 Esc 关闭；编辑类弹窗点遮罩不关闭。</li>
               <li>弹窗内保存后关闭并刷新列表与前台信息流。</li>
               <li>删除需二次确认（上线）；Demo 可直接删并 Toast。</li>
@@ -339,11 +349,11 @@
             <h3>异常</h3>
             <ul>
               <li>标题为空 → Toast「请填写标题」。</li>
-              <li>已上传视频封面但时长为空 → Toast「请填写视频时长」。</li>
-              <li>上传失败 → Toast「上传失败，请稍后重试」。</li>
+              <li>已填视频封面链接但时长为空 → Toast「请填写视频时长」。</li>
+              <li>图片或封面链接格式非法 → Toast「请填写有效链接」。</li>
             </ul>
             <h3>数据流转</h3>
-            <p>社区配置与帖子存 Web 管理后台；前台社区精选页只读拉取。定时更新由运营流程保障。</p>
+            <p>社区配置与帖子存 Web 管理后台；前台社区精选列表与详情只读拉取。运营挑选有正文、质量高的帖子维护。</p>
           </div>
         </div>
       </section>
@@ -355,14 +365,14 @@
             <tr><th>功能ID</th><th>验收标准</th><th>通过</th></tr>
           </thead>
           <tbody>
-            <tr><td>CGW-01</td><td>单路径信息流；按最新取总展示上限（默认 30）；单次加载条数可配并用于续载</td><td>☐</td></tr>
-            <tr><td>CGW-01</td><td>点卡片进详情（多评论区）；互动 / 视频弹出下载引导弹窗；详情 URL 形态以 Su/SEO 确认为准</td><td>☐</td></tr>
-            <tr><td>CGW-01</td><td>展示完毕后底栏「查看更多精彩社区内容」点击弹出下载引导弹窗；弹窗文案侧重社区（非悬浮通用卖点）</td><td>☐</td></tr>
-            <tr><td>CGW-01</td><td>页面 No Index；内容与 APP 社区解耦</td><td>☐</td></tr>
-            <tr><td>CGW-02</td><td>顺序：下载 → 浏览记录 → 3 配置位 → 顶部；悬浮下载走侧栏渠道链接</td><td>☐</td></tr>
-            <tr><td>CGW-02</td><td>浏览记录 30 分钟内最多 10 条，仅浮窗展示、不跳二级</td><td>☐</td></tr>
-            <tr><td>CGW-03</td><td>可配悬浮下载渠道链接、3 入口图标/名称/链接/顺序并生效</td><td>☐</td></tr>
-            <tr><td>CGW-04</td><td>可配总展示上限、单次加载、社区下载弹窗渠道；帖子弹窗可填赞/浏览；可配一级评论与二级回复；评论数=合计；视频封面+时长；可删除</td><td>☐</td></tr>
+            <tr><td>CGW-01</td><td>单信息流分页列表；总展示上限默认 30；每页条数可配；末页展示「查看更多精彩社区内容」</td><td>☐</td></tr>
+            <tr><td>CGW-01</td><td>详情为独立路由；含评论区；互动 / 视频弹出下载引导弹窗</td><td>☐</td></tr>
+            <tr><td>CGW-01</td><td>末页底栏按钮点击弹出社区向下载引导弹窗</td><td>☐</td></tr>
+            <tr><td>CGW-01</td><td>内容与 APP 社区解耦；头像素材池随机展示</td><td>☐</td></tr>
+            <tr><td>CGW-02</td><td>顺序：下载 → 浏览记录 → 1～3 配置位 → 顶部；悬浮下载走侧栏渠道链接</td><td>☐</td></tr>
+            <tr><td>CGW-02</td><td>浏览记录 30 分钟内最多 10 条，点击进入对应详情</td><td>☐</td></tr>
+            <tr><td>CGW-03</td><td>可配展示页面范围（示意）、悬浮下载渠道、1～3 入口并生效</td><td>☐</td></tr>
+            <tr><td>CGW-04</td><td>可配总上限 / 每页条数 / 社区下载渠道；图与封面填链接；赞/浏览与一二级评论；可删除</td><td>☐</td></tr>
             <tr><td>CGW-01 / 04</td><td>社区下载弹窗与悬浮下载使用不同渠道链接，可分开统计</td><td>☐</td></tr>
           </tbody>
         </table>
@@ -373,6 +383,10 @@
 
 <div class="pane" id="view-demo" hidden>
   <iframe title="51吃瓜网 Web 优化 Demo" src="cg-web-optimize-demo.html"></iframe>
+</div>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大">
+  <img alt="" />
 </div>
 
 <script>
@@ -400,6 +414,25 @@
   }
   prd.addEventListener("scroll", syncNav, { passive: true });
   syncNav();
+
+  const lb = document.getElementById("lightbox");
+  const lbImg = lb.querySelector("img");
+  function openLb(src, alt) {
+    lbImg.src = src;
+    lbImg.alt = alt || "";
+    lb.classList.add("is-open");
+  }
+  function closeLb() {
+    lb.classList.remove("is-open");
+    lbImg.removeAttribute("src");
+  }
+  prd.querySelectorAll(".shots img").forEach((img) => {
+    img.addEventListener("click", () => openLb(img.currentSrc || img.src, img.alt));
+  });
+  lb.addEventListener("click", closeLb);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lb.classList.contains("is-open")) closeLb();
+  });
 })();
 </script>
 </body>
