@@ -17,7 +17,6 @@
   button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
   [hidden] { display: none !important; }
 
-  /* 顶栏：需求 Tab + PC/H5 */
   .shell-bar {
     display: flex; align-items: center; gap: 12px; padding: 0 16px;
     height: 56px; background: #fff; border-bottom: 1px solid #e4e2de; color: #1c1c1f;
@@ -40,7 +39,6 @@
   .vp.pc { width: 100%; height: 100%; }
   .vp.h5 { width: 390px; height: min(820px, calc(100vh - 96px)); border-radius: 28px; border: 8px solid #111; box-shadow: 0 18px 50px rgba(0,0,0,.25); }
   .scroller { height: 100%; overflow-y: auto; scrollbar-width: thin; }
-
   .sheet { display: none; }
   .sheet.on { display: block; }
 
@@ -58,8 +56,8 @@
   .site-tools i.h5-only { display: none; }
   .vp.h5 .site-tools i.h5-only { display: grid; }
 
-  .article { width: min(860px, calc(100% - 40px)); margin: 0 auto; padding: 18px 0 80px; }
-  .vp.h5 .article { width: calc(100% - 28px); padding-top: 14px; }
+  .article, .comm-wrap { width: min(860px, calc(100% - 40px)); margin: 0 auto; padding: 18px 0 80px; }
+  .vp.h5 .article, .vp.h5 .comm-wrap { width: calc(100% - 28px); padding-top: 14px; }
   .crumb { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
   .article h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.4; font-weight: 650; }
   .vp.h5 .article h1 { font-size: 18px; }
@@ -71,58 +69,116 @@
     background: #232433; border: 1px solid #34344a; color: #cfcfd8; font-size: 13px; line-height: 1.55;
   }
   .sheet-note strong { color: #fff; font-weight: 650; }
-  .img-block { margin: 0 0 16px; }
-  .img-block .ph { border-radius: 10px; aspect-ratio: 4 / 3; max-width: 520px; background: linear-gradient(135deg, #3b3550, #2a2f45); display: grid; place-items: center; color: #b8b6c8; font-size: 13px; }
-  .img-block figcaption { margin-top: 6px; color: var(--muted); font-size: 12px; }
   .ad-banner { margin: 6px 0 18px; height: 80px; border-radius: 10px; background: linear-gradient(90deg, #2e2a3c, #3a2f3f); position: relative; display: grid; place-items: center; color: #a9a5b8; font-size: 13px; }
   .ad-banner em, .ops-ad em { position: absolute; top: 6px; right: 8px; font-style: normal; font-size: 10px; padding: 1px 6px; border-radius: 4px; background: rgba(0,0,0,.45); color: #ddd; }
   .site-foot { border-top: 1px solid var(--line); padding: 22px 20px 40px; color: var(--muted); font-size: 12px; text-align: center; }
 
-  .player { margin: 0 0 16px; border-radius: 12px; border: 1px solid #3a3b4a; background: #0b0b10; overflow: hidden; position: relative; }
-  .frame { position: relative; width: 100%; background: #000; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-  .media { background: linear-gradient(150deg, #2b3a5c, #3d2a4a); display: grid; place-items: center; color: rgba(255,255,255,.55); font-size: 13px; flex: none; }
-  .v-tag { position: absolute; top: 10px; left: 10px; z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--pink); color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; gap: 4px; align-items: center; }
-  .dur-chip { position: absolute; right: 10px; bottom: 10px; z-index: 3; padding: 2px 7px; border-radius: 6px; background: rgba(0,0,0,.65); font-size: 12px; }
-  .poster-play { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(0,0,0,.25); }
-  .poster-play i { width: 62px; height: 62px; border-radius: 50%; background: rgba(255,255,255,.92); color: #111; display: grid; place-items: center; font-style: normal; font-size: 22px; padding-left: 4px; }
-  .poster-play em { font-style: normal; font-size: 12px; padding: 2px 10px; border-radius: 999px; background: rgba(0,0,0,.55); }
-  .switching { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: rgba(0,0,0,.55); font-size: 13px; }
-  .ctrl { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #15151d; flex-wrap: wrap; position: relative; }
-  .c-prog { order: -1; flex: 1 0 100%; height: 4px; border-radius: 2px; background: #3a3a46; overflow: hidden; }
-  .c-prog i { display: block; height: 100%; width: 0; background: var(--pink); }
-  .c-play { width: 30px; height: 30px; border-radius: 50%; background: var(--bg3); font-size: 12px; }
-  .c-time { font-size: 12px; color: #cfcfd8; font-variant-numeric: tabular-nums; }
-  .c-gap { flex: 1; }
-  .c-btn { height: 30px; padding: 0 10px; border-radius: 6px; background: var(--bg3); font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
-  .c-btn.on { background: var(--pink); }
-  .c-ico { width: 34px; padding: 0; justify-content: center; position: relative; }
-  .c-ico svg { width: 18px; height: 18px; }
-  .c-ico[data-tip]:hover::after {
-    content: attr(data-tip); position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%);
-    white-space: nowrap; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,.85); font-size: 12px;
+  /* 社区 */
+  .comm-tabs { display: flex; gap: 4px; align-items: center; margin-bottom: 14px; overflow-x: auto; }
+  .comm-tabs button { padding: 6px 14px; border-radius: 999px; color: #c9c9d2; font-size: 13px; flex: none; }
+  .comm-tabs button.on { background: var(--pink-dim); color: var(--pink2); font-weight: 650; }
+  .comm-tabs .grid-ico { margin-left: auto; width: 34px; height: 34px; border-radius: 8px; background: var(--bg3); display: grid; place-items: center; color: #bbb; }
+  .post { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .post-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .av { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #5a4a78, #3a4568); flex: none; }
+  .post-user { flex: 1; min-width: 0; }
+  .post-user .n { font-weight: 650; display: inline-flex; align-items: center; gap: 6px; }
+  .lv { font-size: 10px; padding: 1px 5px; border-radius: 4px; background: #2b5cff; color: #fff; font-weight: 700; }
+  .post-user .tm { font-size: 12px; color: var(--muted); }
+  .btn-follow { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--pink); color: var(--pink2); font-size: 12px; flex: none; }
+  .post-title { margin: 0 0 6px; font-size: 16px; font-weight: 650; line-height: 1.4; }
+  .post-body { margin: 0 0 12px; color: #cfcfd8; font-size: 14px; line-height: 1.7; }
+  .post-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .post-imgs:empty { display: none; }
+  .post-imgs .ph {
+    aspect-ratio: 3 / 4; border-radius: 8px; background: linear-gradient(145deg, #4a3a5c, #2a3348);
+    cursor: zoom-in; display: grid; place-items: center; color: rgba(255,255,255,.35); font-size: 12px; position: relative; min-width: 0;
   }
-  .vp.h5 .c-ico[data-tip]:hover::after { display: none; }
-  .line-wrap { position: relative; }
-  .line-menu { position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 6px; border-radius: 10px; background: #22222c; border: 1px solid #343442; display: flex; flex-direction: column; gap: 4px; min-width: 84px; }
-  .line-menu button { height: 32px; border-radius: 6px; background: #2d2d39; font-size: 12px; }
-  .line-menu button.on { background: var(--pink); }
-  .vp.h5 .ctrl { gap: 8px; padding: 8px 10px; }
-  .vp.h5 .c-btn, .vp.h5 .c-play { height: 34px; }
-  .vp.h5 .c-ico { width: 38px; }
-  .vp.h5 .line-menu button { height: 38px; font-size: 13px; }
-  .vp.h5 .c-speed { display: none; }
-  .player.webfs { position: fixed; inset: 0; z-index: 60; margin: 0; border-radius: 0; border: 0; display: flex; flex-direction: column; }
-  .player.webfs .frame, .player:fullscreen .frame { flex: 1; height: auto !important; }
-  .player:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; }
-  .vp.has-webfs .fbar, .vp.has-webfs .ops-ad { display: none; }
+  .post-imgs.count-1 { grid-template-columns: 1fr; max-width: 280px; }
+  .post-imgs.count-2 { grid-template-columns: 1fr 1fr; }
+  .post-imgs .ph.video {
+    cursor: pointer; background: linear-gradient(150deg, #2b3a5c, #3d2a4a); color: rgba(255,255,255,.75);
+  }
+  .post-imgs .ph.video .play {
+    width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.92); color: #111;
+    display: grid; place-items: center; font-size: 16px; padding-left: 2px;
+  }
+  .post-imgs .ph.video .dur { position: absolute; right: 6px; bottom: 6px; padding: 1px 5px; border-radius: 4px; background: rgba(0,0,0,.65); font-size: 10px; color: #fff; }
 
+  .guide-dlg {
+    position: fixed; z-index: 58; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(380px, calc(100% - 40px)); padding: 22px 20px 18px; border-radius: 16px;
+    background: linear-gradient(180deg, #241c28 0%, #1b1b24 42%); border: 1px solid #3a3a48;
+    box-shadow: 0 20px 48px rgba(0,0,0,.5);
+  }
+  .guide-dlg .x {
+    position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; border-radius: 50%;
+    background: #2c2c38; color: #ccc; font-size: 14px;
+  }
+  .guide-dlg .brand {
+    display: flex; gap: 10px; align-items: center; justify-content: center; margin: 2px 0 14px;
+  }
+  .guide-dlg .brand .app-logo { width: 42px; height: 42px; }
+  .guide-dlg .brand .meta { text-align: left; }
+  .guide-dlg .brand .t { font-weight: 700; font-size: 16px; }
+  .guide-dlg .brand .dom-text { font-size: 11px; color: var(--muted); }
+  .guide-dlg .hero { margin: 0 0 10px; text-align: center; font-size: 18px; font-weight: 700; color: #e8c07a; line-height: 1.35; }
+  .guide-dlg .cats { margin: 0 0 14px; text-align: center; font-size: 12px; color: #e8e8ee; line-height: 1.55; }
+  .guide-dlg .qr-box { margin-bottom: 12px; }
+  .guide-dlg .cta { width: 100%; height: 44px; border-radius: 10px; background: var(--pink); font-weight: 650; }
+  .guide-dlg .skip { display: block; width: 100%; margin-top: 8px; padding: 8px 0; color: var(--muted); font-size: 13px; }
+  .guide-dlg .skip:hover { color: #fff; }
+  .guide-dlg .dl-btns { display: none; margin-top: 0; margin-bottom: 4px; }
+  .vp.h5 .guide-dlg { top: auto; bottom: 0; left: 0; right: 0; transform: none; width: 100%; border-radius: 18px 18px 0 0; padding: 20px 16px 28px; }
+  .vp.h5 .guide-dlg .qr-box { display: none; }
+  .vp.h5 .guide-dlg .dl-btns { display: flex; }
+  .vp.h5 .guide-dlg .cta { display: none; }
+  .post-ft { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 13px; }
+  .post-ft .act { display: inline-flex; align-items: center; gap: 5px; }
+  .post-ft .tag { margin-left: auto; color: #5dce8a; }
+  .comm-back { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .comm-back:hover { color: #fff; }
+
+  .cmt-box { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .cmt-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .cmt-hd b { font-size: 15px; }
+  .cmt-sort { display: flex; gap: 12px; font-size: 13px; color: var(--muted); }
+  .cmt-sort button.on { color: var(--pink2); font-weight: 650; }
+  .cmt { display: grid; grid-template-columns: 36px 1fr auto; gap: 8px 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .cmt .av { width: 36px; height: 36px; }
+  .cmt .meta { grid-column: 2; }
+  .cmt .meta .n { font-weight: 650; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+  .cmt .txt { grid-column: 2; color: #dcdce4; font-size: 14px; line-height: 1.6; }
+  .cmt .sub { grid-column: 2; font-size: 12px; color: var(--muted); display: flex; gap: 12px; margin-top: 4px; }
+  .cmt .like { grid-column: 3; grid-row: 1 / span 2; color: var(--muted); font-size: 12px; align-self: start; }
+  .cmt-nest { grid-column: 2 / -1; margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #1a1a24; font-size: 13px; color: #cfcfd8; }
+  .cmt-nest div + div { margin-top: 8px; }
+  .cmt-nest .more { color: var(--muted); margin-top: 8px; }
+  .cmt-bar {
+    position: sticky; bottom: 0; margin-top: 12px; padding: 10px 0 4px;
+    display: flex; align-items: center; gap: 10px; background: linear-gradient(180deg, transparent, var(--bg) 28%);
+  }
+  .cmt-input { flex: 1; height: 40px; border-radius: 999px; background: var(--bg3); color: var(--muted); padding: 0 16px; text-align: left; font-size: 13px; }
+  .cmt-bar .icos { display: flex; gap: 12px; color: var(--muted); font-size: 12px; align-items: center; }
+  .cmt-bar .icos span { display: inline-flex; align-items: center; gap: 4px; }
+
+  /* 灯箱 */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.82);
+    display: grid; place-items: center; cursor: zoom-out;
+  }
+  .lightbox .big {
+    width: min(420px, 86%); aspect-ratio: 3 / 4; border-radius: 12px;
+    background: linear-gradient(145deg, #4a3a5c, #2a3348); display: grid; place-items: center; color: #ddd;
+  }
+
+  /* 悬浮 */
   .ops-ad { position: fixed; right: 16px; bottom: 20px; z-index: 20; width: 120px; height: 170px; border-radius: 12px; background: linear-gradient(160deg, #3c2f52, #2a2438); display: grid; place-items: center; color: #b9b2cc; font-size: 12px; border: 1px solid #423b56; }
   .ops-ad .x { position: absolute; top: -8px; left: -8px; width: 22px; height: 22px; border-radius: 50%; background: #444; font-size: 12px; }
   .vp.h5 .ops-ad { width: 72px; height: 72px; right: 10px; bottom: 16px; font-size: 11px; }
-  .vp:not([data-sheet="s4"]) .ops-ad,
-  .vp:not([data-sheet="s4"]) .fbar,
-  .vp:not([data-sheet="s4"]) .pop,
-  .vp:not([data-sheet="s4"]) .addr { display: none !important; }
+  .vp:not([data-sheet="s2"]) .ops-ad,
+  .vp:not([data-sheet="s2"]) .fbar,
+  .vp:not([data-sheet="s2"]) .pop { display: none !important; }
 
   .fbar { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 30; display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 16px; background: rgba(24,24,32,.92); border: 1px solid #34343f; }
   .fb-item { width: 72px; padding: 8px 2px 6px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #d4d4dc; line-height: 1.25; text-align: center; }
@@ -135,7 +191,7 @@
   .vp.h5 .fb-item svg { width: 17px; height: 17px; }
   .vp.h5 .fb-item.app { border-color: transparent; background: linear-gradient(160deg, var(--pink), #e2367a); }
 
-  .pop { position: fixed; z-index: 40; width: 300px; padding: 16px; border-radius: 14px; background: #1d1d27; border: 1px solid #383846; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+  .pop { position: fixed; z-index: 40; width: 320px; padding: 16px; border-radius: 14px; background: #1d1d27; border: 1px solid #383846; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
   .pop-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .pop-h b { font-size: 15px; }
   .pop-h .act { display: flex; gap: 12px; font-size: 12px; color: var(--muted); }
@@ -145,26 +201,36 @@
   .vp.h5 .pop.open { transform: translateY(0); }
   .vp.h5 .pop .sheet-x { display: inline; }
 
-  .app-head { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
-  .app-logo { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(160deg, var(--pink), #c42a6a); display: grid; place-items: center; font-weight: 800; }
-  .app-head .t { font-weight: 650; }
-  .app-head .s { font-size: 12px; color: var(--muted); }
-  .qr-box { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 12px; background: #262632; margin-bottom: 12px; }
+  .app-head { display: flex; gap: 10px; align-items: center; margin-bottom: 0; }
+  .app-logo {
+    width: 44px; height: 44px; border-radius: 12px; flex: none;
+    background:
+      radial-gradient(120% 90% at 30% 20%, rgba(255,255,255,.28), transparent 55%),
+      linear-gradient(145deg, #ff6b9d 0%, #e2367a 48%, #b91d5c 100%);
+    color: #fff; display: grid; place-items: center;
+    font-weight: 800; line-height: 1; border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 6px 16px rgba(226, 54, 122, .28);
+  }
+  .app-logo .num { font-size: 17px; letter-spacing: -.02em; text-shadow: 0 1px 1px rgba(0,0,0,.18); }
+  .app-logo .dom { display: none; }
+  .app-head .meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .app-head .t { font-weight: 700; font-size: 16px; }
+  .app-head .dom-text { font-size: 11px; color: var(--muted); letter-spacing: .02em; }
+  .pitch { text-align: center; margin: 14px 0 14px; }
+  .pitch .hero { margin: 0 0 10px; font-size: 18px; font-weight: 700; color: #e8c07a; letter-spacing: .02em; line-height: 1.35; }
+  .pitch .cats { margin: 0; font-size: 12px; color: #e8e8ee; line-height: 1.55; }
+  .qr-box { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 12px; background: #262632; margin-bottom: 4px; }
   .qr { width: 112px; height: 112px; padding: 6px; border-radius: 8px; background: #fff; display: grid; grid-template-columns: repeat(25, 1fr); flex: none; }
   .qr span.d { background: #111; }
-  .qr-box .tip { font-size: 12px; color: #c9c9d2; line-height: 1.6; }
-  .qr-box .tip b { display: block; color: #fff; font-size: 14px; margin-bottom: 4px; }
-  .points { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; }
-  .points li { font-size: 12px; color: #d4d4dc; display: flex; gap: 8px; }
-  .points li::before { content: "✓"; color: var(--pink); font-weight: 700; }
-  .plat { display: flex; gap: 8px; margin-bottom: 10px; }
-  .plat span { flex: 1; text-align: center; padding: 6px 0; border-radius: 8px; background: #262632; font-size: 12px; color: #cfcfd8; }
-  .dl-btns { display: none; gap: 10px; margin-bottom: 12px; }
+  .qr-box .tip { font-size: 12px; color: #c9c9d2; line-height: 1.55; }
+  .qr-box .tip b { display: block; color: #e8c07a; font-size: 16px; margin-bottom: 6px; font-weight: 700; }
+  .qr-box .tip span { display: block; color: #e8e8ee; }
+  .dl-btns { display: none; gap: 10px; margin-top: 12px; }
   .dl-btns button { flex: 1; height: 44px; border-radius: 10px; background: var(--pink); font-weight: 650; }
   .dl-btns button + button { background: #2d2d3a; }
   .vp.h5 .dl-btns { display: flex; }
-  .vp.h5 .qr-box, .vp.h5 .plat { display: none; }
-  .install-tip { font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .vp.h5 .qr-box { display: none; }
+  #pop-app { width: 340px; background: #141418; }
 
   .hist-list { display: flex; flex-direction: column; gap: 4px; }
   .hist-item { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; text-align: left; }
@@ -176,27 +242,6 @@
   .hist-empty { padding: 26px 0; text-align: center; color: var(--muted); font-size: 13px; }
 
   .mask { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.6); }
-  .addr { position: fixed; z-index: 56; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 40px)); max-height: calc(100% - 40px); overflow-y: auto; padding: 22px 22px 20px; border-radius: 16px; background: #1b1b24; border: 1px solid #3a3a48; }
-  .addr-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
-  .addr-h h3 { margin: 0; font-size: 20px; color: var(--pink2); }
-  .addr-h .x { width: 30px; height: 30px; border-radius: 50%; background: #2c2c38; flex: none; }
-  .addr-sub { color: var(--muted); font-size: 12px; margin-bottom: 16px; }
-  .addr-group { margin-bottom: 14px; }
-  .addr-group .g { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-  .addr-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #252531; margin-bottom: 6px; }
-  .addr-row .k { font-size: 12px; color: var(--muted); width: 64px; flex: none; }
-  .addr-row .v { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
-  .addr-row .v small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
-  .addr-row button { height: 28px; padding: 0 12px; border-radius: 6px; background: var(--pink-dim); color: var(--pink2); font-size: 12px; flex: none; }
-  .addr-warn { font-size: 12px; color: #ffc46b; margin: 4px 0 14px; }
-  .addr-all { width: 100%; height: 44px; border-radius: 10px; background: var(--pink); font-weight: 650; }
-  .pop-addr .addr-row { padding: 8px 10px; }
-  .pop-addr .addr-row .k { width: 32px; }
-  .pop-addr .addr-all { height: 38px; font-size: 13px; }
-  .vp.h5 .addr { left: 0; right: 0; top: auto; bottom: 0; transform: none; width: 100%; max-height: 85%; border-radius: 18px 18px 0 0; padding: 18px 16px 24px; }
-  .vp.h5 .addr-h h3 { font-size: 17px; }
-  .vp.h5 .addr-row .k { width: 52px; }
-
   .toast { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); z-index: 80; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.95); color: #1c1c1f; font-size: 13px; white-space: nowrap; }
 </style>
 </head>
@@ -205,10 +250,8 @@
 <div class="shell-bar">
   <span class="brand">51吃瓜网 · Web 优化 Demo</span>
   <div class="req-tabs" id="req-tabs">
-    <button type="button" class="req-tab on" data-sheet="s1"><b>1</b>播放器高度</button>
-    <button type="button" class="req-tab" data-sheet="s2"><b>2</b>视频可辨识</button>
-    <button type="button" class="req-tab" data-sheet="s3"><b>3</b>网页全屏 / 全屏</button>
-    <button type="button" class="req-tab" data-sheet="s4"><b>4</b>悬浮快捷入口</button>
+    <button type="button" class="req-tab on" data-sheet="s1"><b>1</b>社区引流</button>
+    <button type="button" class="req-tab" data-sheet="s2"><b>2</b>悬浮快捷入口</button>
   </div>
   <div class="device-tabs">
     <button type="button" class="tab on" data-mode="pc">PC</button>
@@ -223,66 +266,162 @@
         <div class="site-top-in">
           <div class="site-tools"><i class="h5-only">☰</i></div>
           <div class="logo"><span>51</span>吃瓜</div>
-          <nav class="site-nav"><b>首页</b><span>今日吃瓜</span><span>热门</span><span>51原创</span><span>官方信息</span><span>精品应用</span></nav>
+          <nav class="site-nav"><b>首页</b><span>今日吃瓜</span><span>热门</span><span>社区</span><span>官方信息</span></nav>
           <div class="site-tools"><i>⌕</i><i class="pc-only">☺</i></div>
         </div>
       </header>
 
-      <!-- 需求1：播放器高度 + 线路 -->
+      <!-- 1 社区 -->
       <section class="sheet on" data-sheet="s1">
-        <main class="article">
-          <div class="crumb">需求 1 / 播放器高度固定</div>
+        <div class="comm-wrap" id="comm-list">
+          <div class="crumb">需求 1 / 社区模块 · APP 引流框架</div>
           <div class="sheet-note">
-            <strong>看点：</strong>PC 播放器框按 16:9 固定高度；竖屏片源框内居中留黑。H5 按片源比例完整展示、不限高度，竖屏竖播。切换线路保留进度。
+            <strong>看点：</strong>媒体横排 0～3 个；视频在左图片在右。点播放 / 关注 / 点赞 / 评论均弹出下载引导弹窗；点图放大。
           </div>
-          <p>横屏片源。切换 PC / H5 对比高度规则；点「线路」切换 1–4。</p>
-          <div class="player" data-ratio="16:9" data-dur="801" data-focus="line"></div>
-          <p>竖屏片源。PC 左右留黑；切到 H5 按 9:16 完整竖播、不限高度。</p>
-          <div class="player" data-ratio="9:16" data-dur="400" data-focus="line"></div>
-        </main>
+          <div class="comm-tabs" id="comm-tabs">
+            <button type="button" class="on" data-tab="hot">最热</button>
+            <button type="button" data-tab="new">最新</button>
+            <button type="button" data-tab="video">视频</button>
+            <button type="button" data-tab="pic">图片</button>
+            <span class="grid-ico" title="布局占位">▦</span>
+          </div>
+          <article class="post" data-open-detail>
+            <div class="post-hd">
+              <div class="av"></div>
+              <div class="post-user"><div class="n">城市漫游者 <span class="lv">LV.1</span></div><div class="tm">11月25日 18:20</div></div>
+              <button type="button" class="btn-follow" data-dl-guide>＋关注</button>
+            </div>
+            <h3 class="post-title">沿着江岸走一走，收集城市里的温柔瞬间</h3>
+            <p class="post-body">下班后换条路回家，才发现熟悉的城市还有这么多值得停留的地方。</p>
+            <div class="post-imgs count-3">
+              <button type="button" class="ph video" data-video-guide aria-label="播放"><span class="play">▶</span><span class="dur">00:42</span></button>
+              <div class="ph" data-zoom>图 1</div>
+              <div class="ph" data-zoom>图 2</div>
+            </div>
+            <div class="post-ft">
+              <button type="button" class="act" data-dl-guide>♡ 94</button>
+              <button type="button" class="act" data-open-detail>💬 13</button>
+              <span class="act">👁 2.9千</span>
+              <span class="tag">#城市慢生活</span>
+            </div>
+          </article>
+          <article class="post" data-open-detail>
+            <div class="post-hd">
+              <div class="av"></div>
+              <div class="post-user"><div class="n">夜色信使 <span class="lv">LV.3</span></div><div class="tm">11月24日 21:08</div></div>
+              <button type="button" class="btn-follow" data-dl-guide>＋关注</button>
+            </div>
+            <h3 class="post-title">社区内容占位：纯图两张</h3>
+            <p class="post-body">无视频时仅横排图片；媒体可为空。</p>
+            <div class="post-imgs count-2">
+              <div class="ph" data-zoom>图 A</div>
+              <div class="ph" data-zoom>图 B</div>
+            </div>
+            <div class="post-ft">
+              <button type="button" class="act" data-dl-guide>♡ 28</button>
+              <button type="button" class="act" data-open-detail>💬 6</button>
+              <span class="act">👁 1.2千</span>
+              <span class="tag">#话题占位</span>
+            </div>
+          </article>
+          <article class="post" data-open-detail>
+            <div class="post-hd">
+              <div class="av"></div>
+              <div class="post-user"><div class="n">镜头里的风 <span class="lv">LV.2</span></div><div class="tm">11月23日 16:40</div></div>
+              <button type="button" class="btn-follow" data-dl-guide>＋关注</button>
+            </div>
+            <h3 class="post-title">下班路过的街角，随手拍了一段</h3>
+            <p class="post-body">横排最多 3 格：视频靠左，图片跟后；点播放弹出社区引流弹窗。</p>
+            <div class="post-imgs count-2">
+              <button type="button" class="ph video" data-video-guide aria-label="播放"><span class="play">▶</span><span class="dur">01:18</span></button>
+              <div class="ph" data-zoom>图 1</div>
+            </div>
+            <div class="post-ft">
+              <button type="button" class="act" data-dl-guide>♡ 156</button>
+              <button type="button" class="act" data-open-detail>💬 22</button>
+              <span class="act">👁 5.1千</span>
+              <span class="tag">#街头瞬间</span>
+            </div>
+          </article>
+          <article class="post" data-open-detail>
+            <div class="post-hd">
+              <div class="av"></div>
+              <div class="post-user"><div class="n">文字党 <span class="lv">LV.1</span></div><div class="tm">11月22日 09:12</div></div>
+              <button type="button" class="btn-follow" data-dl-guide>＋关注</button>
+            </div>
+            <h3 class="post-title">纯文字帖占位：可以没有媒体</h3>
+            <p class="post-body">媒体区 0 个时不展示格子，只显示文字与互动栏。</p>
+            <div class="post-ft">
+              <button type="button" class="act" data-dl-guide>♡ 9</button>
+              <button type="button" class="act" data-open-detail>💬 2</button>
+              <span class="act">👁 360</span>
+              <span class="tag">#碎碎念</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="comm-wrap" id="comm-detail" hidden>
+          <button type="button" class="comm-back" id="comm-back">‹ 返回社区</button>
+          <div class="post-hd">
+            <div class="av"></div>
+            <div class="post-user"><div class="n">城市漫游者 <span class="lv">LV.1</span></div><div class="tm">11月25日 18:20</div></div>
+            <button type="button" class="btn-follow" data-dl-guide>＋关注</button>
+          </div>
+          <h3 class="post-title">沿着江岸走一走，收集城市里的温柔瞬间</h3>
+          <p class="post-body">下班后换条路回家，才发现熟悉的城市还有这么多值得停留的地方。详情页在列表内容基础上增加评论区；Web 不提供真实评论发布。</p>
+          <div class="post-imgs count-3">
+            <button type="button" class="ph video" data-video-guide aria-label="播放"><span class="play">▶</span><span class="dur">00:42</span></button>
+            <div class="ph" data-zoom>图 1</div>
+            <div class="ph" data-zoom>图 2</div>
+          </div>
+          <div class="cmt-box">
+            <div class="cmt-hd">
+              <b>评论留言 13</b>
+              <div class="cmt-sort"><button type="button" class="on">最新</button><button type="button">最热</button></div>
+            </div>
+            <div class="cmt">
+              <div class="av"></div>
+              <div class="meta"><span class="n">晚风来信 <span class="lv">LV.1</span></span></div>
+              <button type="button" class="like" data-dl-guide>👍 2</button>
+              <div class="txt">江边夜景真的适合慢慢走，照片很有氛围。</div>
+              <div class="sub"><span>11月25日</span><button type="button" data-dl-guide>回复</button></div>
+              <div class="cmt-nest">
+                <div>路灯下的猫：同感，周末也想去走走 <button type="button" data-dl-guide>回复</button></div>
+                <div>城市漫游者 回复 @路灯下的猫：推荐从桥头那一段开始 <button type="button" data-dl-guide>回复</button></div>
+                <button type="button" class="more" data-dl-guide>查看全部 81 条回复 ▾</button>
+              </div>
+            </div>
+            <div class="cmt">
+              <div class="av"></div>
+              <div class="meta"><span class="n">小岛日记 <span class="lv">LV.2</span></span></div>
+              <button type="button" class="like" data-dl-guide>👍 1</button>
+              <div class="txt">求拍摄机位～</div>
+              <div class="sub"><span>11月25日</span><button type="button" data-dl-guide>回复</button></div>
+            </div>
+            <div class="cmt-bar">
+              <button type="button" class="cmt-input" data-dl-guide>一起来聊聊你的看法</button>
+              <div class="icos">
+                <button type="button" data-dl-guide>💬 13</button>
+                <button type="button" data-dl-guide>👍 94</button>
+                <button type="button" data-dl-guide>☆</button>
+                <button type="button" data-dl-guide>↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- 需求2：视频可辨识 -->
+      <!-- 2 悬浮 -->
       <section class="sheet" data-sheet="s2">
         <main class="article">
-          <div class="crumb">需求 2 / 视频容器可辨识</div>
+          <div class="crumb">需求 2 / 悬浮快捷入口与留存</div>
           <div class="sheet-note">
-            <strong>看点：</strong>正文配图无外框、无播放标识；视频有外框、「▶ 视频」角标、时长与「播放视频」按钮，降低被当成配图划过。
-          </div>
-          <p>对照：正文配图</p>
-          <figure class="img-block">
-            <div class="ph">配图占位</div>
-            <figcaption>图片：无外框、无播放标识</figcaption>
-          </figure>
-          <p>视频容器（对比上方配图）</p>
-          <div class="player" data-ratio="16:9" data-dur="801" data-focus="mark"></div>
-        </main>
-      </section>
-
-      <!-- 需求3：网页全屏 / 全屏 -->
-      <section class="sheet" data-sheet="s3">
-        <main class="article">
-          <div class="crumb">需求 3 / 网页全屏与全屏分开</div>
-          <div class="sheet-note">
-            <strong>看点：</strong>控制栏右侧两个独立按钮。「网页全屏」铺满当前页面可视区；「全屏」调用系统全屏。再次点击或 Esc 退出，进度保留。
-          </div>
-          <p>分别点右侧两个全屏按钮对比效果。PC 悬停可看到按钮名称。</p>
-          <div class="player" data-ratio="16:9" data-dur="801" data-focus="fs"></div>
-        </main>
-      </section>
-
-      <!-- 需求4：悬浮快捷入口 -->
-      <section class="sheet" data-sheet="s4">
-        <main class="article">
-          <div class="crumb">需求 4 / 悬浮快捷入口与留存</div>
-          <div class="sheet-note">
-            <strong>看点：</strong>右侧功能悬浮栏（下载 APP、浏览记录、求瓜心愿墙、永久地址、顶部）与右下运营广告共存。PC 悬浮展开面板；H5 点击底部弹出。点「求瓜心愿墙」跳转心愿墙页。永久地址也可点开完整弹窗。运营广告可关，关后当次不再出现。
+            <strong>看点：</strong>下载 APP、浏览记录悬停/弹层；求瓜心愿墙、永久地址点击跳转页面；顶部回顶。
           </div>
           <h1>文章标题占位：本周热点事件进展汇总（Demo）</h1>
-          <div class="a-meta"><span>瓜小哥</span><span>2026-12-11</span><span>今日吃瓜</span><span>1,280 浏览</span></div>
-          <p>正文段落占位。请操作右侧悬浮栏：PC 把鼠标移到「下载APP / 浏览记录 / 永久地址」；点「求瓜心愿墙」跳转；H5 直接点圆钮。</p>
+          <div class="a-meta"><span>瓜小哥</span><span>2026-12-14</span><span>今日吃瓜</span><span>1,280 浏览</span></div>
+          <p>请操作右侧悬浮栏。点「求瓜心愿墙」「永久地址」直接跳转对应页面（回家的路）。</p>
           <div class="ad-banner">横幅广告位占位<em>广告</em></div>
-          <p>向下滚动可试「顶部」按钮。右下角运营广告可点 ✕ 关闭，观察 H5 悬浮钮位置变化。</p>
           <div style="height: 420px"></div>
         </main>
         <footer class="site-foot">页脚占位 · 51吃瓜网</footer>
@@ -299,9 +438,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>浏览记录
       </button>
       <button type="button" class="fb-item" data-act="wish">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5L12 14.8 7.5 16.7l.9-5L4.8 8.2l5-.7L12 3z"/></svg>求瓜心愿墙
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5L12 14.8 7.5 16.7l.9-5L4.8 8.2l5-.7L12 3z"/></svg>求瓜心愿墙
       </button>
-      <button type="button" class="fb-item" data-pop="addr">
+      <button type="button" class="fb-item" data-act="addr">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>永久地址
       </button>
       <button type="button" class="fb-item" data-act="top">
@@ -310,26 +449,32 @@
     </div>
 
     <div class="pop" id="pop-app" hidden>
-      <div class="pop-h"><b>下载 51吃瓜 APP</b><div class="act"><button type="button" class="sheet-x" data-close>关闭</button></div></div>
-      <div class="app-head">
-        <div class="app-logo">51</div>
-        <div><div class="t">51吃瓜 APP</div><div class="s">v3.2.0 · 约 46MB · 每日更新</div></div>
+      <div class="pop-h">
+        <div class="app-head" style="margin:0;flex:1">
+          <div class="app-logo"><span class="num">51</span></div>
+          <div class="meta">
+            <div class="t">51吃瓜</div>
+            <div class="dom-text">51cg.app</div>
+          </div>
+        </div>
+        <button type="button" class="sheet-x" data-close>关闭</button>
+      </div>
+      <div class="pitch">
+        <p class="hero">51吃瓜 - 免费带你吃瓜</p>
+        <p class="cats">全网首发 · 热门大瓜 · 每日更新 · 福利资源</p>
       </div>
       <div class="qr-box">
         <div class="qr" id="qr"></div>
-        <div class="tip"><b>手机扫码下载</b>用手机浏览器扫一扫，自动识别 Android / iOS</div>
+        <div class="tip">
+          <b>扫码下载</b>
+          <span>手机扫码</span>
+          <span>立即开启精彩 App</span>
+        </div>
       </div>
       <div class="dl-btns">
         <button type="button" data-dl="Android">下载 Android 版</button>
         <button type="button" data-dl="iOS">下载 iOS 版</button>
       </div>
-      <ul class="points">
-        <li>永久地址自动更新，换域名也不失联</li>
-        <li>视频多线路，播放更流畅</li>
-        <li>APP 专属社区，评论互动更完整</li>
-      </ul>
-      <div class="plat"><span>Android</span><span>iOS</span></div>
-      <div class="install-tip">iOS 安装后如提示「未受信任的开发者」，请前往「设置 › 通用 › VPN 与设备管理」信任后打开。</div>
     </div>
 
     <div class="pop" id="pop-hist" hidden>
@@ -337,40 +482,34 @@
       <div class="hist-list" id="hist-list"></div>
     </div>
 
-    <div class="pop pop-addr" id="pop-addr" hidden>
-      <div class="pop-h"><b>最新地址</b><div class="act"><button type="button" id="addr-more">完整地址 ›</button></div></div>
-      <div class="addr-row"><span class="k">国内</span><span class="v">51cgf36.com</span><button type="button" data-copy="https://51cgf36.com">复制</button></div>
-      <div class="addr-row"><span class="k">海外</span><span class="v">51cg1.com</span><button type="button" data-copy="https://51cg1.com">复制</button></div>
-      <div class="addr-row"><span class="k">永久</span><span class="v">chigua.com</span><button type="button" data-copy="https://chigua.com">复制</button></div>
-      <div class="addr-row"><span class="k">邮箱</span><span class="v">chigua.com@pm.me</span><button type="button" data-copy="chigua.com@pm.me">复制</button></div>
-      <div class="addr-warn">建议收藏或截图保存，谨防仿冒站点</div>
-      <button type="button" class="addr-all" data-copy-all>一键复制全部地址</button>
-    </div>
-
     <div class="mask" id="mask" hidden></div>
-
-    <div class="addr" id="addr" hidden role="dialog" aria-modal="true" aria-label="51吃瓜最新地址">
-      <div class="addr-h">
-        <h3>51吃瓜最新地址</h3>
-        <button type="button" class="x" id="addr-x" aria-label="关闭">✕</button>
+    <div class="guide-dlg" id="guide-dlg" hidden role="dialog" aria-modal="true" aria-labelledby="guide-title">
+      <button type="button" class="x" id="guide-x" aria-label="关闭">✕</button>
+      <div class="brand">
+        <div class="app-logo"><span class="num">51</span></div>
+        <div class="meta">
+          <div class="t">51吃瓜</div>
+          <div class="dom-text">51cg.app</div>
+        </div>
       </div>
-      <div class="addr-sub">与「回家的路」官方发布信息一致，建议截图或复制保存</div>
-      <div class="addr-group">
-        <div class="g">访问地址</div>
-        <div class="addr-row"><span class="k">国内</span><span class="v">https://51cgf36.com</span><button type="button" data-copy="https://51cgf36.com">复制</button></div>
-        <div class="addr-row"><span class="k">海外</span><span class="v">https://51cg1.com</span><button type="button" data-copy="https://51cg1.com">复制</button></div>
-        <div class="addr-row"><span class="k">永久</span><span class="v">https://chigua.com</span><button type="button" data-copy="https://chigua.com">复制</button></div>
+      <p class="hero" id="guide-title">51吃瓜 - 免费带你吃瓜</p>
+      <p class="cats">全网首发 · 热门大瓜 · 每日更新 · 福利资源</p>
+      <div class="qr-box">
+        <div class="qr" id="guide-qr"></div>
+        <div class="tip">
+          <b>扫码下载</b>
+          <span>手机扫码</span>
+          <span>立即开启精彩 App</span>
+        </div>
       </div>
-      <div class="addr-group">
-        <div class="g">联系与支持</div>
-        <div class="addr-row"><span class="k">邮箱</span><span class="v">chigua.com@pm.me<small>发送任意邮件，自动回复最新地址</small></span><button type="button" data-copy="chigua.com@pm.me">复制</button></div>
-        <div class="addr-row"><span class="k">APP</span><span class="v">播放异常可刷新或下载 APP<small>https://51cg1.com/app.html</small></span><button type="button" data-copy="https://51cg1.com/app.html">复制</button></div>
-        <div class="addr-row"><span class="k">交流群</span><span class="v">官方 QQ 群<small>https://51cg1.com/qun.html</small></span><button type="button" data-copy="https://51cg1.com/qun.html">复制</button></div>
+      <div class="dl-btns">
+        <button type="button" data-dl="Android">下载 Android 版</button>
+        <button type="button" data-dl="iOS">下载 iOS 版</button>
       </div>
-      <div class="addr-warn">请认准官方发布信息，谨防仿冒站点</div>
-      <button type="button" class="addr-all" id="addr-all">一键复制全部地址</button>
+      <button type="button" class="cta" id="guide-dl">下载 APP 查看</button>
+      <button type="button" class="skip" id="guide-skip">稍后再说</button>
     </div>
-
+    <div class="lightbox" id="lightbox" hidden><div class="big">图片放大预览（Demo）</div></div>
     <div class="toast" id="toast" hidden></div>
   </div>
 </div>
@@ -380,6 +519,7 @@
   const vp = document.getElementById("vp");
   const scroller = document.getElementById("scroller");
   const mask = document.getElementById("mask");
+  const lightbox = document.getElementById("lightbox");
   const isH5 = () => vp.classList.contains("h5");
 
   let toastTimer = null;
@@ -390,131 +530,64 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { el.hidden = true; }, 1800);
   }
-
-  const fmt = (s) => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-  const ICON_WEBFS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10V9h2M16 14v1h-2"/></svg>';
-  const ICON_FS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-
-  const players = [];
-  function buildPlayer(el) {
-    const [rw, rh] = el.dataset.ratio.split(":").map(Number);
-    const dur = Number(el.dataset.dur);
-    const st = { ratio: rw / rh, dur, t: 0, playing: false, line: 1, timer: null };
-    el.innerHTML =
-      '<div class="frame">' +
-        '<span class="v-tag">▶ 视频</span>' +
-        '<div class="media">片源 ' + rw + ':' + rh + '</div>' +
-        '<button type="button" class="poster-play"><i>▶</i><em>播放视频</em></button>' +
-        '<span class="dur-chip">' + fmt(dur) + '</span>' +
-        '<div class="switching" hidden>线路切换中…</div>' +
-      '</div>' +
-      '<div class="ctrl">' +
-        '<div class="c-prog"><i></i></div>' +
-        '<button type="button" class="c-play" aria-label="播放">▶</button>' +
-        '<span class="c-time">00:00 / ' + fmt(dur) + '</span>' +
-        '<span class="c-gap"></span>' +
-        '<div class="line-wrap"><button type="button" class="c-btn c-line">线路1 ▴</button>' +
-          '<div class="line-menu" hidden>' + [1, 2, 3, 4].map((n) => '<button type="button" data-line="' + n + '"' + (n === 1 ? ' class="on"' : "") + '>线路' + n + '</button>').join("") + '</div></div>' +
-        '<button type="button" class="c-btn c-speed">1.0X</button>' +
-        '<button type="button" class="c-btn c-ico c-webfs" data-tip="网页全屏" aria-label="网页全屏">' + ICON_WEBFS + '</button>' +
-        '<button type="button" class="c-btn c-ico c-fs" data-tip="全屏" aria-label="全屏">' + ICON_FS + '</button>' +
-      '</div>';
-    const $ = (s) => el.querySelector(s);
-    const p = { el, st, frame: $(".frame"), media: $(".media"), poster: $(".poster-play"), durChip: $(".dur-chip"),
-      playBtn: $(".c-play"), time: $(".c-time"), bar: $(".c-prog i"), lineBtn: $(".c-line"), menu: $(".line-menu"),
-      switching: $(".switching"), webfsBtn: $(".c-webfs"), fsBtn: $(".c-fs") };
-
-    function paint() {
-      p.time.textContent = fmt(st.t) + " / " + fmt(st.dur);
-      p.bar.style.width = (st.t / st.dur * 100) + "%";
-      p.playBtn.textContent = st.playing ? "❚❚" : "▶";
-      p.poster.hidden = st.playing || st.t > 0;
-      p.durChip.hidden = st.t > 0;
-      p.media.textContent = st.t > 0 ? "播放中 · 线路" + st.line + " · 片源 " + rw + ":" + rh : "片源 " + rw + ":" + rh;
-    }
-    function toggle() {
-      st.playing = !st.playing;
-      clearInterval(st.timer);
-      if (st.playing) {
-        st.timer = setInterval(() => {
-          st.t = Math.min(st.dur, st.t + 1);
-          if (st.t >= st.dur) { st.playing = false; clearInterval(st.timer); }
-          paint();
-        }, 1000);
-      }
-      paint();
-    }
-    p.poster.addEventListener("click", toggle);
-    p.playBtn.addEventListener("click", toggle);
-    p.lineBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const willOpen = p.menu.hidden;
-      closeLineMenus();
-      p.menu.hidden = !willOpen;
-    });
-    p.menu.addEventListener("click", (e) => {
-      const b = e.target.closest("button[data-line]");
-      if (!b) return;
-      e.stopPropagation();
-      const n = Number(b.dataset.line);
-      p.menu.hidden = true;
-      if (n === st.line) return;
-      st.line = n;
-      p.menu.querySelectorAll("button").forEach((x) => x.classList.toggle("on", Number(x.dataset.line) === n));
-      p.lineBtn.textContent = "线路" + n + " ▴";
-      p.switching.hidden = false;
-      setTimeout(() => { p.switching.hidden = true; paint(); toast("已切换至线路" + n); }, 600);
-    });
-    p.webfsBtn.addEventListener("click", () => setWebfs(p, !el.classList.contains("webfs")));
-    p.fsBtn.addEventListener("click", () => {
-      if (document.fullscreenElement === el) document.exitFullscreen();
-      else if (el.requestFullscreen) el.requestFullscreen().catch(() => toast("当前浏览器不支持全屏"));
-      else toast("当前浏览器不支持全屏");
-    });
-    paint();
-    players.push(p);
+  const guideDlg = document.getElementById("guide-dlg");
+  function openAppGuide() {
+    hidePops();
+    guideDlg.hidden = false;
+    mask.hidden = false;
   }
-
-  function setWebfs(p, on) {
-    p.el.classList.toggle("webfs", on);
-    p.webfsBtn.classList.toggle("on", on);
-    p.webfsBtn.dataset.tip = on ? "退出网页全屏" : "网页全屏";
-    vp.classList.toggle("has-webfs", players.some((x) => x.el.classList.contains("webfs")));
-    requestAnimationFrame(layoutAll);
+  function closeAppGuide() {
+    guideDlg.hidden = true;
+    if ([...Object.values(pops)].every((p) => p.hidden)) mask.hidden = true;
   }
-
-  function layoutPlayer(p) {
-    if (!p.el.offsetParent && !p.el.classList.contains("webfs")) return;
-    const full = p.el.classList.contains("webfs") || document.fullscreenElement === p.el;
-    if (!full) {
-      const w = p.frame.clientWidth;
-      // PC：固定 16:9；H5：按片源比例完整展示，不限高度
-      const h = isH5() ? w / p.st.ratio : w * 9 / 16;
-      p.frame.style.height = h + "px";
-    }
-    const fw = p.frame.clientWidth, fh = p.frame.clientHeight, r = p.st.ratio;
-    let mw = fw, mh = fw / r;
-    if (mh > fh) { mh = fh; mw = fh * r; }
-    p.media.style.width = mw + "px";
-    p.media.style.height = mh + "px";
-  }
-  function layoutAll() { players.forEach(layoutPlayer); }
-  function closeLineMenus() { players.forEach((p) => { p.menu.hidden = true; }); }
-
-  document.querySelectorAll(".player").forEach(buildPlayer);
-  window.addEventListener("resize", layoutAll);
-  document.addEventListener("fullscreenchange", () => {
-    players.forEach((p) => {
-      const on = document.fullscreenElement === p.el;
-      p.fsBtn.classList.toggle("on", on);
-      p.fsBtn.dataset.tip = on ? "退出全屏" : "全屏";
-    });
-    requestAnimationFrame(layoutAll);
+  document.getElementById("guide-x").addEventListener("click", closeAppGuide);
+  document.getElementById("guide-skip").addEventListener("click", closeAppGuide);
+  document.getElementById("guide-dl").addEventListener("click", () => {
+    closeAppGuide();
+    toast("开始下载 APP（Demo）");
   });
-  document.addEventListener("click", closeLineMenus);
 
+  // 社区
+  const listView = document.getElementById("comm-list");
+  const detailView = document.getElementById("comm-detail");
+  function openDetail() {
+    listView.hidden = true;
+    detailView.hidden = false;
+    scroller.scrollTop = 0;
+  }
+  function closeDetail() {
+    detailView.hidden = true;
+    listView.hidden = false;
+    scroller.scrollTop = 0;
+  }
+  document.getElementById("comm-back").addEventListener("click", closeDetail);
+  document.getElementById("comm-tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-tab]");
+    if (!b) return;
+    document.querySelectorAll("#comm-tabs button[data-tab]").forEach((x) => x.classList.toggle("on", x === b));
+    toast("切换「" + b.textContent + "」（分类占位，运营后续配置）");
+  });
+  document.querySelector("section.sheet[data-sheet='s1']").addEventListener("click", (e) => {
+    if (e.target.closest("[data-video-guide], [data-dl-guide]")) {
+      e.preventDefault();
+      e.stopPropagation();
+      openAppGuide();
+      return;
+    }
+    if (e.target.closest("[data-zoom]")) {
+      e.preventDefault();
+      e.stopPropagation();
+      lightbox.hidden = false;
+      return;
+    }
+    if (e.target.closest("[data-open-detail]")) {
+      openDetail();
+    }
+  });
+  lightbox.addEventListener("click", () => { lightbox.hidden = true; });
+
+  // QR
   (function drawQr() {
-    const qr = document.getElementById("qr");
     const n = 25;
     let seed = 7;
     const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
@@ -533,15 +606,16 @@
         html += '<span class="' + (dark ? "d" : "") + '"></span>';
       }
     }
-    qr.innerHTML = html;
+    ["qr", "guide-qr"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = html;
+    });
   })();
 
   let hist = [
     { t: "文章标题占位：本周热点事件进展汇总", tm: "刚刚", v: true },
-    { t: "文章标题占位：某活动现场回顾", tm: "12 分钟前", v: false },
-    { t: "文章标题占位：原创栏目第 12 期", tm: "1 小时前", v: true },
-    { t: "文章标题占位：官方公告与地址说明", tm: "昨天", v: false },
-    { t: "文章标题占位：热门合集精选", tm: "2 天前", v: true }
+    { t: "社区帖：沿着江岸走一走", tm: "12 分钟前", v: false },
+    { t: "文章标题占位：官方公告与地址说明", tm: "昨天", v: false }
   ];
   function paintHist() {
     const list = document.getElementById("hist-list");
@@ -561,7 +635,7 @@
     toast("浏览记录已清空");
   });
 
-  const pops = { app: document.getElementById("pop-app"), hist: document.getElementById("pop-hist"), addr: document.getElementById("pop-addr") };
+  const pops = { app: document.getElementById("pop-app"), hist: document.getElementById("pop-hist") };
   const fbar = document.getElementById("fbar");
   let hideTimer = null;
 
@@ -584,9 +658,9 @@
     clearTimeout(hideTimer);
     hideTimer = setTimeout(hidePops, 160);
   }
-  function openSheet(name) {
+  function openSheetPop(name) {
     hidePops();
-    closeAddr();
+    guideDlg.hidden = true;
     const pop = pops[name];
     pop.hidden = false;
     mask.hidden = false;
@@ -594,15 +668,15 @@
   }
   function closeSheets() {
     hidePops();
-    if (document.getElementById("addr").hidden) mask.hidden = true;
+    guideDlg.hidden = true;
+    mask.hidden = true;
   }
 
   fbar.querySelectorAll("[data-pop]").forEach((btn) => {
     btn.addEventListener("mouseenter", () => { if (!isH5()) showPopPc(btn.dataset.pop, btn); });
     btn.addEventListener("mouseleave", () => { if (!isH5()) scheduleHide(); });
     btn.addEventListener("click", () => {
-      if (btn.dataset.pop === "addr") openAddr();
-      else if (isH5()) openSheet(btn.dataset.pop);
+      if (isH5()) openSheetPop(btn.dataset.pop);
     });
   });
   Object.values(pops).forEach((pop) => {
@@ -611,36 +685,20 @@
     pop.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeSheets));
   });
   document.querySelectorAll("[data-dl]").forEach((b) => {
-    b.addEventListener("click", () => toast("开始下载 " + b.dataset.dl + " 版（Demo）"));
-  });
-
-  const addr = document.getElementById("addr");
-  function openAddr() { hidePops(); addr.hidden = false; mask.hidden = false; }
-  function closeAddr() { addr.hidden = true; if ([...Object.values(pops)].every((p) => p.hidden || !p.classList.contains("open"))) mask.hidden = true; if (!isH5()) mask.hidden = addr.hidden && [...Object.values(pops)].every((p) => p.hidden); }
-  document.getElementById("addr-x").addEventListener("click", closeAddr);
-
-  function copyText(text, msg) {
-    const done = () => toast(msg);
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done);
-    else done();
-  }
-  [addr, pops.addr].forEach((box) => box.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-copy]");
-    if (b) copyText(b.dataset.copy, "已复制：" + b.dataset.copy);
-  }));
-  pops.addr.querySelector("[data-copy-all]").addEventListener("click", () => {
-    const all = [...pops.addr.querySelectorAll("[data-copy]")].map((b) => b.dataset.copy).join("\n");
-    copyText(all, "已复制全部地址");
-  });
-  document.getElementById("addr-more").addEventListener("click", openAddr);
-  document.getElementById("addr-all").addEventListener("click", () => {
-    const all = [...addr.querySelectorAll("[data-copy]")].map((b) => b.dataset.copy).join("\n");
-    copyText(all, "已复制全部地址");
+    b.addEventListener("click", () => {
+      if (!guideDlg.hidden) closeAppGuide();
+      toast("开始下载 " + b.dataset.dl + " 版（Demo）");
+    });
   });
 
   fbar.querySelector('[data-act="wish"]').addEventListener("click", () => toast("打开求瓜心愿墙（Demo）"));
+  fbar.querySelector('[data-act="addr"]').addEventListener("click", () => toast("打开回家的路（Demo）"));
   fbar.querySelector('[data-act="top"]').addEventListener("click", () => scroller.scrollTo({ top: 0, behavior: "smooth" }));
-  mask.addEventListener("click", () => { closeAddr(); hidePops(); mask.hidden = true; });
+  mask.addEventListener("click", () => {
+    hidePops();
+    guideDlg.hidden = true;
+    mask.hidden = true;
+  });
 
   document.getElementById("ops-x").addEventListener("click", () => {
     document.getElementById("ops-ad").hidden = true;
@@ -649,26 +707,23 @@
 
   function resetOverlays() {
     hidePops();
-    closeAddr();
+    guideDlg.hidden = true;
     mask.hidden = true;
-    closeLineMenus();
-    players.forEach((p) => { if (p.el.classList.contains("webfs")) setWebfs(p, false); });
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    lightbox.hidden = true;
   }
 
   function setSheet(id) {
     resetOverlays();
+    closeDetail();
     document.querySelectorAll(".req-tab").forEach((t) => t.classList.toggle("on", t.dataset.sheet === id));
     document.querySelectorAll(".sheet").forEach((s) => s.classList.toggle("on", s.dataset.sheet === id));
     vp.dataset.sheet = id;
     scroller.scrollTop = 0;
-    requestAnimationFrame(layoutAll);
   }
 
   document.querySelectorAll(".req-tab").forEach((tab) => {
     tab.addEventListener("click", () => setSheet(tab.dataset.sheet));
   });
-
   document.querySelectorAll(".device-tabs .tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".device-tabs .tab").forEach((t) => t.classList.toggle("on", t === tab));
@@ -676,19 +731,14 @@
       vp.classList.toggle("h5", tab.dataset.mode === "h5");
       resetOverlays();
       scroller.scrollTop = 0;
-      requestAnimationFrame(layoutAll);
     });
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (!addr.hidden) { closeAddr(); return; }
+    if (!lightbox.hidden) { lightbox.hidden = true; return; }
     if (!mask.hidden) { closeSheets(); return; }
-    const p = players.find((x) => x.el.classList.contains("webfs"));
-    if (p) setWebfs(p, false);
   });
-
-  requestAnimationFrame(layoutAll);
 })();
 </script>
 </body>
