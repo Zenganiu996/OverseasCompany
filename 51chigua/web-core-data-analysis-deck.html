@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper-prd">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>51吃瓜 Web · 近90天数据分析</title>
+  <link rel="stylesheet" href="../product/deck-lib/fonts.css" />
+  <link rel="stylesheet" href="../product/deck-lib/base.css" />
+  <link rel="stylesheet" id="theme-link" href="../product/deck-lib/themes/paper-prd.css" />
+  <link rel="stylesheet" href="../product/deck-lib/animations/animations.css" />
+  <link rel="stylesheet" href="../product/deck-lib/deck-local.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+/* ui-ux-pro-max Chart Focus + data-insight type scale */
+.deck.data-deck {
+  --dd-ink: #1c1c1f;
+  --dd-muted: #6b6b73;
+  --dd-faint: #9a9aa3;
+  --dd-line: rgba(28,28,31,.10);
+  --dd-soft: #f3f1ec;
+  --dd-card: #ffffff;
+  --dd-accent: #8d2f86;
+  --dd-accent-soft: rgba(141,47,134,.10);
+  --dd-gap: 20px;
+  --dd-pad-x: 48px;
+  --dd-pad-y: 28px;
+  --dd-title: 28px;
+  --dd-body: 15px;
+  --dd-small: 12px;
+  --dd-metric: 40px;
+  --dd-metric-lg: 52px;
+}
+.deck.data-deck .slide {
+  padding: var(--dd-pad-y) var(--dd-pad-x) 44px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+.deck.data-deck .h1 {
+  font-size: 44px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+  max-width: 18em;
+}
+.deck.data-deck .h2 {
+  font-size: var(--dd-title) !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+  color: var(--dd-ink) !important;
+}
+.deck.data-deck .kicker {
+  font-size: var(--dd-small) !important;
+  letter-spacing: 0.06em !important;
+  text-transform: none !important;
+  color: var(--dd-accent) !important;
+  font-weight: 650 !important;
+  margin: 0 0 4px !important;
+}
+.deck.data-deck .lede {
+  font-size: var(--dd-body) !important;
+  line-height: 1.45 !important;
+  color: var(--dd-muted) !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+.deck.data-deck .deck-footer {
+  font-size: 11px !important;
+  color: var(--dd-faint) !important;
+  bottom: 12px !important;
+  left: var(--dd-pad-x) !important;
+  right: var(--dd-pad-x) !important;
+}
+.dd-head { flex: 0 0 auto; }
+.dd-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  gap: var(--dd-gap);
+}
+.dd-body.chart-focus {
+  grid-template-columns: minmax(240px, 34%) minmax(0, 66%);
+  align-items: stretch;
+}
+.dd-body.chart-stack {
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: 1fr;
+}
+.dd-body.three-cards { grid-template-columns: repeat(3, 1fr); }
+.dd-body.mod-6 {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+}
+.dd-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.dd-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.dd-metrics.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.dd-metric {
+  background: var(--dd-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--dd-line);
+}
+.dd-metric .l {
+  font-size: var(--dd-small);
+  color: var(--dd-faint);
+  font-weight: 500;
+}
+.dd-metric .v {
+  font-size: var(--dd-metric);
+  font-weight: 700;
+  color: var(--dd-ink);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+.dd-metric .v small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dd-muted);
+  margin-left: 2px;
+}
+.dd-metric.hero .v { font-size: var(--dd-metric-lg); color: var(--dd-accent); }
+.dd-pts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dd-pts li {
+  font-size: var(--dd-body);
+  line-height: 1.4;
+  color: var(--dd-ink);
+  padding-left: 1.35em;
+  position: relative;
+}
+.dd-pts li .n {
+  position: absolute;
+  left: 0;
+  color: var(--dd-accent);
+  font-weight: 700;
+  font-size: 13px;
+}
+.dd-note {
+  margin-top: auto;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--dd-muted);
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--dd-accent-soft);
+  border: 1px solid rgba(141,47,134,.12);
+}
+.dd-chart {
+  background: var(--dd-card);
+  border: 1px solid var(--dd-line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(28,28,31,.04), 0 8px 24px rgba(28,28,31,.05);
+  padding: 12px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.dd-chart .cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex: 0 0 auto;
+}
+.dd-chart .cap h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--dd-muted);
+}
+.dd-chart .leg {
+  font-size: 11px;
+  color: var(--dd-faint);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dd-chart .leg i {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.dd-chart .plot {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 320px;
+}
+.dd-card {
+  background: var(--dd-card);
+  border: 1px solid var(--dd-line);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 1px 2px rgba(28,28,31,.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.dd-card.core {
+  border-color: rgba(141,47,134,.35);
+  box-shadow: 0 0 0 1px rgba(141,47,134,.08), 0 8px 24px rgba(28,28,31,.05);
+}
+.dd-card.mute { opacity: 0.92; }
+.dd-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--dd-accent);
+  background: var(--dd-accent-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.dd-card.mute .dd-badge { color: var(--dd-muted); background: var(--dd-soft); }
+.dd-card h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.dd-card .meta {
+  font-size: 12px;
+  color: var(--dd-muted);
+  line-height: 1.35;
+}
+.dd-card ul {
+  list-style: none; margin: 6px 0 0; padding: 0;
+  display: flex; flex-direction: column; gap: 5px;
+  font-size: 13px; line-height: 1.4; color: var(--dd-ink);
+}
+.dd-card ul li { padding-left: 0.9em; position: relative; }
+.dd-card ul li::before {
+  content: "·"; position: absolute; left: 0; color: var(--dd-accent); font-weight: 700;
+}
+.dd-mod {
+  background: var(--dd-card);
+  border: 1px solid var(--dd-line);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.dd-mod .num { font-size: 11px; font-weight: 700; color: var(--dd-accent); letter-spacing: 0.06em; }
+.dd-mod h3 { margin: 0; font-size: 17px; font-weight: 650; }
+.dd-mod p { margin: 0; font-size: 13px; color: var(--dd-muted); line-height: 1.4; }
+.dd-cover-pts {
+  list-style: none; margin: 16px 0 0; padding: 0;
+  display: flex; flex-direction: column; gap: 8px;
+  max-width: 36em;
+}
+.dd-cover-pts li {
+  font-size: 17px; line-height: 1.4; color: var(--dd-ink);
+  padding-left: 1em; position: relative;
+}
+.dd-cover-pts li::before {
+  content: "·"; position: absolute; left: 0; color: var(--dd-accent); font-weight: 700;
+}
+.dd-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.dd-tags span {
+  font-size: 11px; font-weight: 650; color: var(--dd-accent);
+  background: var(--dd-accent-soft); padding: 5px 10px; border-radius: 999px;
+}
+.dd-sum {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  list-style: none; margin: 0; padding: 0;
+}
+.dd-sum li {
+  font-size: 15px; line-height: 1.4; color: var(--dd-ink);
+  padding-left: 1.4em; position: relative;
+}
+.dd-sum li .n {
+  position: absolute; left: 0; color: var(--dd-accent); font-weight: 700; font-size: 13px;
+}
+.dd-dir-box { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.dd-dir-box .row {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--dd-soft);
+  border: 1px solid var(--dd-line);
+  font-size: 15px;
+  color: var(--dd-ink);
+  line-height: 1.4;
+}
+@media (max-width: 1100px) {
+  .dd-body.chart-focus { grid-template-columns: 1fr; }
+  .dd-body.three-cards, .dd-body.mod-6 { grid-template-columns: 1fr; }
+  .dd-chart .plot { min-height: 240px; }
+}
+
+  </style>
+</head>
+<body data-themes="paper-prd,minimal-white" data-theme-base="../product/deck-lib/themes/">
+  <div class="deck data-deck" data-w="1600" data-h="900">
+    <section class="slide" data-title="开场">
+      <div class="dd-head">
+        <p class="kicker">51吃瓜 · Web · 内部产品</p>
+        <h1 class="h1">近 90 天数据分析</h1>
+      </div>
+      <ul class="dd-cover-pts">
+        <li>看清现状，找产品能优化的方向</li>
+        <li>主看段 2（11-17～12-14，新 GA）</li>
+        <li>段 1 参考；过渡段说明后不用</li>
+        <li>补充 APP 新增 → Web→APP 当日转化比</li>
+        <li>访问以 H5 为主，一套适配</li>
+      </ul>
+      <div class="dd-tags"><span>Web GA</span><span>APP 新增</span><span>产品方向</span></div>
+      <div class="deck-footer"><span>← → 翻页 · F 全屏 · O 概览</span><span class="slide-number"></span></div>
+    </section>
+
+    <section class="slide" data-title="三段定位">
+      <div class="dd-head">
+        <p class="kicker">口径</p>
+        <h2 class="h2">数据分成三段</h2>
+      </div>
+      <div class="dd-body three-cards">
+        <div class="dd-card">
+          <span class="dd-badge">参考</span>
+          <h3>段 1</h3>
+          <div class="meta">09-16～11-07 · 旧 GA · 53 天</div>
+          <ul>
+            <li>日均 DAU 约 607 万</li>
+            <li>日均 PV 约 4945 万</li>
+            <li>人均浏览约 8.2</li>
+            <li>不作与段 2 比人数结论</li>
+          </ul>
+        </div>
+        <div class="dd-card mute">
+          <span class="dd-badge">说明后不用</span>
+          <h3>过渡段</h3>
+          <div class="meta">11-08～11-16 · 跨新旧 GA · 9 天</div>
+          <ul>
+            <li>日均 DAU 约 1240 万（偏高）</li>
+            <li>人均浏览约 5.3、互动约 136 秒（偏低）</li>
+            <li>人头高 + 每人阅读低同时出现</li>
+            <li>又换 GA → 后面不用</li>
+          </ul>
+        </div>
+        <div class="dd-card core">
+          <span class="dd-badge">核心</span>
+          <h3>段 2</h3>
+          <div class="meta">11-17～12-14 · 新 GA · 28 天</div>
+          <ul>
+            <li>日均 DAU 约 474 万</li>
+            <li>日均 PV 约 5727 万</li>
+            <li>人均浏览约 12.1</li>
+            <li>后文都以这段为准</li>
+          </ul>
+        </div>
+      </div>
+      <div class="deck-footer"><span></span><span class="slide-number"></span></div>
+    </section>
+
+    <section class="slide" data-title="模块地图">
+      <div class="dd-head">
+        <p class="kicker">怎么讲</p>
+        <h2 class="h2">按模块看，不按时间讲故事</h2>
+      </div>
+      <div class="dd-body mod-6">
+        <div class="dd-mod"><div class="num">01</div><h3>用户</h3><p>人数、周末规律、新增怎么读</p></div>
+        <div class="dd-mod"><div class="num">02</div><h3>Web→APP 转化</h3><p>APP 新增 ÷ Web 新增（已有）</p></div>
+        <div class="dd-mod"><div class="num">03</div><h3>浏览消费</h3><p>总浏览、每人看多少</p></div>
+        <div class="dd-mod"><div class="num">04</div><h3>互动停留</h3><p>待多久、互动率</p></div>
+        <div class="dd-mod"><div class="num">05</div><h3>后续可补</h3><p>来源、落地页等还没有的数</p></div>
+        <div class="dd-mod"><div class="num">06</div><h3>产品方向</h3><p>到站后消费、导 APP、待补后再细</p></div>
+      </div>
+      <div class="deck-footer"><span></span><span class="slide-number"></span></div>
+    </section>
+
+    <section class="slide" data-title="用户">
+      <div class="dd-head">
+        <p class="kicker">段 2 · 用户</p>
+        <h2 class="h2">每天多少人</h2>
+      </div>
+      <div class="dd-body chart-focus">
+        <div class="dd-aside">
+          <div class="dd-metrics">
+            <div class="dd-metric hero"><div class="l">日均 DAU</div><div class="v">474<small>万</small></div></div>
+            <div class="dd-metric"><div class="l">区间</div><div class="v" style="font-size:28px">440–526</div></div>
+          </div>
+          <ol class="dd-pts">
+            <li><span class="n">1.</span>每天活跃大概四百多万</li>
+            <li><span class="n">2.</span>四周之间差得不多</li>
+            <li><span class="n">3.</span>周六、周日高于周二～周四</li>
+            <li><span class="n">4.</span>周日最高（图上紫色点）</li>
+            <li><span class="n">5.</span>新增/UV≈85%：网站不好认回头客，不当留存</li>
+          </ol>
+          <div class="dd-note">段 1 参考：日均 DAU 约 607 万（旧 GA）</div>
+        </div>
+        <div class="dd-chart">
+          <div class="cap">
+            <h3>每日 DAU（万人）</h3>
+            <div class="leg"><span><i style="background:#9a9aa3"></i>工作日</span><span><i style="background:#8d2f86"></i>周六日</span></div>
+          </div>
+          <div class="plot"><canvas id="chartDau"></canvas></div>
+        </div>
+      </div>
+      <div class="deck-footer"><span></span><span class="slide-number"></span></div>
+    </section>
+
+    <section class="slide" data-title="转化">
+      <div class="dd-head">
+        <p class="kicker">段 2 · Web → APP</p>
+        <h2 class="h2">转化：APP 新增 ÷ Web 新增</h2>
+      </div>
+      <div class="dd-body chart-focus">
+        <div class="dd-aside">
+          <div class="dd-metrics cols-3">
+            <div class="dd-metric"><div class="l">Web 新/日</div><div class="v" style="font-size:26px">408<small>万</small></div></div>
+            <div class="dd-metric"><div class="l">APP 新/日</div><div class="v" style="font-size:26px">80<small>万</small></div></div>
+            <div class="dd-metric hero"><div class="l">转化比</div><div class="v" style="font-size:32px">19.7%</div></div>
+          </div>
+          <ol class="dd-pts">
+            <li><span class="n">1.</span>同一天两个系统「新增」相除</li>
+            <li><span class="n">2.</span>不是同人从网页装 APP 的逐步追踪</li>
+            <li><span class="n">3.</span>多数日子约 17%～21%</li>
+            <li><span class="n">4.</span>第 4 周略高于前三周</li>
+            <li><span class="n">5.</span>12-12 单日约 28.6%（只陈述）</li>
+          </ol>
+          <div class="dd-note">段 1 参考约 12.9%，不作涨跌结论</div>
+        </div>
+        <div class="dd-chart">
+          <div class="cap"><h3>每日转化比 % · APP / Web 新增（万人）</h3></div>
+          <div class="plot"><canvas id="chartConv"></canvas></div>
+        </div>
+      </div>
+      <div class="deck-footer"><span></span><span class="slide-number"></span></div>
+    </section>
+
+    <section class="slide" data-title="浏览">
+      <div class="dd-head">
+        <p class="kicker">段 2 · 浏览消费</p>
+        <h2 class="h2">总共看多少 · 每人看多少</h2>
+      </div>
+      <div class="dd-body chart-focus">
+        <div class="dd-aside">
+          <div class="dd-metrics">
+            <div class="dd-metric"><div class="l">日均 PV</div><div class="v" style="font-size:28px">5727<small>万</small></div></div>
+            <div class="dd-metric hero"><div class="l">人均浏览</div><div class="v">12.1</div></div>
+          </div>
+          <ol class="dd-pts">
+            <li><span class="n">1.</span>活跃人数变化小</li>
+            <li><span class="n">2.</span>总浏览后两周更高</li>
+            <li><span class="n">3.</span>每人浏览 11.4 → 12.6</li>
+            <li><span class="n">4.</span>周六、周日 PV 也更高</li>
+          </ol>
+          <div class="dd-note">段 1 参考：人均浏览约 8.2</div>
+        </div>
+        <div class="dd-chart">
+          <div class="cap"><h3>四周：PV（万）与人均浏览</h3></div>
+          <div class="plot"><canvas id="chartPv"></canvas></div>
+        </div>
+      </div>
+      <div class="deck-footer"><span></span><span class="slide-number"></span></div>
+    </section>
+
+    <section class="slide" data-title="互动">
+      <div class="dd-head">
+        <p class="kicker">段 2 · 互动停留</p>
+        <h2 class="h2">待多久 · 互动率</h2>
+      </div>
+      <div class="dd-body chart-focus">
+        <div class="dd-aside">
+          <div class="dd-metrics">
+            <div class="dd-metric hero"><div class="l">日均互动</div><div class="v">336<small>秒</small></div></div>
+            <div class="dd-metric"><div class="l">互动率</div><div class="v">73%</div></div>
+          </div>
+          <ol class="dd-pts">
+            <li><span class="n">1.</span>后两周互动时长更高</li>
+            <li><span class="n">2.</span>后两周互动率更高</li>
+            <li><span class="n">3.</span>互动：322 → 349 秒</li>
+            <li><span class="n">4.</span>互动率：71% → 75%</li>
+          </ol>
+          <div class="dd-note">段 1 参考：约 246 秒 · 60%</div>
+        </div>
+        <div class="dd-chart">
+          <div class="cap"><h3>四周：互动时长（秒）与互动率（%）</h3></div>
+          <div class="plot"><canvas id="chartEng"></canvas></div>
+        </div>
+      </div>
+      <div class="deck-footer"><span></span><span class="slide-number"></span></div>
+    </section>
+
+    <section class="slide" data-title="待补">
+      <div class="dd-head">
+        <p class="kicker">还缺的数</p>
+        <h2 class="h2">转化比已有 · 下面这些还没有</h2>
+      </div>
+      <div class="dd-body mod-6" style="grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr">
+        <div class="dd-mod"><div class="num">D1</div><h3>流量来源</h3><p>人从哪进站</p></div>
+        <div class="dd-mod"><div class="num">D2</div><h3>落地页</h3><p>第一眼落在哪</p></div>
+        <div class="dd-mod"><div class="num">D3</div><h3>再看一篇</h3><p>详情后再点下一篇</p></div>
+        <div class="dd-mod"><div class="num">D4</div><h3>站内搜索</h3><p>用了多少、点进去多少</p></div>
+        <div class="dd-mod"><div class="num">D5</div><h3>频道</h3><p>各频道看多少</p></div>
+        <div class="dd-mod"><div class="num">D6</div><h3>供稿日历</h3><p>和曲线对齐日期</p></div>
+        <div class="dd-mod"><div class="num">D7</div><h3>H5 / 电脑</h3><p>验证九成以上 H5</p></div>
+        <div class="dd-mod"><div class="num">D8</div><h3>同人漏斗</h3><p>在转化比上再拆步</p></div>
+      </div>
+      <div class="deck-footer"><span>已有：Web 日汇总 · APP 日新增 · 当日转化比</span><span class="slide-number"></span></div>
+    </section>
+
+    <section class="slide" data-title="小结">
+      <div class="dd-head">
+        <p class="kicker">段 2</p>
+        <h2 class="h2">目前能确定的</h2>
+      </div>
+      <div class="dd-body chart-stack">
+        <div class="dd-chart">
+          <div class="cap">
+            <h3>每日 DAU（万人）</h3>
+            <div class="leg"><span><i style="background:#9a9aa3"></i>工作日</span><span><i style="background:#8d2f86"></i>周六日</span></div>
+          </div>
+          <div class="plot" style="min-height:280px"><canvas id="chartDau2"></canvas></div>
+        </div>
+        <ol class="dd-sum">
+          <li><span class="n">1.</span>每天活跃约四百多万，四周差得不多</li>
+          <li><span class="n">2.</span>周六、周日人和浏览更高</li>
+          <li><span class="n">3.</span>浏览、互动后两周更高</li>
+          <li><span class="n">4.</span>新增比例高 → 不当留存结论</li>
+          <li><span class="n">5.</span>APP 新增约 80 万/日，转化比约 20%</li>
+          <li><span class="n">6.</span>转化比是两系统之比，不是同人漏斗</li>
+          <li><span class="n">7.</span>改哪类页，要等来源、落地页等补数</li>
+          <li><span class="n">8.</span>过渡段不进入结论依据</li>
+        </ol>
+      </div>
+      <div class="deck-footer"><span></span><span class="slide-number"></span></div>
+    </section>
+
+    <section class="slide" data-title="方向·消费">
+      <div class="dd-head">
+        <p class="kicker">可优化方向 · 产品</p>
+        <h2 class="h2">到站后：多看、看久一点</h2>
+      </div>
+      <div class="dd-body chart-focus">
+        <div class="dd-aside">
+          <ol class="dd-pts">
+            <li><span class="n">1.</span>新增主要靠 SEO，进来前感知不到产品</li>
+            <li><span class="n">2.</span>产品更管得了：人已经到站之后</li>
+            <li><span class="n">3.</span>人数稳，浏览和停留后两周更高</li>
+            <li><span class="n">4.</span>周六日量高 → 盯到站后消费，不是拉新</li>
+          </ol>
+          <div class="dd-note">方向：提升单次浏览次数 · 提升停留与互动<br/>（不写具体功能点）</div>
+        </div>
+        <div class="dd-chart">
+          <div class="cap"><h3>依据：四周人均浏览</h3></div>
+          <div class="plot"><canvas id="chartDirPpv"></canvas></div>
+        </div>
+      </div>
+      <div class="deck-footer"><span></span><span class="slide-number"></span></div>
+    </section>
+
+    <section class="slide" data-title="方向·转化">
+      <div class="dd-head">
+        <p class="kicker">可优化方向 · 产品</p>
+        <h2 class="h2">提高对应到 APP 新增的比例</h2>
+      </div>
+      <div class="dd-body chart-focus">
+        <div class="dd-aside">
+          <ol class="dd-pts">
+            <li><span class="n">1.</span>人从哪来仍主要靠 SEO</li>
+            <li><span class="n">2.</span>产品可努力：到站后走到 APP 新增</li>
+            <li><span class="n">3.</span>转化比约 20%（多数日 17%～21%）</li>
+            <li><span class="n">4.</span>两系统之比，不是同人漏斗</li>
+          </ol>
+          <div class="dd-note">方向：提高接触 APP 的机会与完成度 · 转化比更稳<br/>（不写具体功能点）</div>
+        </div>
+        <div class="dd-chart">
+          <div class="cap"><h3>依据：四周转化比 %</h3></div>
+          <div class="plot"><canvas id="chartDirConv"></canvas></div>
+        </div>
+      </div>
+      <div class="deck-footer"><span></span><span class="slide-number"></span></div>
+    </section>
+
+    <section class="slide" data-title="方向·待补">
+      <div class="dd-head">
+        <p class="kicker">可优化方向 · 产品</p>
+        <h2 class="h2">落地与站内分发（补数后再细）</h2>
+      </div>
+      <div class="dd-body chart-focus" style="grid-template-columns: 42% 58%">
+        <div class="dd-aside">
+          <ol class="dd-pts">
+            <li><span class="n">1.</span>SEO 决定大部分「有没有人进来」</li>
+            <li><span class="n">2.</span>产品待补数后细化：落到哪、站内怎么继续看</li>
+            <li><span class="n">3.</span>不是产品去做 SEO 拉新规模</li>
+            <li><span class="n">4.</span>依赖 D1～D5、D8</li>
+          </ol>
+        </div>
+        <div class="dd-dir-box">
+          <div class="row">分清落地类型后的消费差异</div>
+          <div class="row">分清进站路径下的消费与导流</div>
+          <div class="row">搜索 / 频道是否加强，看使用量再定</div>
+        </div>
+      </div>
+      <div class="deck-footer"><span>不写具体功能点</span><span class="slide-number"></span></div>
+    </section>
+
+    <section class="slide" data-title="感谢">
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+        <p class="kicker">51吃瓜 · Web</p>
+        <h1 class="h1">感谢</h1>
+        <ul class="dd-cover-pts">
+          <li>核心看段 2 · 段 1 参考 · 过渡段已排除</li>
+          <li>欢迎对方向优先级、待补数据排期反馈</li>
+        </ul>
+      </div>
+      <div class="deck-footer"><span>← → 翻页 · F 全屏 · O 概览</span><span class="slide-number"></span></div>
+    </section>
+
+  </div>
+  <script>
+  const D = {"s2_dates": ["11-17", "11-18", "11-19", "11-20", "11-21", "11-22", "11-23", "11-24", "11-25", "11-26", "11-27", "11-28", "11-29", "11-30", "12-01", "12-02", "12-03", "12-04", "12-05", "12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14"], "s2_dau": [451.1, 467.3, 473.4, 499.1, 509.2, 496.2, 490.1, 472.3, 457.2, 456.4, 469.1, 485.5, 505.9, 439.7, 458.6, 460.6, 449.6, 469.5, 492.8, 526.2, 468.0, 459.7, 447.6, 451.8, 460.2, 470.9, 483.3, 502.3], "s2_weekend": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0], "s2_pv": [5223.3, 5426.5, 5260.0, 5374.1, 5782.2, 5869.9, 5548.0, 5430.3, 5458.5, 5332.2, 5398.9, 5764.2, 5786.5, 5921.1, 5863.1, 5685.8, 5676.5, 5702.4, 6161.8, 6472.5, 5872.1, 5820.8, 5567.7, 5682.0, 5559.5, 5985.7, 6446.6, 6273.2], "s2_ppv": [11.58, 11.61, 11.11, 10.77, 11.36, 11.83, 11.32, 11.5, 11.94, 11.68, 11.51, 11.87, 11.44, 13.47, 12.79, 12.34, 12.63, 12.15, 12.5, 12.3, 12.55, 12.66, 12.44, 12.58, 12.08, 12.71, 13.34, 12.49], "s2_eng": [332.0, 331.0, 313.0, 299.0, 321.0, 336.0, 322.0, 323.0, 324.0, 324.0, 319.0, 327.0, 306.0, 352.0, 342.0, 350.0, 356.0, 343.0, 349.0, 342.0, 346.0, 350.0, 336.0, 347.0, 337.0, 355.0, 367.0, 355.0], "s2_er": [73.3, 74.4, 70.8, 66.5, 68.3, 71.8, 70.0, 70.6, 74.0, 71.8, 71.3, 71.7, 73.1, 73.5, 73.2, 73.7, 75.8, 73.1, 73.2, 71.3, 73.6, 74.9, 77.0, 74.7, 74.9, 76.8, 76.4, 72.9], "s2_web_new": [399.8, 405.2, 411.0, 442.6, 442.8, 427.8, 424.7, 407.5, 387.4, 390.7, 402.1, 411.5, 437.7, 375.2, 398.0, 398.6, 391.6, 401.6, 422.8, 451.3, 399.2, 386.5, 389.5, 384.1, 390.5, 403.4, 410.9, 425.9], "s2_app_new": [75.7, 77.6, 76.2, 76.1, 78.2, 84.3, 91.1, 75.0, 76.5, 80.6, 76.2, 76.1, 82.2, 77.1, 77.7, 80.8, 76.9, 74.9, 81.0, 82.0, 74.0, 72.2, 77.1, 80.2, 79.7, 115.2, 81.3, 86.0], "s2_conv": [18.93, 19.14, 18.54, 17.2, 17.66, 19.7, 21.46, 18.4, 19.75, 20.63, 18.95, 18.49, 18.77, 20.54, 19.53, 20.27, 19.64, 18.64, 19.16, 18.18, 18.53, 18.67, 19.8, 20.88, 20.4, 28.56, 19.79, 20.19], "win_dates": ["11-01", "11-02", "11-03", "11-04", "11-05", "11-06", "11-07", "11-08", "11-09", "11-10", "11-11", "11-12", "11-13", "11-14", "11-15", "11-16", "11-17", "11-18", "11-19", "11-20", "11-21", "11-22", "11-23"], "win_dau": [602.6, 514.3, 512.3, 482.5, 500.0, 562.1, 623.1, 2855.4, 1039.9, 773.4, 1087.9, 1160.4, 978.4, 1134.8, 1138.6, 991.6, 451.1, 467.3, 473.4, 499.1, 509.2, 496.2, 490.1], "win_ppv": [9.03, 9.53, 9.73, 10.53, 9.98, 8.87, 8.64, 2.77, 5.3, 6.41, 5.04, 4.97, 5.92, 5.81, 5.79, 5.75, 11.58, 11.61, 11.11, 10.77, 11.36, 11.83, 11.32], "weeks_ppv": [11.37, 11.92, 12.47, 12.61], "weeks_pv": [5498, 5585, 5919, 5905], "weeks_eng": [322, 325, 347, 349], "weeks_er": [70.7, 72.3, 73.4, 75.4], "weeks_conv": [18.95, 19.36, 19.14, 21.18], "weeks_label": ["第1周", "第2周", "第3周", "第4周"]};
+const ACCENT = '#8d2f86';
+const MUTED = '#9a9aa3';
+const GRID = 'rgba(28,28,31,.07)';
+const charts = {};
+
+Chart.defaults.font.family = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#6b6b73';
+Chart.defaults.plugins.legend.labels.boxWidth = 10;
+Chart.defaults.plugins.legend.labels.padding = 12;
+
+const tip = {
+  backgroundColor: 'rgba(28,28,31,.88)',
+  titleFont: { size: 12, weight: '600' },
+  bodyFont: { size: 12 },
+  padding: 10,
+  cornerRadius: 8,
+};
+
+function wColors(f) { return f.map(w => w ? ACCENT : MUTED); }
+function wRadius(f) { return f.map(w => w ? 5 : 2); }
+
+function makeDau(id) {
+  const el = document.getElementById(id);
+  if (!el || charts[id]) return;
+  charts[id] = new Chart(el, {
+    type: 'line',
+    data: {
+      labels: D.s2_dates,
+      datasets: [{
+        data: D.s2_dau,
+        borderColor: ACCENT,
+        backgroundColor: 'rgba(141,47,134,.07)',
+        fill: true,
+        tension: 0.3,
+        borderWidth: 2.5,
+        pointBackgroundColor: wColors(D.s2_weekend),
+        pointBorderColor: wColors(D.s2_weekend),
+        pointRadius: wRadius(D.s2_weekend),
+        pointHoverRadius: 6,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: false }, tooltip: tip },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxTicksLimit: 9, maxRotation: 0, font: { size: 10 } } },
+        y: { grid: { color: GRID }, suggestedMin: 420, ticks: { font: { size: 10 } }, title: { display: true, text: '万人', font: { size: 10 }, color: '#9a9aa3' } }
+      }
+    }
+  });
+}
+
+function makeConv() {
+  const id = 'chartConv';
+  const el = document.getElementById(id);
+  if (!el || charts[id]) return;
+  charts[id] = new Chart(el, {
+    data: {
+      labels: D.s2_dates,
+      datasets: [
+        { type: 'bar', label: 'Web 新增', data: D.s2_web_new, backgroundColor: 'rgba(154,154,163,.28)', yAxisID: 'y', order: 2, borderRadius: 2 },
+        { type: 'bar', label: 'APP 新增', data: D.s2_app_new, backgroundColor: 'rgba(141,47,134,.32)', yAxisID: 'y', order: 2, borderRadius: 2 },
+        { type: 'line', label: '转化比 %', data: D.s2_conv, borderColor: ACCENT, backgroundColor: ACCENT, yAxisID: 'y1', tension: 0.3, pointRadius: 2, borderWidth: 2.5, order: 1 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'bottom', labels: { font: { size: 10 } } }, tooltip: tip },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0, font: { size: 10 } } },
+        y: { position: 'left', grid: { color: GRID }, title: { display: true, text: '万人', font: { size: 10 }, color: '#9a9aa3' }, ticks: { font: { size: 10 } } },
+        y1: { position: 'right', grid: { drawOnChartArea: false }, suggestedMin: 15, suggestedMax: 30, title: { display: true, text: '%', font: { size: 10 }, color: '#9a9aa3' }, ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+}
+
+function makePv() {
+  const id = 'chartPv';
+  const el = document.getElementById(id);
+  if (!el || charts[id]) return;
+  charts[id] = new Chart(el, {
+    data: {
+      labels: D.weeks_label,
+      datasets: [
+        { type: 'bar', label: '日均 PV（万）', data: D.weeks_pv, backgroundColor: 'rgba(141,47,134,.22)', borderRadius: 6, yAxisID: 'y' },
+        { type: 'line', label: '人均浏览', data: D.weeks_ppv, borderColor: ACCENT, yAxisID: 'y1', tension: 0.35, pointRadius: 5, borderWidth: 2.5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { font: { size: 10 } } }, tooltip: tip },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: GRID }, title: { display: true, text: 'PV 万', font: { size: 10 }, color: '#9a9aa3' } },
+        y1: { position: 'right', grid: { drawOnChartArea: false }, suggestedMin: 10, suggestedMax: 14, title: { display: true, text: '人均', font: { size: 10 }, color: '#9a9aa3' } }
+      }
+    }
+  });
+}
+
+function makeEng() {
+  const id = 'chartEng';
+  const el = document.getElementById(id);
+  if (!el || charts[id]) return;
+  charts[id] = new Chart(el, {
+    data: {
+      labels: D.weeks_label,
+      datasets: [
+        { type: 'bar', label: '互动秒', data: D.weeks_eng, backgroundColor: 'rgba(141,47,134,.22)', borderRadius: 6, yAxisID: 'y' },
+        { type: 'line', label: '互动率 %', data: D.weeks_er, borderColor: ACCENT, yAxisID: 'y1', tension: 0.35, pointRadius: 5, borderWidth: 2.5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { font: { size: 10 } } }, tooltip: tip },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: GRID }, title: { display: true, text: '秒', font: { size: 10 }, color: '#9a9aa3' } },
+        y1: { position: 'right', grid: { drawOnChartArea: false }, suggestedMin: 65, suggestedMax: 80, title: { display: true, text: '%', font: { size: 10 }, color: '#9a9aa3' } }
+      }
+    }
+  });
+}
+
+function makeLine(id, labels, data, yTitle, min, max) {
+  const el = document.getElementById(id);
+  if (!el || charts[id]) return;
+  charts[id] = new Chart(el, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        data,
+        borderColor: ACCENT,
+        backgroundColor: 'rgba(141,47,134,.08)',
+        fill: true,
+        tension: 0.35,
+        pointRadius: 5,
+        borderWidth: 2.5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: tip },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: GRID }, suggestedMin: min, suggestedMax: max, title: { display: true, text: yTitle, font: { size: 10 }, color: '#9a9aa3' } }
+      }
+    }
+  });
+}
+
+function init() {
+  makeDau('chartDau');
+  makeDau('chartDau2');
+  makeConv();
+  makePv();
+  makeEng();
+  makeLine('chartDirPpv', D.weeks_label, D.weeks_ppv, '人均', 10.5, 13.2);
+  makeLine('chartDirConv', D.weeks_label, D.weeks_conv, '%', 17, 23);
+  Object.values(charts).forEach(c => { try { c.resize(); } catch (e) {} });
+}
+
+function watch() {
+  document.querySelectorAll('.slide').forEach(s => {
+    new MutationObserver(() => requestAnimationFrame(() => {
+      init();
+      Object.values(charts).forEach(c => { try { c.resize(); } catch (e) {} });
+    })).observe(s, { attributes: true, attributeFilter: ['class'] });
+  });
+  window.addEventListener('resize', () => Object.values(charts).forEach(c => { try { c.resize(); } catch (e) {} }));
+  setTimeout(init, 60);
+  setTimeout(init, 350);
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+else watch();
+
+  </script>
+  <script src="../product/deck-lib/runtime.js"></script>
+</body>
+</html>

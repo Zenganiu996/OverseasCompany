@@ -89,6 +89,13 @@ alwaysApply: true
 | `海外项目/51吃瓜/web-optimize/cg-web-optimize-prd.html` | `51chigua/cg-web-optimize-prd.html` |
 | `海外项目/51吃瓜/web-optimize/cg-web-optimize-demo.html` | `51chigua/cg-web-optimize-demo.html` |
 
+## 51吃瓜 · Web 数据分析（HTML PPT）
+
+| 编辑源（只改这里） | 同步目标 |
+| --- | --- |
+| `海外项目/51吃瓜/web-core-data-analysis-deck.html` | `51chigua/web-core-data-analysis-deck.html`（同步时把 `../../product/deck-lib` 改为 `../product/deck-lib`） |
+| `海外项目/51吃瓜/web-core-data-analysis-ppt-outline.md` | 仅编辑源，不同步 |
+
 ## 产品分享 / PPT
 
 | 编辑源（只改这里） | 同步目标 |
