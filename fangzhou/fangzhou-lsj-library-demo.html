@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>方舟 · 老司机片库 Demo</title>
+<style>
+  :root {
+    --bg: #12141a; --panel: #1a1d26; --row: #1e222c; --ink: #e8eaef; --muted: #8b919c;
+    --line: #2c313c; --accent: #e8a317; --accent-ink: #1a1204; --chip: #2a3140;
+    --ok: #3d9b6a; --danger: #d45454; --btn: #2a303c; --btn-h: #343b4a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 "PingFang SC", "Noto Sans SC", sans-serif; }
+  .app { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 220px; flex-shrink: 0; background: #0f1218; border-right: 1px solid var(--line);
+    padding: 14px 10px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .side-brand { font-weight: 650; padding: 8px 10px 14px; color: var(--ink); }
+  .side-group {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 10px; color: var(--ink); font-weight: 600; border-radius: 8px;
+  }
+  .side-group span.ico {
+    width: 28px; height: 28px; border-radius: 8px; border: 1px solid #3a2a4a;
+    display: inline-flex; align-items: center; justify-content: center; margin-right: 8px;
+    font-size: 12px; color: #c9a0ff; background: #1a1424;
+  }
+  .side-nav { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 1px solid #2a3140; margin: 4px 0 0 22px; }
+  .side-item {
+    display: flex; align-items: center; gap: 8px; border: 0; background: transparent;
+    color: var(--muted); text-align: left; padding: 9px 10px; border-radius: 8px;
+    cursor: pointer; font: inherit; width: 100%;
+  }
+  .side-item .ico {
+    width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: #9aa3b2;
+    background: #161a22; flex-shrink: 0;
+  }
+  .side-item:hover { background: #181c26; color: var(--ink); }
+  .side-item.on { background: #1e2430; color: var(--ink); }
+  .side-item.on .ico { border-color: rgba(232,163,23,.45); color: var(--accent); }
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .top {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  .brand { font-weight: 650; margin-right: 12px; }
+  .wrap { max-width: 1100px; width: 100%; margin: 0 auto; padding: 16px; }
+  @media (max-width: 900px) {
+    .app { flex-direction: column; }
+    .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--line); }
+    .side-nav { margin-left: 10px; }
+  }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .input, .select {
+    background: var(--row); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; font: inherit; min-width: 140px;
+  }
+  .input { flex: 1; min-width: 180px; }
+  .btn {
+    border: 1px solid var(--line); background: var(--btn); color: var(--ink);
+    border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer;
+  }
+  .btn:hover { background: var(--btn-h); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-ghost { background: transparent; }
+  .stats { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .card {
+    display: grid; grid-template-columns: 28px 96px 1fr auto; gap: 12px; align-items: center;
+    background: var(--row); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+  }
+  .thumb {
+    width: 96px; height: 64px; border-radius: 8px; background: #0e1016 center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px;
+  }
+  .thumb.portrait { width: 56px; height: 72px; justify-self: center; }
+  .title { font-weight: 650; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 12px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { background: var(--chip); color: var(--muted); border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+  .tag.accent { color: var(--accent); border: 1px solid rgba(232,163,23,.35); }
+  .badge {
+    position: absolute; left: 4px; bottom: 4px; background: rgba(0,0,0,.72);
+    color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 4px;
+  }
+  .thumb-wrap { position: relative; justify-self: center; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 16px; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 4px; }
+  .pill { font-size: 11px; color: var(--muted); background: #161a22; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+    background: #10131a; border: 1px solid var(--line); color: var(--ink);
+    padding: 10px 14px; border-radius: 10px; display: none; z-index: 80; max-width: 90vw;
+  }
+  .toast.show { display: block; }
+  .mask {
+    position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none;
+    align-items: center; justify-content: center; padding: 16px; z-index: 40;
+  }
+  .mask.open { display: flex; }
+  .modal {
+    width: min(920px, 100%); max-height: min(90vh, 860px); overflow: auto;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  }
+  .modal.sm { width: min(480px, 100%); }
+  .hd { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .hd h2 { margin: 0; font-size: 16px; }
+  .bd { padding: 16px; }
+  .ft { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+  .detail {
+    display: grid; grid-template-columns: 1.2fr .9fr; gap: 16px;
+  }
+  @media (max-width: 800px) { .detail { grid-template-columns: 1fr; } .card { grid-template-columns: 28px 72px 1fr; } .actions { grid-column: 1 / -1; } }
+  .player {
+    background: #0b0d12; border-radius: 12px; min-height: 280px;
+    display: flex; align-items: center; justify-content: center; color: var(--muted);
+    background-size: cover; background-position: center;
+  }
+  .kv { display: grid; grid-template-columns: 72px 1fr; gap: 6px 10px; font-size: 13px; margin: 10px 0; }
+  .kv span { color: var(--muted); }
+  .kv .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+  .eps { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+  .ep {
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px; text-align: center;
+    color: var(--muted); font-size: 12px; background: var(--row);
+  }
+  .ep.on { border-color: var(--accent); color: var(--accent); }
+  .ep-card {
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--row);
+    display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left;
+  }
+  .ep-card.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px rgba(232,163,23,.35); }
+  .ep-card .ep-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ep-card .ep-name { font-weight: 650; }
+  .ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+  .modal.md { width: min(720px, 100%); }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; }
+  .switches { display: grid; gap: 8px; }
+  .sw {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--row); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  }
+  .sw button {
+    width: 44px; height: 26px; border-radius: 999px; border: 0; background: #3a4150; position: relative; cursor: pointer;
+  }
+  .sw button.on { background: var(--ok); }
+  .sw button i {
+    position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s;
+  }
+  .sw button.on i { left: 21px; }
+  .warn {
+    background: rgba(232,163,23,.12); border: 1px solid rgba(232,163,23,.35);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px;
+  }
+  .warn ul { margin: 6px 0 0; padding-left: 18px; }
+  .list-head {
+    display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center;
+    padding: 8px 12px; margin-bottom: 8px; border: 1px solid var(--line);
+    border-radius: 10px; background: #161922; color: var(--muted); font-size: 12px;
+  }
+  .pager {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
+  }
+  .pager-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pager-btns .btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .pager-btns .btn:disabled { opacity: .4; cursor: not-allowed; }
+</style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="内容中心">
+      <div class="side-brand">方舟</div>
+      <div class="side-group">
+        <span style="display:inline-flex;align-items:center">
+          <span class="ico">✎</span>内容中心
+        </span>
+        <span class="meta">▾</span>
+      </div>
+      <nav class="side-nav">
+        <button type="button" class="side-item" data-nav="stub"><span class="ico">⬡</span>工作流监控</button>
+        <button type="button" class="side-item" data-nav="stub"><span class="ico">▤</span>文章管理</button>
+        <button type="button" class="side-item" data-nav="stub"><span class="ico">☺</span>CMS 账号</button>
+        <button type="button" class="side-item" data-nav="stub"><span class="ico">🤖</span>AI评论</button>
+        <button type="button" class="side-item" data-nav="stub"><span class="ico">✓</span>AI评论审核</button>
+        <button type="button" class="side-item" data-nav="stub"><span class="ico">☺</span>用户审核</button>
+        <button type="button" class="side-item" data-nav="stub"><span class="ico">💬</span>社区评论</button>
+        <button type="button" class="side-item" data-nav="stub"><span class="ico">✎</span>社区帖子</button>
+        <button type="button" class="side-item" data-nav="stub"><span class="ico">⌁</span>审核自动化</button>
+        <button type="button" class="side-item on" data-nav="lsj"><span class="ico">▶</span>老司机片库</button>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <div class="brand">老司机片库</div>
+        <span class="meta">内容中心 · 左侧菜单入口</span>
+      </header>
+
+      <main class="wrap">
+        <div class="toolbar">
+          <input class="input" id="q" placeholder="搜标题 / 番号" />
+          <select class="select" id="cat">
+            <option value="">全部分类</option>
+            <option value="AV">日本 AV</option>
+            <option value="国产视频">国产视频</option>
+            <option value="短剧">短剧</option>
+          </select>
+          <select class="select" id="order">
+            <option value="issue_date">按发行日</option>
+            <option value="updated_at">按更新时间</option>
+          </select>
+          <button type="button" class="btn" id="btn-filter">筛选</button>
+          <button type="button" class="btn btn-primary" id="btn-batch" disabled>批量导入（0）</button>
+        </div>
+        <div class="stats" id="stats">默认仅展示：已上架 · 处理成功 · 列表不标已导入</div>
+        <div class="list-head">
+          <input type="checkbox" id="chk-page" title="当页全选" />
+          <label for="chk-page" style="cursor:pointer;user-select:none">当页全选</label>
+          <span id="page-hint">—</span>
+        </div>
+        <div class="list" id="list"></div>
+        <div class="pager" id="pager"></div>
+        <p class="note">多集：点「选集导入」先弹窗勾集（可全选本剧 / 只导部分集），再进导入配置。单集直接导入配置。列表批量仍按「部」整部导入。详情内也可勾集后导入。</p>
+      </main>
+    </div>
+  </div>
+
+  <div class="mask" id="mask-detail">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="hd">
+        <h2 id="d-title">详情</h2>
+        <button type="button" class="btn btn-ghost" data-close="detail">关闭</button>
+      </div>
+      <div class="bd detail">
+        <div>
+          <div class="player" id="d-player">预览区（Demo）</div>
+          <div class="meta" style="margin-top:8px" id="d-ep-hint">勾选要导入的集；点集卡片可预览切换</div>
+          <div class="list-head" style="margin-top:10px" id="d-ep-bar">
+            <input type="checkbox" id="d-ep-all" />
+            <label for="d-ep-all" style="cursor:pointer;user-select:none">全选本剧</label>
+            <span id="d-ep-count">已选 0 集</span>
+          </div>
+          <div class="ep-grid" id="d-eps"></div>
+        </div>
+        <div>
+          <div class="tags" id="d-tags"></div>
+          <div class="kv" id="d-kv"></div>
+          <p class="meta" id="d-desc"></p>
+          <div class="actions" style="margin-top:16px;justify-content:flex-start;flex-wrap:wrap">
+            <button type="button" class="btn" id="d-import-all">整部导入</button>
+            <button type="button" class="btn btn-primary" id="d-import">导入选中集</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mask" id="mask-eps">
+    <div class="modal md" role="dialog" aria-modal="true">
+      <div class="hd">
+        <h2 id="eps-title">选集导入</h2>
+        <button type="button" class="btn btn-ghost" data-close="eps">关闭</button>
+      </div>
+      <div class="bd">
+        <div class="list-head">
+          <input type="checkbox" id="eps-all" />
+          <label for="eps-all" style="cursor:pointer;user-select:none">全选本剧</label>
+          <span id="eps-count">已选 0 集</span>
+        </div>
+        <div class="ep-grid" id="eps-grid"></div>
+        <p class="meta" style="margin-top:10px">可只导部分集；下一步再选项目与处理开关。</p>
+      </div>
+      <div class="ft">
+        <button type="button" class="btn" data-close="eps">取消</button>
+        <button type="button" class="btn" id="eps-whole">整部全选并继续</button>
+        <button type="button" class="btn btn-primary" id="eps-next">下一步（导入选中集）</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mask" id="mask-import">
+    <div class="modal sm" role="dialog" aria-modal="true">
+      <div class="hd">
+        <h2>导入到项目</h2>
+        <button type="button" class="btn btn-ghost" data-close="import">关闭</button>
+      </div>
+      <div class="bd">
+        <p class="meta" id="imp-summary">将导入 0 部</p>
+        <div class="field">
+          <label>选择项目 *</label>
+          <select class="select" id="imp-project" style="width:100%">
+            <option value="">请选择</option>
+            <option value="p1">51爆料</option>
+            <option value="p2">91吃瓜</option>
+            <option value="p3">黑料不打烊</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>导入去向 *</label>
+          <select class="select" id="imp-dest" style="width:100%">
+            <option value="edit">到文章编辑</option>
+            <option value="push">直接推送到业务后台</option>
+          </select>
+        </div>
+        <div class="switches">
+          <div class="sw"><span>视频去水印</span><button type="button" class="on" data-sw="rm"><i></i></button></div>
+          <div class="sw"><span>加水印</span><button type="button" class="on" data-sw="add"><i></i></button></div>
+          <div class="sw"><span>视频镜像翻转</span><button type="button" data-sw="flip"><i></i></button></div>
+          <div class="sw"><span>AI 生成文案</span><button type="button" class="on" data-sw="ai"><i></i></button></div>
+        </div>
+        <p class="meta" style="margin-top:10px">项目未配水印时仍可提交（不拦截）。无封面选择。</p>
+      </div>
+      <div class="ft">
+        <button type="button" class="btn" data-close="import">取消</button>
+        <button type="button" class="btn btn-primary" id="imp-next">下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mask" id="mask-dup">
+    <div class="modal sm" role="dialog" aria-modal="true">
+      <div class="hd">
+        <h2>重复导入提醒</h2>
+        <button type="button" class="btn btn-ghost" data-close="dup">关闭</button>
+      </div>
+      <div class="bd">
+        <div class="warn">
+          下列内容曾导入到该项目，继续将再次占用处理资源：
+          <ul id="dup-list"></ul>
+        </div>
+      </div>
+      <div class="ft">
+        <button type="button" class="btn" data-close="dup">取消</button>
+        <button type="button" class="btn" id="dup-skip">仅导入未导入过的</button>
+        <button type="button" class="btn btn-primary" id="dup-all">继续导入（含已导入）</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var PAGE_SIZE = 5;
+  var NAMES = [
+    "小白花的堕落", "漂亮干姐姐", "艳母", "奴隶改造", "木筏求生", "公公与哺乳期儿媳",
+    "漫画原著健身教练", "妈妈是舞厅小姐", "禁断家政课", "雨夜便利店", "都市迷局",
+    "重生之商业帝国", "校花的贴身保镖", "隔壁姐姐", "温泉旅馆", "深夜出租屋",
+    "海岛求生日记", "律师的秘密", "女上司的考验", "健身房偶遇"
+  ];
+  var CATS = ["AV", "国产视频", "短剧"];
+  var TAG_POOL = [
+    { name: "女性向", group: "剧情" }, { name: "护士", group: "角色" },
+    { name: "短剧", group: "类型" }, { name: "连载", group: "状态" },
+    { name: "剧情", group: "剧情" }, { name: "都市", group: "题材" }
+  ];
+
+  function mkLinks(n, base) {
+    var a = [];
+    for (var i = 1; i <= n; i++) a.push({ name: n > 1 ? ("第 " + i + " 集") : "正片", duration: base || 240 });
+    return a;
+  }
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function day(i) {
+    var m = (i % 12) + 1, d = (i % 27) + 1;
+    return "2026-" + pad(m) + "-" + pad(d);
+  }
+
+  var ALL = [];
+  /* 固定样例（含重复导入 mid） */
+  ALL.push({
+    id: "d90f118f989f089a", mid: "76e72b9dd90f118f989f089a7dea0396",
+    name: "示例 AV 标题 · 横屏", cat_name: "AV", status_text: "已上架", file_status_text: "处理成功",
+    img_type: "long", width: 1280, height: 720, duration: 375,
+    video: { res_tier: "720p", score: "55", bitrate_ok: "y" },
+    cover: { quality: "84", verdict: "good", animated: "n" },
+    tags: [{ name: "女性向", group: "剧情" }, { name: "剧情", group: "剧情" }],
+    number: "695-HINAMI-03", issue_date: "2019-07-11", show_at: "2026-09-28 10:19:44",
+    actor: "示例演员", description: "列表接口 description 摘要……",
+    source_site: "missav.ws", source_name: "来源站点片源名", is_more_link: "n",
+    links: mkLinks(1, 375)
+  });
+  ALL.push({
+    id: "85553f7c56447f38", mid: "4ce5b33a85553f7c56447f38a9d2513f",
+    name: "国产短视频示例", cat_name: "国产视频", status_text: "已上架", file_status_text: "处理成功",
+    img_type: "short", width: 720, height: 1280, duration: 1889,
+    video: { res_tier: "720p", score: "52", bitrate_ok: "y" },
+    cover: { quality: "81", verdict: "good", animated: "n" },
+    tags: [{ name: "护士", group: "角色" }],
+    number: "", issue_date: "", show_at: "2026-10-09 08:00:00",
+    actor: "", description: "", source_site: "", source_name: "", is_more_link: "n",
+    links: mkLinks(1, 1889)
+  });
+  ALL.push({
+    id: "b0b01f79c7aeeaf3", mid: "mid-short-drama-3",
+    name: "妈妈是舞厅小姐", cat_name: "短剧", status_text: "已上架", file_status_text: "处理成功",
+    img_type: "short", width: 720, height: 1280, duration: 3540,
+    video: { res_tier: "720p", score: "60", bitrate_ok: "y" },
+    cover: { quality: "78", verdict: "ok", animated: "n" },
+    tags: [{ name: "短剧", group: "类型" }, { name: "连载", group: "状态" }],
+    number: "", issue_date: "2026-12-17", show_at: "2026-12-17 16:36:00",
+    actor: "", description: "示例短剧简介。导入按整部；分集来自 links[]，只读预览。",
+    source_site: "lsj", source_name: "短剧源", is_more_link: "y",
+    links: mkLinks(15, 236)
+  });
+
+  for (var i = 0; i < 27; i++) {
+    var cat = CATS[i % CATS.length];
+    var short = cat !== "AV";
+    var eps = cat === "短剧" ? (8 + (i % 8)) : 1;
+    var dur = short ? (900 + i * 37) : (300 + i * 21);
+    ALL.push({
+      id: "gen-" + i, mid: "mid-gen-" + i,
+      name: NAMES[i % NAMES.length] + (i >= NAMES.length ? (" · " + (i + 1)) : ""),
+      cat_name: cat, status_text: "已上架", file_status_text: "处理成功",
+      img_type: short ? "short" : "long",
+      width: short ? 720 : 1280, height: short ? 1280 : 720, duration: dur,
+      video: { res_tier: i % 5 === 0 ? "1080p" : "720p", score: String(40 + (i % 50)), bitrate_ok: "y" },
+      cover: { quality: String(60 + (i % 35)), verdict: i % 7 === 0 ? "ok" : "good", animated: "n" },
+      tags: [TAG_POOL[i % TAG_POOL.length], TAG_POOL[(i + 2) % TAG_POOL.length]],
+      number: cat === "AV" ? ("DEMO-" + pad(i + 1)) : "",
+      issue_date: day(i + 3), show_at: day(i + 5) + " " + pad(8 + (i % 10)) + ":30:00",
+      actor: i % 3 === 0 ? ("演员" + (i % 9 + 1)) : "",
+      description: "Demo 生成条目 #" + (i + 1),
+      source_site: cat === "AV" ? "missav.ws" : "lsj", source_name: "片库源",
+      is_more_link: eps > 1 ? "y" : "n",
+      links: mkLinks(eps, Math.floor(dur / eps))
+    });
+  }
+  ALL.push({
+    id: "x-off", mid: "mid-off", name: "下架示例（默认不展示）", cat_name: "AV",
+    status_text: "已下架", file_status_text: "处理成功", img_type: "long", width: 1280, height: 720,
+    duration: 100, video: { res_tier: "480p", score: "40", bitrate_ok: "n" },
+    cover: { quality: "50", verdict: "weak", animated: "n" }, tags: [], number: "X-9",
+    issue_date: "2026-01-01", show_at: "", actor: "", description: "", is_more_link: "n",
+    source_site: "", links: mkLinks(1, 100)
+  });
+  ALL.push({
+    id: "x-proc", mid: "mid-proc", name: "处理中示例（默认不展示）", cat_name: "国产视频",
+    status_text: "已上架", file_status_text: "处理中", img_type: "short", width: 720, height: 1280,
+    duration: 200, video: { res_tier: "720p", score: "0", bitrate_ok: "n" },
+    cover: { quality: "0", verdict: "", animated: "n" }, tags: [], number: "",
+    issue_date: "2026-12-01", show_at: "", actor: "", description: "", is_more_link: "n",
+    source_site: "", links: mkLinks(1, 200)
+  });
+
+  var imported = { p1: { "4ce5b33a85553f7c56447f38a9d2513f": 1, "mid-short-drama-3": 1 } };
+  var state = {
+    selected: {}, pendingIds: [], pendingJobs: [], detailId: null, page: 1,
+    epPickId: null, epPick: {}, detailEp: {}, previewEp: 0,
+    sw: { rm: true, add: true, flip: false, ai: true }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function toast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove("show"); }, 2400);
+  }
+  function fmtDur(s) {
+    s = parseInt(s, 10) || 0;
+    var m = Math.floor(s / 60), h = Math.floor(m / 60);
+    m = m % 60; s = s % 60;
+    if (h) return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    return m + ":" + String(s).padStart(2, "0");
+  }
+  function epCount(v) { return (v.links && v.links.length) ? v.links.length : 1; }
+  function filtered() {
+    var q = $("q").value.trim().toLowerCase();
+    var cat = $("cat").value;
+    var order = $("order").value;
+    var rows = ALL.filter(function (v) {
+      if (v.status_text !== "已上架" || v.file_status_text !== "处理成功") return false;
+      if (cat && v.cat_name.indexOf(cat) === -1 && !(cat === "AV" && v.cat_name === "AV")) return false;
+      if (q && (v.name + (v.number || "") + v.cat_name + (v.actor || "")).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    rows.sort(function (a, b) {
+      if (order === "updated_at") return String(b.show_at || "").localeCompare(String(a.show_at || ""));
+      return String(b.issue_date || "").localeCompare(String(a.issue_date || ""));
+    });
+    return rows;
+  }
+  function pageCount(total) { return Math.max(1, Math.ceil(total / PAGE_SIZE)); }
+  function pageRows() {
+    var rows = filtered();
+    var pages = pageCount(rows.length);
+    if (state.page > pages) state.page = pages;
+    if (state.page < 1) state.page = 1;
+    var start = (state.page - 1) * PAGE_SIZE;
+    return { all: rows, page: rows.slice(start, start + PAGE_SIZE), pages: pages, start: start };
+  }
+  function selectedFilteredIds() {
+    return filtered().filter(function (v) { return state.selected[v.id]; }).map(function (v) { return v.id; });
+  }
+  function syncBatch() {
+    var n = selectedFilteredIds().length;
+    $("btn-batch").disabled = n === 0;
+    $("btn-batch").textContent = "批量导入（" + n + "）";
+    syncPageSelect();
+  }
+  function syncPageSelect() {
+    var pack = pageRows();
+    var all = $("chk-page");
+    if (!pack.page.length) {
+      all.checked = false;
+      all.indeterminate = false;
+      all.disabled = true;
+      return;
+    }
+    all.disabled = false;
+    var on = 0;
+    pack.page.forEach(function (v) { if (state.selected[v.id]) on++; });
+    all.checked = on === pack.page.length;
+    all.indeterminate = on > 0 && on < pack.page.length;
+  }
+  function tagHtml(tags) {
+    return (tags || []).slice(0, 4).map(function (t) {
+      var label = t.group ? t.name + " · " + t.group : t.name;
+      return '<span class="tag">' + label + "</span>";
+    }).join("");
+  }
+  function renderPager(pack) {
+    var html = '<div class="meta">第 ' + state.page + " / " + pack.pages + " 页 · 每页 " + PAGE_SIZE + " 部</div>";
+    html += '<div class="pager-btns">';
+    html += '<button type="button" class="btn" data-page="prev"' + (state.page <= 1 ? " disabled" : "") + ">上一页</button>";
+    var maxBtn = Math.min(pack.pages, 8);
+    var from = Math.max(1, Math.min(state.page - 3, pack.pages - maxBtn + 1));
+    if (from < 1) from = 1;
+    for (var p = from; p < from + maxBtn && p <= pack.pages; p++) {
+      html += '<button type="button" class="btn' + (p === state.page ? " on" : "") + '" data-page="' + p + '">' + p + "</button>";
+    }
+    html += '<button type="button" class="btn" data-page="next"' + (state.page >= pack.pages ? " disabled" : "") + ">下一页</button>";
+    html += "</div>";
+    $("pager").innerHTML = html;
+  }
+  function render() {
+    var pack = pageRows();
+    var sel = selectedFilteredIds().length;
+    $("stats").textContent = "筛选结果 " + pack.all.length + " 部（方案甲）· 已勾选 " + sel + " · 列表不标已导入";
+    $("page-hint").textContent = pack.all.length
+      ? ("本页 " + pack.page.length + " 部 · 第 " + (pack.start + 1) + "–" + (pack.start + pack.page.length) + " / " + pack.all.length)
+      : "无数据";
+    $("list").innerHTML = pack.page.map(function (v) {
+      var checked = state.selected[v.id] ? "checked" : "";
+      var thumbCls = v.img_type === "short" ? "thumb portrait" : "thumb";
+      var orient = v.img_type === "short" ? "竖屏" : "横屏";
+      var more = v.is_more_link === "y" ? '<span class="tag accent">多集 ' + epCount(v) + "</span>" : "";
+      var pills = [
+        v.cat_name, v.status_text, fmtDur(v.duration),
+        (v.video && v.video.res_tier) || "",
+        v.width && v.height ? (v.width + "×" + v.height) : "",
+        orient, v.number || "",
+        v.issue_date ? ("发行 " + v.issue_date) : "",
+        v.show_at ? ("上架 " + v.show_at) : "",
+        v.actor ? ("演员 " + v.actor) : "",
+        v.cover && v.cover.verdict ? ("封面 " + v.cover.verdict + (v.cover.quality ? "/" + v.cover.quality : "")) : ""
+      ].filter(Boolean).map(function (t) { return '<span class="pill">' + t + "</span>"; }).join("");
+      return (
+        '<div class="card" data-id="' + v.id + '">' +
+          '<input type="checkbox" data-check="' + v.id + '" ' + checked + ' />' +
+          '<div class="thumb-wrap"><div class="' + thumbCls + '">封面<span class="badge">' + orient + "</span></div></div>" +
+          '<div>' +
+            '<div class="title">' + v.name + "</div>" +
+            '<div class="meta-row">' + pills + "</div>" +
+            '<div class="tags">' + more + tagHtml(v.tags) + "</div>" +
+          "</div>" +
+          '<div class="actions">' +
+            '<button type="button" class="btn" data-detail="' + v.id + '">详情</button>' +
+            '<button type="button" class="btn btn-primary" data-import="' + v.id + '">' +
+              (epCount(v) > 1 ? "选集导入" : "导入") +
+            "</button>" +
+          "</div>" +
+        "</div>"
+      );
+    }).join("") || '<p class="meta">无匹配结果</p>';
+    renderPager(pack);
+    syncBatch();
+  }
+
+  function openMask(name) { $("mask-" + name).classList.add("open"); }
+  function closeMask(name) { $("mask-" + name).classList.remove("open"); }
+  function findItem(id) { return ALL.filter(function (x) { return x.id === id; })[0]; }
+  function isMulti(v) { return epCount(v) > 1; }
+  function epKeys(map) {
+    return Object.keys(map).filter(function (k) { return map[k]; }).map(function (k) { return parseInt(k, 10); });
+  }
+  function syncEpPickCount() {
+    var v = findItem(state.epPickId);
+    if (!v) return;
+    var n = epKeys(state.epPick).length;
+    $("eps-count").textContent = "已选 " + n + " / " + epCount(v) + " 集";
+    var all = $("eps-all");
+    all.checked = n === epCount(v) && n > 0;
+    all.indeterminate = n > 0 && n < epCount(v);
+  }
+  function renderEpPickGrid() {
+    var v = findItem(state.epPickId);
+    if (!v) return;
+    $("eps-grid").innerHTML = (v.links || []).map(function (l, i) {
+      var on = state.epPick[i] ? " on" : "";
+      var ck = state.epPick[i] ? "checked" : "";
+      return (
+        '<div class="ep-card' + on + '" data-ep-pick="' + i + '">' +
+          '<div class="ep-top"><input type="checkbox" data-ep-pick-ck="' + i + '" ' + ck + ' /><span class="meta">#' + (i + 1) + "</span></div>" +
+          '<div class="ep-name">' + l.name + "</div>" +
+          '<div class="meta">' + (l.duration ? fmtDur(l.duration) : "—") + "</div>" +
+        "</div>"
+      );
+    }).join("");
+    syncEpPickCount();
+  }
+  function openEpPick(id) {
+    var v = findItem(id);
+    if (!v) return;
+    state.epPickId = id;
+    state.epPick = {};
+    (v.links || []).forEach(function (_, i) { state.epPick[i] = true; });
+    $("eps-title").textContent = "选集导入 · " + v.name;
+    renderEpPickGrid();
+    openMask("eps");
+  }
+  function syncDetailEp() {
+    var v = findItem(state.detailId);
+    if (!v) return;
+    var n = epKeys(state.detailEp).length;
+    $("d-ep-count").textContent = "已选 " + n + " / " + epCount(v) + " 集";
+    var all = $("d-ep-all");
+    all.checked = n === epCount(v) && n > 0;
+    all.indeterminate = n > 0 && n < epCount(v);
+    $("d-import").disabled = n === 0;
+  }
+  function renderDetailEps(v) {
+    $("d-eps").innerHTML = (v.links || []).map(function (l, i) {
+      var on = state.detailEp[i] ? " on" : "";
+      var prev = state.previewEp === i ? " style=\"outline:1px solid rgba(232,163,23,.5)\"" : "";
+      var ck = state.detailEp[i] ? "checked" : "";
+      return (
+        '<div class="ep-card' + on + '" data-d-ep="' + i + '"' + prev + ">" +
+          '<div class="ep-top"><input type="checkbox" data-d-ep-ck="' + i + '" ' + ck + ' /><span class="meta">EP' + (i + 1) + "</span></div>" +
+          '<div class="ep-name">' + l.name + "</div>" +
+          '<div class="meta">' + (l.duration ? fmtDur(l.duration) : "—") + "</div>" +
+        "</div>"
+      );
+    }).join("");
+    syncDetailEp();
+  }
+
+  function openDetail(id) {
+    var v = findItem(id);
+    if (!v) return;
+    state.detailId = id;
+    state.previewEp = 0;
+    state.detailEp = {};
+    (v.links || []).forEach(function (_, i) { state.detailEp[i] = true; });
+    $("d-title").textContent = v.name;
+    $("d-player").textContent = "预览区（Demo）· " + (v.img_type === "short" ? "竖屏" : "横屏") + " · " + ((v.video && v.video.res_tier) || "");
+    $("d-tags").innerHTML = tagHtml(v.tags) + (isMulti(v) ? '<span class="tag accent">多集可选集</span>' : "");
+    $("d-ep-hint").textContent = isMulti(v) ? "勾选要导入的集；点卡片可切换预览" : "单集内容，可直接导入";
+    $("d-ep-bar").style.display = isMulti(v) ? "" : "none";
+    $("d-import-all").style.display = isMulti(v) ? "" : "none";
+    $("d-import").textContent = isMulti(v) ? "导入选中集" : "导入";
+    $("d-kv").innerHTML =
+      "<span>分类</span><div>" + v.cat_name + "</div>" +
+      "<span>状态</span><div>" + v.status_text + " · " + v.file_status_text + "</div>" +
+      "<span>集数</span><div>" + epCount(v) + " 集（可选集导入）</div>" +
+      "<span>时长</span><div>" + fmtDur(v.duration) + "</div>" +
+      "<span>画面</span><div>" + ((v.video && v.video.res_tier) || "") + " · " + (v.img_type === "short" ? "竖屏" : "横屏") + " · " + v.width + "×" + v.height + "</div>" +
+      "<span>番号</span><div>" + (v.number || "—") + "</div>" +
+      "<span>发行日</span><div>" + (v.issue_date || "—") + "</div>" +
+      "<span>上架</span><div>" + (v.show_at || "—") + "</div>" +
+      "<span>演员</span><div>" + (v.actor || "—") + "</div>" +
+      "<span>来源</span><div>" + ([v.source_site, v.source_name].filter(Boolean).join(" · ") || "—") + "</div>" +
+      "<span>封面</span><div>" + (v.cover ? (v.cover.verdict + " / " + v.cover.quality) : "—") + "</div>" +
+      "<span>视频 ID</span><div class=\"mono\">" + v.id + "</div>" +
+      "<span>mid</span><div class=\"mono\">" + v.mid + "</div>";
+    $("d-desc").textContent = v.description || "暂无简介。";
+    renderDetailEps(v);
+    openMask("detail");
+  }
+
+  function jobsSummary(jobs) {
+    var titles = jobs.length;
+    var eps = 0;
+    jobs.forEach(function (j) { eps += (j.epIndexes && j.epIndexes.length) ? j.epIndexes.length : 0; });
+    if (jobs.length === 1 && jobs[0].whole) {
+      return "将导入《" + findItem(jobs[0].id).name + "》整部（" + eps + " 集）";
+    }
+    if (jobs.length === 1) {
+      return "将导入《" + findItem(jobs[0].id).name + "》已选 " + eps + " 集";
+    }
+    return "将导入 " + titles + " 部（批量按整部，合计 " + eps + " 集；不含封面选择）";
+  }
+
+  function openImportJobs(jobs) {
+    state.pendingJobs = jobs.slice();
+    state.pendingIds = jobs.map(function (j) { return j.id; });
+    $("imp-summary").textContent = jobsSummary(jobs);
+    $("imp-project").value = "";
+    openMask("import");
+  }
+
+  function openImport(ids) {
+    if (ids.length === 1) {
+      var v = findItem(ids[0]);
+      if (v && isMulti(v)) {
+        openEpPick(ids[0]);
+        return;
+      }
+      openImportJobs([{ id: ids[0], epIndexes: [0], whole: true }]);
+      return;
+    }
+    var jobs = ids.map(function (id) {
+      var v = findItem(id);
+      var idxs = (v.links || []).map(function (_, i) { return i; });
+      return { id: id, epIndexes: idxs, whole: true };
+    });
+    openImportJobs(jobs);
+  }
+
+  function collectSwitches() {
+    return {
+      rm: state.sw.rm, add: state.sw.add, flip: state.sw.flip, ai: state.sw.ai,
+      dest: $("imp-dest").value, project: $("imp-project").value
+    };
+  }
+
+  function dupsFor(project, ids) {
+    var map = imported[project] || {};
+    return ids.filter(function (id) {
+      var v = ALL.filter(function (x) { return x.id === id; })[0];
+      return v && map[v.mid];
+    });
+  }
+
+  function doSubmit(jobs) {
+    var cfg = collectSwitches();
+    var epTotal = 0;
+    jobs.forEach(function (j) { epTotal += (j.epIndexes || []).length; });
+    closeMask("dup");
+    closeMask("import");
+    closeMask("eps");
+    closeMask("detail");
+    state.selected = {};
+    state.pendingJobs = [];
+    render();
+    toast("已提交导入 " + jobs.length + " 部 / " + epTotal + " 集 → " + ($("imp-project").selectedOptions[0].text) + " · " + (cfg.dest === "edit" ? "文章编辑" : "直推后台"));
+    console.log("import", { jobs: jobs, cfg: cfg });
+  }
+
+  function trySubmit() {
+    var project = $("imp-project").value;
+    if (!project) { toast("请先选择项目"); return; }
+    var jobs = state.pendingJobs.length ? state.pendingJobs : state.pendingIds.map(function (id) {
+      var v = findItem(id);
+      return { id: id, epIndexes: (v.links || []).map(function (_, i) { return i; }), whole: true };
+    });
+    var ids = jobs.map(function (j) { return j.id; });
+    var dups = dupsFor(project, ids);
+    if (dups.length) {
+      $("dup-list").innerHTML = dups.map(function (id) {
+        var v = findItem(id);
+        return "<li>" + v.name + "</li>";
+      }).join("");
+      openMask("dup");
+      return;
+    }
+    doSubmit(jobs);
+  }
+
+  $("list").addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.getAttribute("data-check") != null) {
+      state.selected[t.getAttribute("data-check")] = t.checked;
+      syncBatch();
+      return;
+    }
+    if (t.getAttribute("data-detail")) openDetail(t.getAttribute("data-detail"));
+    if (t.getAttribute("data-import")) openImport([t.getAttribute("data-import")]);
+  });
+  function applyFilter() { state.page = 1; render(); }
+  $("btn-filter").addEventListener("click", applyFilter);
+  $("q").addEventListener("keydown", function (e) { if (e.key === "Enter") applyFilter(); });
+  $("chk-page").addEventListener("change", function () {
+    var on = $("chk-page").checked;
+    pageRows().page.forEach(function (v) { state.selected[v.id] = on; });
+    render();
+  });
+  $("pager").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-page]");
+    if (!btn || btn.disabled) return;
+    var v = btn.getAttribute("data-page");
+    var pages = pageRows().pages;
+    if (v === "prev") state.page = Math.max(1, state.page - 1);
+    else if (v === "next") state.page = Math.min(pages, state.page + 1);
+    else state.page = parseInt(v, 10) || 1;
+    render();
+  });
+  $("btn-batch").addEventListener("click", function () {
+    openImport(selectedFilteredIds());
+  });
+  $("d-import").addEventListener("click", function () {
+    if (!state.detailId) return;
+    var idxs = epKeys(state.detailEp);
+    if (!idxs.length) { toast("请先勾选至少一集"); return; }
+    var v = findItem(state.detailId);
+    openImportJobs([{ id: state.detailId, epIndexes: idxs, whole: idxs.length === epCount(v) }]);
+  });
+  $("d-import-all").addEventListener("click", function () {
+    if (!state.detailId) return;
+    var v = findItem(state.detailId);
+    var idxs = (v.links || []).map(function (_, i) { return i; });
+    openImportJobs([{ id: state.detailId, epIndexes: idxs, whole: true }]);
+  });
+  $("d-ep-all").addEventListener("change", function () {
+    var v = findItem(state.detailId);
+    if (!v) return;
+    var on = $("d-ep-all").checked;
+    state.detailEp = {};
+    (v.links || []).forEach(function (_, i) { state.detailEp[i] = on; });
+    renderDetailEps(v);
+  });
+  $("d-eps").addEventListener("click", function (e) {
+    var ck = e.target.closest("[data-d-ep-ck]");
+    var card = e.target.closest("[data-d-ep]");
+    if (!card) return;
+    var i = parseInt(card.getAttribute("data-d-ep"), 10);
+    state.previewEp = i;
+    var v = findItem(state.detailId);
+    if (ck) {
+      state.detailEp[i] = ck.checked;
+    } else if (e.target.tagName !== "INPUT") {
+      state.detailEp[i] = !state.detailEp[i];
+    }
+    if (v && v.links[i]) {
+      $("d-player").textContent = "预览 · " + v.links[i].name + " · " + (v.links[i].duration ? fmtDur(v.links[i].duration) : "");
+    }
+    renderDetailEps(v);
+  });
+  $("eps-grid").addEventListener("click", function (e) {
+    var card = e.target.closest("[data-ep-pick]");
+    if (!card) return;
+    var i = parseInt(card.getAttribute("data-ep-pick"), 10);
+    var ck = e.target.closest("[data-ep-pick-ck]");
+    if (ck) state.epPick[i] = ck.checked;
+    else if (e.target.tagName !== "INPUT") state.epPick[i] = !state.epPick[i];
+    renderEpPickGrid();
+  });
+  $("eps-all").addEventListener("change", function () {
+    var v = findItem(state.epPickId);
+    if (!v) return;
+    var on = $("eps-all").checked;
+    state.epPick = {};
+    (v.links || []).forEach(function (_, i) { state.epPick[i] = on; });
+    renderEpPickGrid();
+  });
+  $("eps-whole").addEventListener("click", function () {
+    var v = findItem(state.epPickId);
+    if (!v) return;
+    state.epPick = {};
+    (v.links || []).forEach(function (_, i) { state.epPick[i] = true; });
+    closeMask("eps");
+    openImportJobs([{ id: state.epPickId, epIndexes: epKeys(state.epPick), whole: true }]);
+  });
+  $("eps-next").addEventListener("click", function () {
+    var idxs = epKeys(state.epPick);
+    if (!idxs.length) { toast("请先勾选至少一集"); return; }
+    var v = findItem(state.epPickId);
+    closeMask("eps");
+    openImportJobs([{ id: state.epPickId, epIndexes: idxs, whole: idxs.length === epCount(v) }]);
+  });
+  $("imp-next").addEventListener("click", trySubmit);
+  $("dup-all").addEventListener("click", function () { doSubmit(state.pendingJobs); });
+  $("dup-skip").addEventListener("click", function () {
+    var project = $("imp-project").value;
+    var dups = dupsFor(project, state.pendingJobs.map(function (j) { return j.id; }));
+    var set = {};
+    dups.forEach(function (id) { set[id] = 1; });
+    var rest = state.pendingJobs.filter(function (j) { return !set[j.id]; });
+    if (!rest.length) { toast("没有可导入的未导入条目"); closeMask("dup"); return; }
+    doSubmit(rest);
+  });
+
+  document.querySelectorAll("[data-close]").forEach(function (btn) {
+    btn.addEventListener("click", function () { closeMask(btn.getAttribute("data-close")); });
+  });
+  // 编辑类弹窗：点遮罩不关
+  ["mask-detail", "mask-import", "mask-dup", "mask-eps"].forEach(function (id) {
+    $(id).addEventListener("click", function (e) { if (e.target === $(id)) toast("请点关闭或取消"); });
+  });
+  document.querySelectorAll("[data-sw]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var k = btn.getAttribute("data-sw");
+      state.sw[k] = !state.sw[k];
+      btn.classList.toggle("on", state.sw[k]);
+    });
+  });
+
+  document.querySelectorAll("[data-nav]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.getAttribute("data-nav") === "lsj") return;
+      toast("Demo 仅演示「老司机片库」；其它菜单为现网占位");
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

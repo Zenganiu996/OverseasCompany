@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>方舟 · 老司机片库 PRD</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #f6f5f3; color: #1c1c1f; font: 15px/1.65 "PingFang SC", "Noto Sans SC", sans-serif; }
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 52px;
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 20px; background: #fff; border-bottom: 1px solid #e4e2de;
+}
+.bar .brand { font-size: 13px; font-weight: 650; }
+.bar .tabs { display: flex; gap: 6px; }
+.bar .tab {
+  border: 1px solid transparent; background: transparent; color: #5e5e66;
+  border-radius: 8px; padding: 6px 14px; font: inherit; cursor: pointer;
+}
+.bar .tab.on { color: #1c1c1f; background: #f6f5f3; border-color: #e4e2de; }
+.pane { position: fixed; top: 52px; left: 0; right: 0; bottom: 0; overflow: auto; }
+.pane[hidden] { display: none !important; }
+#view-prd { background: #f6f5f3; }
+#view-prd .prd-shell {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1120px);
+  gap: 20px;
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+  align-items: start;
+}
+#view-prd .prd-nav {
+  position: sticky; top: 12px; max-height: calc(100vh - 76px); overflow: auto;
+  background: #fff; border: 1px solid #e4e2de; border-radius: 12px; padding: 12px 10px;
+}
+#view-prd .prd-nav .nav-title {
+  font-size: 11px; font-weight: 650; letter-spacing: 0.04em; color: #8d2f86;
+  margin: 0 0 8px; padding: 0 6px 8px; border-bottom: 1px solid #efe8ef;
+}
+#view-prd .prd-nav a {
+  display: block; padding: 7px 8px; margin: 2px 0; border-radius: 8px;
+  color: #3a3a42; text-decoration: none; font-size: 13px; line-height: 1.35;
+  border: 1px solid transparent;
+}
+#view-prd .prd-nav a:hover { background: #f6f5f3; }
+#view-prd .prd-nav a.on {
+  background: #f3eef5; border-color: #e4d4e6; color: #6b2466; font-weight: 600;
+}
+#view-prd .wrap { max-width: 1120px; margin: 0; padding: 8px 0 0; }
+#view-prd h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; }
+#view-prd h2 { font-size: 18px; margin: 28px 0 10px; }
+#view-prd h3 { font-size: 14px; margin: 18px 0 8px; color: #8d2f86; font-weight: 650; }
+#view-prd h4 { font-size: 13px; margin: 14px 0 6px; color: #3a3a42; font-weight: 650; }
+#view-prd .meta { color: #5e5e66; font-size: 13px; margin-bottom: 8px; }
+#view-prd p { margin: 0 0 10px; }
+#view-prd ul, #view-prd ol { margin: 0 0 10px; padding-left: 18px; }
+#view-prd li { margin: 5px 0; }
+#view-prd li > ul { margin: 4px 0 6px; }
+#view-prd table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; margin: 8px 0 16px; }
+#view-prd th, #view-prd td { border: 1px solid #e4e2de; padding: 8px 10px; text-align: left; vertical-align: top; }
+#view-prd th { background: #f3f0f2; }
+#view-prd .pair {
+  display: grid; grid-template-columns: 1fr; gap: 12px;
+  background: #fff; border: 1px solid #e4e2de; border-radius: 12px;
+  padding: 16px; margin: 16px 0; scroll-margin-top: 16px;
+}
+#view-prd .id { font-size: 12px; color: #8d2f86; letter-spacing: 0.04em; }
+#view-prd .note { color: #5e5e66; font-size: 13px; margin-top: 24px; }
+#view-demo { background: #0b0d12; }
+#view-demo iframe { width: 100%; height: 100%; border: 0; display: block; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 1000; display: none;
+  align-items: center; justify-content: center; padding: 24px;
+  background: rgba(0,0,0,.82); cursor: zoom-out;
+}
+.lightbox.is-open { display: flex; }
+.lightbox img {
+  max-width: min(96vw, 1400px); max-height: 92vh; border-radius: 8px; cursor: default;
+}
+@media (max-width: 1100px) {
+  #view-prd .prd-shell { grid-template-columns: 1fr; padding: 16px; }
+  #view-prd .prd-nav {
+    position: sticky; top: 0; z-index: 5; max-height: none;
+    display: flex; flex-wrap: wrap; gap: 4px; padding: 10px;
+  }
+  #view-prd .prd-nav .nav-title { width: 100%; margin-bottom: 4px; padding-bottom: 6px; }
+  #view-prd .prd-nav a { margin: 0; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">方舟 · 老司机片库</div>
+  <div class="tabs">
+    <button type="button" class="tab on" data-view="prd">PRD</button>
+    <button type="button" class="tab" data-view="demo">可点 Demo</button>
+  </div>
+</header>
+
+<div class="pane" id="view-prd">
+  <div class="prd-shell">
+    <nav class="prd-nav" id="prd-nav" aria-label="快捷定位">
+      <div class="nav-title">目录</div>
+      <a href="#sec-purpose">版本目的</a>
+      <a href="#sec-matrix">功能矩阵</a>
+      <a href="#f-menu">LSJ-01 菜单入口</a>
+      <a href="#f-list">LSJ-02 列表浏览</a>
+      <a href="#f-detail">LSJ-03 详情弹窗</a>
+      <a href="#f-eps">LSJ-04 选集导入</a>
+      <a href="#f-import">LSJ-05 导入配置</a>
+      <a href="#f-dup">LSJ-06 重复提醒</a>
+      <a href="#f-records">LSJ-07 推送记录</a>
+      <a href="#sec-accept">验收表</a>
+    </nav>
+
+    <div class="wrap">
+      <h1>方舟 · 老司机片库 PRD</h1>
+      <p class="meta">版本 v1.0 · 2026-12-17 · 适用端：方舟后台 Web · 对照可点 Demo · 截图可放大（若有）</p>
+      <p class="meta">片库对接：老司机 `lsjhub` 列表 / 分类 / 标签 / 详情接口。权限沿用现网体系。</p>
+
+      <h2 id="sec-purpose">版本目的 / 需求背景</h2>
+      <p>运营需要从老司机片库把成片拉进方舟项目做处理与分发，现网缺少统一货架入口，只能绕路找源再手工进流程。</p>
+      <p>本期在「内容中心」左侧菜单增加「老司机片库」：支持浏览筛选、详情预览、按部或按集导入到指定项目（到文章编辑或直推业务后台），并提供本人推送记录与失败列表，方便核对与重试。</p>
+      <p>业务对象：片库「部」（列表卡片）及其 `links[]` 分集；方舟项目；导入任务与推送记录。</p>
+      <p>预期：运营可在片库内完成选片 → 选集（多集时）→ 选项目与处理开关 → 提交；重复导入有二次提醒；失败可在本人记录中查看。</p>
+
+      <h2 id="sec-matrix">需求功能矩阵</h2>
+      <table>
+        <thead>
+          <tr><th>功能ID</th><th>模块</th><th>名称</th><th>描述</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LSJ-01</td><td>入口</td><td>菜单入口</td><td>内容中心左侧菜单最下方「老司机片库」</td><td>权限走现网</td></tr>
+          <tr><td>LSJ-02</td><td>列表</td><td>浏览 / 筛选 / 分页</td><td>默认已上架+处理成功；当页全选；批量导入按部整部</td><td>列表不标已导入</td></tr>
+          <tr><td>LSJ-03</td><td>详情</td><td>详情弹窗</td><td>元数据 + 分集勾选 + 预览切换；可导入选中集 / 整部</td><td>编辑类点遮罩不关</td></tr>
+          <tr><td>LSJ-04</td><td>选集</td><td>选集导入弹窗</td><td>多集单部导入前勾集；全选本剧 / 部分集 / 整部继续</td><td>批量多部跳过本步</td></tr>
+          <tr><td>LSJ-05</td><td>导入</td><td>导入配置弹层</td><td>项目、去向、视频去水印、加水印、镜像翻转、AI 文案</td><td>无封面选择；加水印未配不拦</td></tr>
+          <tr><td>LSJ-06</td><td>导入</td><td>重复导入提醒</td><td>选项目后校验；可继续 / 仅导未导过的 / 取消</td><td>列表层不预标</td></tr>
+          <tr><td>LSJ-07</td><td>记录</td><td>推送记录与失败列表</td><td>仅本人可见；失败单独列表</td><td>瓜站/视频站/短剧均可导</td></tr>
+        </tbody>
+      </table>
+
+      <!-- LSJ-01 -->
+      <section class="pair" id="f-menu">
+        <div>
+          <div class="id">LSJ-01</div>
+          <h2>菜单入口</h2>
+          <h3>功能逻辑</h3>
+          <p>在现网「内容中心」左侧菜单末位增加「老司机片库」。点击进入片库列表页。菜单可见性、操作能力沿用方舟现有权限体系（菜单权限 + 数据权限），本期不新增独立权限模型。</p>
+          <h3>业务规则</h3>
+          <ul>
+            <li>菜单位置：内容中心子菜单最下方，与「工作流监控」「文章管理」等同级。</li>
+            <li>无菜单权限的账号侧栏不出现该入口。</li>
+            <li>导入时可选项目列表按当前账号数据权限过滤（与现网转编辑选项目一致）。</li>
+          </ul>
+          <h3>页面交互</h3>
+          <ul>
+            <li>点击「老司机片库」→ 右侧主区打开片库列表，顶栏标题为「老司机片库」。</li>
+            <li>其它内容中心菜单仍跳转现网对应页。</li>
+          </ul>
+          <h3>异常</h3>
+          <ul>
+            <li>无权限访问直链 → 按现网无权限页 / Toast 处理，文案与现网一致。</li>
+            <li>片库接口鉴权失败 → Toast「片库服务暂时不可用，请稍后重试」；列表空态展示该提示。</li>
+          </ul>
+          <h3>数据流转</h3>
+          <p>仅前端路由 / 菜单配置；进入页后由列表接口拉取片库数据。</p>
+        </div>
+      </section>
+
+      <!-- LSJ-02 -->
+      <section class="pair" id="f-list">
+        <div>
+          <div class="id">LSJ-02</div>
+          <h2>列表浏览 / 筛选 / 分页</h2>
+          <h3>功能逻辑</h3>
+          <p>列表对接片库「视频列表 / 检索」。默认只展示「已上架」且「处理成功」的条目。运营可搜索标题/番号、按分类筛选、按发行日或更新时间排序、分页浏览。卡片勾选粒度为「部」；支持当页全选；翻页保留已勾选；批量导入对已勾各部按整部提交。</p>
+          <h3>业务规则</h3>
+          <ul>
+            <li>默认过滤：`status_text=已上架` 且 `file_status_text=处理成功`。</li>
+            <li>列表不展示「已导入」角标。</li>
+            <li>卡片建议字段：封面（按 `img_type` 选横/竖）、标题、分类、时长、清晰度、分辨率、画幅、番号、发行日、上架时间、演员（有则）、标签、多集角标（`is_more_link=y` 或 `links.length>1`）。</li>
+            <li>封面图拼接片库 CDN 前缀（研发按对接文档配置）。</li>
+            <li>当页全选：只勾/取消本页条目；半选态表示本页部分勾选。</li>
+            <li>批量导入：统计当前筛选结果中全部已勾部数（可跨页）；提交时每部整部（含其下全部集）。</li>
+            <li>单部多集行主按钮文案为「选集导入」；单集为「导入」。</li>
+          </ul>
+          <h3>页面交互</h3>
+          <ul>
+            <li>搜索框占位「搜标题 / 番号」；回车或点「筛选」刷新列表并回到第 1 页。</li>
+            <li>分类下拉：全部 + 片库分类表。</li>
+            <li>排序：按发行日 / 按更新时间。</li>
+            <li>列表头：「当页全选」+ 本页区间提示。</li>
+            <li>行操作：右对齐「详情」（白底）、「导入 / 选集导入」（主色）。</li>
+            <li>底部分页：上一页 / 页码 / 下一页；展示第 x / y 页、每页条数。</li>
+            <li>「批量导入（N）」：N=0 时禁用；N&gt;0 可点 → 进入导入配置（整部）。</li>
+          </ul>
+          <h3>异常</h3>
+          <ul>
+            <li>无结果 → 空态「没有符合条件的片源，试试调整筛选」。</li>
+            <li>列表接口失败 → Toast「加载失败，请重试」+「重试」按钮。</li>
+            <li>未勾选点批量 → 按钮禁用，无副作用。</li>
+          </ul>
+          <h3>数据流转</h3>
+          <p>方舟 BFF 鉴权转调片库列表接口；分页参数对齐 `current_page` / `page_size` / `total` / `last_page`。勾选状态仅前端会话内保留，刷新页面清空。</p>
+        </div>
+      </section>
+
+      <!-- LSJ-03 -->
+      <section class="pair" id="f-detail">
+        <div>
+          <div class="id">LSJ-03</div>
+          <h2>详情弹窗</h2>
+          <h3>功能逻辑</h3>
+          <p>点击「详情」打开弹窗，展示片库详情字段与分集列表。多集时可勾选要导入的集并切换预览；支持「导入选中集」「整部导入」。单集直接「导入」。详情为编辑类弹窗：点遮罩不关闭。</p>
+          <h3>业务规则</h3>
+          <ul>
+            <li>展示：标题、标签、分类、状态、集数、时长、画面、番号、发行日、上架时间、演员、来源（有则）、封面质量、视频 ID、`mid`、简介。</li>
+            <li>`source_link` 有则展示为可点击外链（新窗口）。</li>
+            <li>有可播地址时提供试播（`preview_m3u8_url` / `m3u8_url`，按对接可用性）。</li>
+            <li>分集来自 `links[]`；勾选默认全选；可改选。</li>
+            <li>导入选中集：至少 1 集；整部导入：全部集。</li>
+          </ul>
+          <h3>页面交互</h3>
+          <ul>
+            <li>打开：列表「详情」。</li>
+            <li>关闭：点「关闭」；点遮罩 → Toast「请点关闭或取消」，弹窗保持。</li>
+            <li>「全选本剧」勾选框控制分集全选/取消；半选态可用。</li>
+            <li>点分集卡片：切换预览焦点，并切换该集勾选（点在复选框上则只改勾选）。</li>
+            <li>「导入选中集」/「整部导入」→ 进入导入配置弹层（可叠在详情之上）。</li>
+          </ul>
+          <h3>异常</h3>
+          <ul>
+            <li>详情接口失败 → Toast「详情加载失败」；关闭弹窗或保留并「重试」。</li>
+            <li>未勾选任何集点「导入选中集」→ Toast「请先勾选至少一集」；不进入导入配置。</li>
+            <li>对象在片库侧已下架 → Toast「该内容当前不可导入」；导入按钮可点但无主效果。</li>
+          </ul>
+          <h3>数据流转</h3>
+          <p>详情接口拉取完整字段与 `links[]`；导入提交携带部 `id`/`mid` + 所选集序号或集 `links[].id`（字段以研发对接为准）。</p>
+        </div>
+      </section>
+
+      <!-- LSJ-04 -->
+      <section class="pair" id="f-eps">
+        <div>
+          <div class="id">LSJ-04</div>
+          <h2>选集导入弹窗</h2>
+          <h3>功能逻辑</h3>
+          <p>列表上对多集单部点「选集导入」时，先打开选集弹窗。运营勾选要导入的集后进入导入配置。提供「整部全选并继续」快捷路径。列表批量多部时跳过本弹窗，各部按整部导入。</p>
+          <h3>业务规则</h3>
+          <ul>
+            <li>触发：单部且集数 &gt; 1 的「选集导入」。</li>
+            <li>打开时默认全选本剧全部分集。</li>
+            <li>下一步要求至少勾选 1 集。</li>
+            <li>「整部全选并继续」= 全选全部集并进入导入配置。</li>
+          </ul>
+          <h3>页面交互</h3>
+          <ul>
+            <li>标题：「选集导入 · {剧名}」。</li>
+            <li>分集卡片网格：复选框、集序号、集名、时长。</li>
+            <li>「全选本剧」；计数「已选 n / N 集」。</li>
+            <li>底部：「取消」「整部全选并继续」「下一步（导入选中集）」。</li>
+            <li>点遮罩不关闭；须点取消/关闭。</li>
+          </ul>
+          <h3>异常</h3>
+          <ul>
+            <li>0 集勾选点下一步 → Toast「请先勾选至少一集」。</li>
+          </ul>
+          <h3>数据流转</h3>
+          <p>选集结果仅前端暂存，随导入配置一并提交；关闭取消则丢弃本次勾选。</p>
+        </div>
+      </section>
+
+      <!-- LSJ-05 -->
+      <section class="pair" id="f-import">
+        <div>
+          <div class="id">LSJ-05</div>
+          <h2>导入配置弹层</h2>
+          <h3>功能逻辑</h3>
+          <p>配置本次导入的目标项目、导入去向与处理开关后提交任务。去向二选一：到文章编辑（创建待编辑文章），或直接推送到业务后台。关闭 AI 文案时，选「到文章编辑」仍创建待编辑文章壳。批量多部共用同一套开关。瓜站 / 视频站 / 短剧项目均可作为导入目标；短剧「直推后台」对齐现网短剧推送通道。</p>
+          <h3>业务规则</h3>
+          <ul>
+            <li>必填：选择项目、导入去向。</li>
+            <li>处理开关（本次可改）：
+              <ul>
+                <li>视频去水印（默认开）</li>
+                <li>加水印（默认开；项目未配水印时仍可提交，不拦截）</li>
+                <li>视频镜像翻转（默认关）</li>
+                <li>AI 生成文案（默认开）</li>
+              </ul>
+            </li>
+            <li>弹层内无封面 / 拼图选择。</li>
+            <li>摘要需写清：部数、集数（或「整部」）。</li>
+            <li>提交成功后写入推送记录（操作人 = 当前登录用户）。</li>
+          </ul>
+          <h3>页面交互</h3>
+          <ul>
+            <li>项目下拉：请选择 + 有权项目列表。</li>
+            <li>去向：到文章编辑 / 直接推送到业务后台。</li>
+            <li>开关为行内切换。</li>
+            <li>「取消」关闭；「下一步」触发重复校验（LSJ-06）或直接提交。</li>
+            <li>点遮罩不关闭。</li>
+            <li>成功 Toast 示例：「已提交导入 {部数} 部 / {集数} 集 → {项目名} · {去向文案}」。</li>
+          </ul>
+          <h3>异常</h3>
+          <ul>
+            <li>未选项目点下一步 → Toast「请先选择项目」。</li>
+            <li>提交接口失败 → Toast「提交失败，请重试」；弹层保持，可再点。</li>
+            <li>直推过程失败 → 记入本人推送记录失败态，见 LSJ-07。</li>
+          </ul>
+          <h3>数据流转</h3>
+          <p>提交 → 方舟创建导入任务：拉片源 →（可选）去水印 →（可选）加水印 →（可选）镜像翻转 →（可选）AI 文案 → 按去向写入待编辑文章或直推 CMS。任务状态进入本人推送记录。</p>
+        </div>
+      </section>
+
+      <!-- LSJ-06 -->
+      <section class="pair" id="f-dup">
+        <div>
+          <div class="id">LSJ-06</div>
+          <h2>重复导入提醒</h2>
+          <h3>功能逻辑</h3>
+          <p>在导入配置中选定项目并确认后，按「项目 + 片库条目」检查是否曾成功导入过。若本次包含已导入条目，弹出二次提醒；允许继续导入（含已导入）、仅导入未导入过的、或取消。列表与详情层不预先标记已导入。</p>
+          <h3>业务规则</h3>
+          <ul>
+            <li>去重键：项目维度 + 片库条目（`mid` / `id` 等由研发选定稳定键）。</li>
+            <li>提醒不阻断；继续导入会再次占用处理资源。</li>
+            <li>「仅导入未导入过的」后若剩余 0 条 → Toast「没有可导入的未导入条目」，关闭提醒层，返回导入配置。</li>
+          </ul>
+          <h3>页面交互</h3>
+          <ul>
+            <li>标题：「重复导入提醒」。</li>
+            <li>列出曾导入到该项目的标题。</li>
+            <li>按钮：「取消」「仅导入未导入过的」「继续导入（含已导入）」。</li>
+            <li>点遮罩不关闭。</li>
+          </ul>
+          <h3>异常</h3>
+          <ul>
+            <li>去重查询失败 → Toast「重复校验失败，请重试」；停留在导入配置，可再次点下一步。</li>
+          </ul>
+          <h3>数据流转</h3>
+          <p>读取方舟侧「项目-片库条目」导入成功记录；确认后的提交集写入新任务与推送记录。</p>
+        </div>
+      </section>
+
+      <!-- LSJ-07 -->
+      <section class="pair" id="f-records">
+        <div>
+          <div class="id">LSJ-07</div>
+          <h2>推送记录与失败列表</h2>
+          <h3>功能逻辑</h3>
+          <p>片库内提供「推送记录」入口，只展示当前登录用户本人发起的导入/推送记录。另提供失败单独列表（或等价「失败」视图），便于查看失败原因与处理。记录范围覆盖到文章编辑与直推后台两类去向。</p>
+          <h3>业务规则</h3>
+          <ul>
+            <li>数据隔离：仅本人；看不到他人记录。</li>
+            <li>失败列表：状态为失败的记录集合；与「全部记录」可切换。</li>
+            <li>建议字段：时间、剧名、集数摘要、目标项目、去向、状态、失败原因（失败时）。</li>
+            <li>进行中 / 成功 / 失败状态文案与现网任务口径对齐（具体枚举研发落表）。</li>
+          </ul>
+          <h3>页面交互</h3>
+          <ul>
+            <li>入口：片库顶栏或列表区「推送记录」；失败列表可从记录页 Tab「失败」进入，或独立入口「失败记录」。</li>
+            <li>列表支持按时间倒序；可按项目筛选（可选）。</li>
+            <li>失败行展示原因文案；有重试能力时提供「重新导入」（带回该部/集进入导入配置，预填项目可选）。</li>
+          </ul>
+          <h3>异常</h3>
+          <ul>
+            <li>记录接口失败 → Toast「记录加载失败，请重试」。</li>
+            <li>无记录 → 空态「暂无推送记录」/ 失败空态「暂无失败记录」。</li>
+          </ul>
+          <h3>数据流转</h3>
+          <p>导入提交时写入记录（user_id、项目、片库键、集列表、去向、状态）。任务回调更新状态与失败原因。查询强制过滤当前 user_id。</p>
+        </div>
+      </section>
+
+      <h2 id="sec-accept">验收表</h2>
+      <table>
+        <thead>
+          <tr><th>功能ID</th><th>验收标准</th><th>通过</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LSJ-01</td><td>内容中心左侧末位有「老司机片库」；无菜单权限时不可见；权限走现网</td><td>□</td></tr>
+          <tr><td>LSJ-02</td><td>默认仅已上架+处理成功；搜索/分类/排序/分页可用；当页全选；列表无已导入角标；批量按部整部</td><td>□</td></tr>
+          <tr><td>LSJ-03</td><td>详情弹窗字段完整；可勾集；点遮罩不关；导入选中集 / 整部可用</td><td>□</td></tr>
+          <tr><td>LSJ-04</td><td>多集「选集导入」先选集；可全选/部分集/整部继续；0 集有 Toast</td><td>□</td></tr>
+          <tr><td>LSJ-05</td><td>项目+去向必填；四开关齐全；无封面选择；加水印未配可提交；关 AI 仍建待编辑；短剧直推走现网短剧通道</td><td>□</td></tr>
+          <tr><td>LSJ-06</td><td>选项目后重复提醒；继续/仅未导入/取消行为正确；列表不预标</td><td>□</td></tr>
+          <tr><td>LSJ-07</td><td>推送记录仅本人；失败单独列表可查看原因</td><td>□</td></tr>
+        </tbody>
+      </table>
+
+      <p class="note">对照实现：可点 Demo `fangzhou-lsj-library-demo.html`。推送记录页可在研发联调时按本 PRD 补页面；Demo 以导入主路径为主。</p>
+    </div>
+  </div>
+</div>
+
+<div class="pane" id="view-demo" hidden>
+  <iframe title="老司机片库 Demo" src="./fangzhou-lsj-library-demo.html"></iframe>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true"><img alt="" /></div>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll(".bar .tab");
+  var panes = { prd: document.getElementById("view-prd"), demo: document.getElementById("view-demo") };
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var v = tab.getAttribute("data-view");
+      tabs.forEach(function (t) { t.classList.toggle("on", t === tab); });
+      Object.keys(panes).forEach(function (k) { panes[k].hidden = k !== v; });
+    });
+  });
+
+  var nav = document.getElementById("prd-nav");
+  var links = [].slice.call(nav.querySelectorAll("a[href^='#']"));
+  var map = links.map(function (a) {
+    return { a: a, el: document.querySelector(a.getAttribute("href")) };
+  }).filter(function (x) { return x.el; });
+  function setOn() {
+    var y = panes.prd.scrollTop + 80;
+    var cur = map[0];
+    map.forEach(function (m) {
+      if (m.el.offsetTop <= y) cur = m;
+    });
+    links.forEach(function (a) { a.classList.toggle("on", cur && a === cur.a); });
+  }
+  panes.prd.addEventListener("scroll", setOn);
+  setOn();
+
+  var box = document.getElementById("lightbox");
+  var boxImg = box.querySelector("img");
+  document.getElementById("view-prd").addEventListener("click", function (e) {
+    var img = e.target.closest(".wrap img");
+    if (!img) return;
+    boxImg.src = img.src;
+    box.classList.add("is-open");
+    box.setAttribute("aria-hidden", "false");
+  });
+  function closeBox() {
+    box.classList.remove("is-open");
+    box.setAttribute("aria-hidden", "true");
+    boxImg.removeAttribute("src");
+  }
+  box.addEventListener("click", function (e) { if (e.target === box) closeBox(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBox(); });
+})();
+</script>
+</body>
+</html>
