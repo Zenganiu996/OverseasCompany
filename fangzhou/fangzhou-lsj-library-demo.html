@@ -171,6 +171,18 @@
   .pager-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .pager-btns .btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   .pager-btns .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .top-nav { display: flex; gap: 6px; margin-left: auto; }
+  .top-nav .btn.on { background: var(--chip); border-color: var(--line); color: var(--ink); }
+  .rec-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .rec-tabs .btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .rec-row {
+    display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start;
+    background: var(--row); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 8px;
+  }
+  .st { font-size: 11px; border-radius: 999px; padding: 2px 8px; display: inline-block; }
+  .st-ok { background: rgba(61,155,106,.2); color: #6bcf97; }
+  .st-run { background: rgba(232,163,23,.15); color: var(--accent); }
+  .st-fail { background: rgba(212,84,84,.2); color: #f08080; }
 </style>
 </head>
 <body>
@@ -200,10 +212,14 @@
     <div class="main">
       <header class="top">
         <div class="brand">老司机片库</div>
-        <span class="meta">内容中心 · 左侧菜单入口</span>
+        <span class="meta">一期 · 仅短剧站 · 直推后台</span>
+        <div class="top-nav">
+          <button type="button" class="btn on" data-view="lib">片库</button>
+          <button type="button" class="btn" data-view="rec">导入记录</button>
+        </div>
       </header>
 
-      <main class="wrap">
+      <main class="wrap" id="view-lib">
         <div class="toolbar">
           <input class="input" id="q" placeholder="搜标题 / 番号" />
           <select class="select" id="cat">
@@ -227,7 +243,17 @@
         </div>
         <div class="list" id="list"></div>
         <div class="pager" id="pager"></div>
-        <p class="note">多集：点「选集导入」先弹窗勾集（可全选本剧 / 只导部分集），再进导入配置。单集直接导入配置。列表批量仍按「部」整部导入。详情内也可勾集后导入。</p>
+        <p class="note">一期：仅导入到短剧站项目，直推业务后台（无「到文章编辑」）。多集可选集；批量按部整部。导入记录仅本人，含失败列表。</p>
+      </main>
+
+      <main class="wrap" id="view-rec" hidden>
+        <div class="rec-tabs">
+          <button type="button" class="btn on" data-rec-tab="all">全部记录</button>
+          <button type="button" class="btn" data-rec-tab="fail">失败记录</button>
+        </div>
+        <div class="stats" id="rec-stats">仅展示当前账号本人记录（Demo）</div>
+        <div id="rec-list"></div>
+        <p class="note">失败记录为单独列表视图；可从全部切到失败。正式环境由任务回调更新状态。</p>
       </main>
     </div>
   </div>
@@ -294,28 +320,22 @@
       <div class="bd">
         <p class="meta" id="imp-summary">将导入 0 部</p>
         <div class="field">
-          <label>选择项目 *</label>
+          <label>短剧站项目 *</label>
           <select class="select" id="imp-project" style="width:100%">
             <option value="">请选择</option>
-            <option value="p1">51爆料</option>
-            <option value="p2">91吃瓜</option>
-            <option value="p3">黑料不打烊</option>
+            <option value="sd1">黄瓜/番茄 AI 短剧</option>
+            <option value="sd2">51 短剧站</option>
+            <option value="sd3">无极短剧</option>
           </select>
         </div>
-        <div class="field">
-          <label>导入去向 *</label>
-          <select class="select" id="imp-dest" style="width:100%">
-            <option value="edit">到文章编辑</option>
-            <option value="push">直接推送到业务后台</option>
-          </select>
-        </div>
+        <p class="meta" id="imp-dest-hint">一期固定：直推短剧站业务后台（无「到文章编辑」选项）</p>
         <div class="switches">
           <div class="sw"><span>视频去水印</span><button type="button" class="on" data-sw="rm"><i></i></button></div>
           <div class="sw"><span>加水印</span><button type="button" class="on" data-sw="add"><i></i></button></div>
           <div class="sw"><span>视频镜像翻转</span><button type="button" data-sw="flip"><i></i></button></div>
           <div class="sw"><span>AI 生成文案</span><button type="button" class="on" data-sw="ai"><i></i></button></div>
         </div>
-        <p class="meta" style="margin-top:10px">项目未配水印时仍可提交（不拦截）。无封面选择。</p>
+        <p class="meta" style="margin-top:10px">项目未配水印时仍可提交（不拦截）。无封面选择。项目列表仅短剧站。</p>
       </div>
       <div class="ft">
         <button type="button" class="btn" data-close="import">取消</button>
@@ -451,10 +471,30 @@
     source_site: "", links: mkLinks(1, 200)
   });
 
-  var imported = { p1: { "4ce5b33a85553f7c56447f38a9d2513f": 1, "mid-short-drama-3": 1 } };
+  var PROJECTS = {
+    sd1: "黄瓜/番茄 AI 短剧",
+    sd2: "51 短剧站",
+    sd3: "无极短剧"
+  };
+  var imported = { sd1: { "4ce5b33a85553f7c56447f38a9d2513f": 1, "mid-short-drama-3": 1 } };
+  var records = [
+    {
+      id: "r0", time: "2026-12-17 14:20:11", name: "漂亮干姐姐", eps: "整部 10 集",
+      project: "sd2", projectName: "51 短剧站", status: "success", reason: ""
+    },
+    {
+      id: "r1", time: "2026-12-17 15:02:44", name: "妈妈是舞厅小姐", eps: "选 3 集",
+      project: "sd1", projectName: "黄瓜/番茄 AI 短剧", status: "running", reason: ""
+    },
+    {
+      id: "r2", time: "2026-12-16 19:11:03", name: "小白花的堕落", eps: "整部 6 集",
+      project: "sd3", projectName: "无极短剧", status: "fail", reason: "短剧站接口超时，请稍后重试"
+    }
+  ];
   var state = {
     selected: {}, pendingIds: [], pendingJobs: [], detailId: null, page: 1,
     epPickId: null, epPick: {}, detailEp: {}, previewEp: 0,
+    view: "lib", recTab: "all",
     sw: { rm: true, add: true, flip: false, ai: true }
   };
 
@@ -730,7 +770,7 @@
   function collectSwitches() {
     return {
       rm: state.sw.rm, add: state.sw.add, flip: state.sw.flip, ai: state.sw.ai,
-      dest: $("imp-dest").value, project: $("imp-project").value
+      dest: "push", project: $("imp-project").value
     };
   }
 
@@ -742,10 +782,66 @@
     });
   }
 
+  function statusHtml(st) {
+    if (st === "success") return '<span class="st st-ok">成功</span>';
+    if (st === "running") return '<span class="st st-run">处理中</span>';
+    return '<span class="st st-fail">失败</span>';
+  }
+
+  function renderRecords() {
+    var tab = state.recTab;
+    var rows = records.filter(function (r) {
+      return tab === "all" ? true : r.status === "fail";
+    });
+    $("rec-stats").textContent = (tab === "fail" ? "失败记录 " : "全部记录 ") + rows.length + " 条 · 仅本人（Demo）";
+    $("rec-list").innerHTML = rows.map(function (r) {
+      return (
+        '<div class="rec-row">' +
+          "<div>" +
+            '<div class="title">' + r.name + " · " + r.eps + "</div>" +
+            '<div class="meta">' + r.time + " · " + r.projectName + " · 直推短剧站</div>" +
+            (r.reason ? '<div class="meta" style="color:#f08080;margin-top:4px">' + r.reason + "</div>" : "") +
+          "</div>" +
+          "<div>" + statusHtml(r.status) + "</div>" +
+        "</div>"
+      );
+    }).join("") || '<p class="meta">' + (tab === "fail" ? "暂无失败记录" : "暂无导入记录") + "</p>";
+  }
+
+  function showView(name) {
+    state.view = name;
+    $("view-lib").hidden = name !== "lib";
+    $("view-rec").hidden = name !== "rec";
+    document.querySelectorAll("[data-view]").forEach(function (btn) {
+      btn.classList.toggle("on", btn.getAttribute("data-view") === name);
+    });
+    if (name === "rec") renderRecords();
+  }
+
   function doSubmit(jobs) {
     var cfg = collectSwitches();
+    var projName = PROJECTS[cfg.project] || $("imp-project").selectedOptions[0].text;
     var epTotal = 0;
-    jobs.forEach(function (j) { epTotal += (j.epIndexes || []).length; });
+    var now = new Date();
+    var stamp = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0") +
+      " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ":" + String(now.getSeconds()).padStart(2, "0");
+    jobs.forEach(function (j) {
+      var v = findItem(j.id);
+      var n = (j.epIndexes || []).length;
+      epTotal += n;
+      records.unshift({
+        id: "r-" + Date.now() + "-" + j.id,
+        time: stamp,
+        name: v.name,
+        eps: j.whole ? ("整部 " + n + " 集") : ("选 " + n + " 集"),
+        project: cfg.project,
+        projectName: projName,
+        status: "running",
+        reason: ""
+      });
+      if (!imported[cfg.project]) imported[cfg.project] = {};
+      imported[cfg.project][v.mid] = 1;
+    });
     closeMask("dup");
     closeMask("import");
     closeMask("eps");
@@ -753,7 +849,7 @@
     state.selected = {};
     state.pendingJobs = [];
     render();
-    toast("已提交导入 " + jobs.length + " 部 / " + epTotal + " 集 → " + ($("imp-project").selectedOptions[0].text) + " · " + (cfg.dest === "edit" ? "文章编辑" : "直推后台"));
+    toast("已提交导入 " + jobs.length + " 部 / " + epTotal + " 集 → " + projName + " · 直推短剧站");
     console.log("import", { jobs: jobs, cfg: cfg });
   }
 
@@ -907,8 +1003,25 @@
 
   document.querySelectorAll("[data-nav]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      if (btn.getAttribute("data-nav") === "lsj") return;
+      if (btn.getAttribute("data-nav") === "lsj") {
+        showView("lib");
+        return;
+      }
       toast("Demo 仅演示「老司机片库」；其它菜单为现网占位");
+    });
+  });
+  document.querySelectorAll("[data-view]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      showView(btn.getAttribute("data-view"));
+    });
+  });
+  document.querySelectorAll("[data-rec-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.recTab = btn.getAttribute("data-rec-tab");
+      document.querySelectorAll("[data-rec-tab]").forEach(function (b) {
+        b.classList.toggle("on", b === btn);
+      });
+      renderRecords();
     });
   });
 
