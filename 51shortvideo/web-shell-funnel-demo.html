@@ -152,7 +152,7 @@ img { display: block; max-width: 100%; }
 }
 
 .demo-flag {
-  position: fixed; right: 12px; bottom: 12px; z-index: 80;
+  position: fixed; right: 160px; bottom: 12px; z-index: 80;
   background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
   font-size: 12px; color: var(--muted); box-shadow: 0 8px 24px rgba(0,0,0,.12);
 }
@@ -377,10 +377,13 @@ body.tone-dark .player-video .feed-tabs {
 .modal-panel h2 { margin: 0 0 6px; font-size: var(--fs-xl); font-weight: var(--fw-bold); line-height: 1.35; }
 .modal-panel .sub { margin: 0 0 16px; color: var(--muted); font-size: var(--fs-body); }
 .modal-panel label { display: block; margin: 12px 0 6px; font-size: 13px; color: var(--muted); }
-.modal-panel input {
+.modal-panel input,
+.modal-panel textarea {
   width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text);
-  border-radius: 10px; padding: 10px 12px;
+  border-radius: 10px; padding: 10px 12px; font: inherit;
 }
+.modal-panel textarea { resize: vertical; min-height: 112px; }
+#wishNewModal .modal-panel { width: min(460px, 100%); }
 .modal-panel .modal-actions {
   display: flex; gap: 10px; margin-top: 18px;
 }
@@ -1028,24 +1031,76 @@ body.tone-dark .player-video .feed-tabs {
 }
 #view-wishes:not(.active) .wish-fab { display: none; }
 .wish-card {
-  background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer;
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 14px 12px; cursor: pointer; min-width: 0;
 }
 .wish-card:hover { border-color: #d0d2d8; background: #fafbfc; }
-.wish-card .st { color: var(--brand); font-size: var(--fs-sm); margin-bottom: 6px; line-height: 1.35; }
+.wish-post-head {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+}
+.wish-post-head .ph-avatar {
+  width: 36px; height: 36px; font-size: 13px; flex-shrink: 0;
+}
+.wish-post-user { min-width: 0; flex: 1; }
+.wish-post-name {
+  font-size: var(--fs-sm); font-weight: var(--fw-med); color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.wish-post-time { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.wish-post-st {
+  flex-shrink: 0; padding: 3px 8px; border-radius: 999px;
+  background: rgba(139,132,168,.12); color: var(--brand);
+  font-size: 11px; font-weight: 600; line-height: 1.3;
+}
 .wish-card .wish-title {
-  font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.35; color: var(--text);
+  font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.4; color: var(--text);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .wish-card .wish-desc {
-  color: var(--muted); font-size: var(--fs-sm); margin-top: 6px; line-height: 1.45;
+  color: var(--accent2); font-size: var(--fs-sm); margin-top: 6px; line-height: 1.5;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.wish-post-tags { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.wish-post-tags .tag-pill {
+  padding: 2px 8px; border-radius: 999px; background: var(--bg3);
+  color: var(--muted); font-size: 11px;
+}
+.wish-post-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
+}
+.wish-post-actions {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-left: auto;
+}
+.wish-post-support {
+  display: inline-flex; align-items: center; gap: 3px;
+  color: var(--muted); font-size: 12px; line-height: 1;
+}
+.wish-post-support svg { width: 13px; height: 13px; display: block; }
+.wish-card .wish-boost {
+  margin: 0; height: 24px; padding: 0 8px; border-radius: 999px;
+  font-size: 12px; line-height: 22px;
+}
+.wish-play-row { margin-top: 10px; min-width: 0; }
+.wish-card .wish-play {
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; max-width: 100%; min-width: 0; margin: 0; height: 32px; padding: 0 10px;
+  border: 0; border-radius: 8px; background: var(--accent); color: #fff;
+  font-size: 12px; line-height: 1; text-align: left; cursor: pointer;
+}
+.wish-play-ico {
+  width: 16px; height: 16px; flex-shrink: 0; display: block;
+}
+.wish-play-title {
+  min-width: 0; flex: 1;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .wish-detail-meta { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 14px; }
 .wish-detail-body {
   background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
   padding: 14px 16px; font-size: var(--fs-md); line-height: 1.65; color: var(--text); white-space: pre-wrap;
 }
-.wish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.wish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
 #pager-wishes { padding-bottom: 88px; }
 
 .me-layout {
@@ -1423,7 +1478,7 @@ body.layout-h5 .blogger-drawer {
 .shell-main .wrap { padding-bottom: 48px; }
 .drama-shell { padding-bottom: 32px; }
 .toast { bottom: 28px; }
-.demo-flag { bottom: 16px; right: 16px; }
+.demo-flag { bottom: 16px; right: 160px; }
 .wish-fab { bottom: 24px; }
 body.layout-h5 .shell-main .wrap { padding-bottom: 108px; }
 body.layout-h5 .drama-shell { padding-bottom: 88px; }
@@ -1504,8 +1559,8 @@ body.tone-dark .dl-dock {
 }
 .gossip-card .cover-lab {
   position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  color: rgba(255,255,255,.28); font-size: 13px; pointer-events: none;
+  background: center / cover no-repeat;
+  pointer-events: none;
 }
 .gossip-card .shade {
   position: absolute; left: 0; right: 0; bottom: 0; top: 28%;
@@ -1529,9 +1584,6 @@ body.tone-dark .dl-dock {
   border-radius: 999px; padding: 3px 10px; font-size: 11px; line-height: 1.3;
   background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.35); color: #fff;
 }
-.gossip-card .tag-pill.hot {
-  background: #e23b5a; border-color: #e23b5a; font-weight: 700;
-}
 .gossip-card .meta {
   flex-shrink: 0; display: flex; align-items: center; gap: 10px;
   font-size: 12px; color: rgba(255,255,255,.88); white-space: nowrap;
@@ -1544,10 +1596,13 @@ body.tone-dark .dl-dock {
 .article-meta { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
 .article-cover {
   aspect-ratio: 16/9; border-radius: 12px; margin-bottom: 18px;
-  background: var(--ph-cover); color: var(--muted);
-  display: flex; align-items: center; justify-content: center;
+  background: var(--ph-cover) center / cover no-repeat;
 }
 .article-body p { margin: 0 0 14px; font-size: var(--fs-md); line-height: 1.7; }
+.article-body h3 { margin: 18px 0 8px; font-size: var(--fs-lg); line-height: 1.4; }
+.article-body ul, .article-body ol { margin: 0 0 14px; padding-left: 1.2em; }
+.article-body li { margin: 0 0 6px; font-size: var(--fs-md); line-height: 1.7; }
+.article-body a { color: inherit; }
 .chat-main-page {
   height: calc(100vh - var(--top-h) - 140px);
   border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
@@ -1840,6 +1895,16 @@ body.layout-h5 #view-me:not(.me-detail) .me-panel { display: none; }
 body.layout-h5 #view-me.me-detail .me-home { display: none; }
 /* H5 二级返回统一走顶栏，不另放内容区返回钮 */
 body.layout-h5 .me-detail-back { display: none !important; }
+body.layout-h5 .pager {
+  flex-wrap: nowrap; gap: 8px;
+}
+body.layout-h5 .pager button[data-pager-act="prev"] { order: 1; flex-shrink: 0; }
+body.layout-h5 .pager-info {
+  order: 2; flex: 1; margin-left: 0; text-align: center;
+}
+body.layout-h5 .pager button[data-pager-act="next"] { order: 3; flex-shrink: 0; }
+body.layout-h5 .pager button[data-pager-act]:not([data-pager-act="prev"]):not([data-pager-act="next"]),
+body.layout-h5 .pager-ellipsis { display: none; }
 body.layout-h5 .gossip-card { aspect-ratio: 2141 / 621; border-radius: 8px; }
 body.layout-h5 .gossip-card .t { font-size: var(--fs-md); margin-bottom: 8px; }
 body.layout-h5 .gossip-card .body { padding: 12px 12px 10px; }
@@ -1888,6 +1953,28 @@ body.layout-h5 .comp-tab {
   border-radius: 8px;
   font-size: var(--fs-md);
 }
+body.layout-h5 .wish-toolbar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+body.layout-h5 .wish-toolbar .subnav {
+  width: 100%;
+  flex: none;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+body.layout-h5 .wish-toolbar .subnav::-webkit-scrollbar { display: none; }
+body.layout-h5 .wish-toolbar .subnav button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+body.layout-h5 .wish-toolbar #wishSearch {
+  width: 100%;
+}
+body.layout-h5 .wish-grid { grid-template-columns: 1fr; gap: 10px; }
+body.layout-h5 .wish-card { padding: 12px; }
 body.layout-h5 .wish-card .wish-title { font-size: var(--fs-md); }
 body.layout-h5 .section-title { font-size: var(--fs-lg); }
 body.layout-h5 .wish-fab {
@@ -2433,9 +2520,100 @@ body.layout-h5 #view-login { display: none !important; }
   }
   body:not(.layout-h5) #topbar .search-box { min-width: 180px; width: min(420px, 40vw); }
 }
+
+.demo-mode {
+  position: fixed; z-index: 92;
+  left: calc(var(--side-w) + 12px); top: 12px;
+  display: flex; gap: 4px; padding: 3px;
+  background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+}
+.demo-mode button {
+  border: 0; background: transparent; border-radius: 999px;
+  padding: 6px 10px; font-size: 12px; cursor: pointer; color: var(--muted);
+}
+.demo-mode button.on { background: #1a1a1e; color: #fff; }
+body:not(.layout-h5):not(.demo-admin) #topbar { padding-left: 188px; }
+body.layout-h5 .demo-mode { left: 12px; top: 12px; }
+body.demo-admin .side,
+body.demo-admin .shell-main,
+body.demo-admin .dl-fade,
+body.demo-admin .dl-dock,
+body.demo-admin .wish-fab { display: none !important; }
+body.demo-admin,
+body.demo-admin.layout-h5 { background: #f5f6f8; }
+body.demo-admin .demo-flag { right: auto; left: 16px; bottom: 16px; }
+body.demo-admin #btnLayout { display: none; }
+#view-gossip-admin { display: none; }
+body.demo-admin #view-gossip-admin { display: block; }
+.admin-wrap {
+  width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 68px 0 48px;
+}
+.admin-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+  margin-bottom: 16px;
+}
+.admin-head h1 { margin: 0 0 4px; font-size: var(--fs-display); }
+.admin-head p { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
+.admin-toolbar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.admin-toolbar input {
+  margin-left: auto; width: min(280px, 100%);
+  border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 12px;
+}
+.admin-table-wrap {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: auto;
+}
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.admin-table th, .admin-table td {
+  padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle;
+}
+.admin-table th { background: var(--bg3); color: var(--muted); font-weight: 600; white-space: nowrap; }
+.admin-table td.title { max-width: 360px; }
+.admin-ops { display: flex; justify-content: flex-end; gap: 6px; }
+.admin-ops button {
+  border: 1px solid var(--line); background: #fff; border-radius: 8px;
+  padding: 5px 8px; cursor: pointer; font-size: 12px;
+}
+.admin-ops .primary { border-color: #1a1a1e; background: #1a1a1e; color: #fff; }
+.admin-status {
+  display: inline-flex; padding: 2px 8px; border-radius: 999px; font-size: 12px;
+  background: var(--bg3); color: var(--muted);
+}
+.admin-status.on { background: rgba(43,182,115,.12); color: #1d8a56; }
+#gossipAdminModal .modal-panel {
+  width: min(760px, 100%); max-height: calc(100vh - 48px); overflow: auto;
+}
+.gossip-admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.gossip-admin-grid .span2 { grid-column: 1 / -1; }
+.gossip-rte { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); overflow: hidden; }
+.gossip-rte-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); background: #fff; }
+.gossip-rte-bar button {
+  border: 1px solid var(--line); background: #fff; border-radius: 8px;
+  padding: 4px 8px; font-size: 12px; cursor: pointer; color: var(--text);
+}
+.gossip-rte-body {
+  min-height: 180px; max-height: 280px; overflow: auto; padding: 10px 12px;
+  outline: none; font-size: var(--fs-body); line-height: 1.7;
+}
+.gossip-rte-body:empty:before { content: attr(data-placeholder); color: var(--muted); }
+.gossip-rte-body p { margin: 0 0 10px; }
+.gossip-rte-body h3 { margin: 0 0 8px; font-size: 16px; }
+.gossip-rte-body ul, .gossip-rte-body ol { margin: 0 0 10px; padding-left: 1.2em; }
+.gossip-cover-preview {
+  margin-top: 8px; height: 120px; border-radius: 10px;
+  background: var(--ph-cover) center / cover no-repeat;
+  color: var(--muted); display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+}
 </style>
 </head>
 <body>
+<div class="demo-mode" id="demoModeSwitch" role="tablist" aria-label="演示切换">
+  <button type="button" class="on" data-demo-mode="site">用户端</button>
+  <button type="button" data-demo-mode="admin">吃瓜后台</button>
+</div>
 <aside class="side" id="sideBar">
   <button type="button" class="side-logo" data-go="feed" title="51短视频">
     <img src="assets/logo-mark.png" alt="51短视频" width="44" height="44" />
@@ -2468,10 +2646,7 @@ body.layout-h5 #view-login { display: none !important; }
     <button type="submit">搜索</button>
   </form>
   <div class="top-right">
-    <button type="button" class="icon-btn" id="btnAuth" title="登录" aria-label="登录">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.2c1.4-3 3.6-4.5 6.5-4.5s5.1 1.5 6.5 4.5"/></svg>
-    </button>
-    <button type="button" class="avatar-btn hidden" id="btnAvatar" title="我的" aria-label="我的"><div class="ph ph-avatar">柑</div></button>
+    <button type="button" class="avatar-btn" id="btnAvatar" title="我的" aria-label="我的"><div class="ph ph-avatar" id="topAv">游</div></button>
   </div>
 </header>
 
@@ -2528,36 +2703,36 @@ body.layout-h5 #view-login { display: none !important; }
         <div class="filters-chips">
           <div class="filter-row">
             <span class="lab">类型</span>
-            <button type="button" class="chip active" data-filter-demo>全部</button>
-            <button type="button" class="chip" data-filter-demo>短剧</button>
-            <button type="button" class="chip" data-filter-demo>漫剧</button>
+            <button type="button" class="chip active" data-lib-filter="kind" data-lib-value="全部">全部</button>
+            <button type="button" class="chip" data-lib-filter="kind" data-lib-value="短剧">短剧</button>
+            <button type="button" class="chip" data-lib-filter="kind" data-lib-value="漫剧">漫剧</button>
           </div>
           <div class="filter-row">
             <span class="lab">题材</span>
-            <button type="button" class="chip active" data-filter-demo>全部</button>
-            <button type="button" class="chip" data-filter-demo>都市</button>
-            <button type="button" class="chip" data-filter-demo>古风</button>
-            <button type="button" class="chip" data-filter-demo>玄幻</button>
-            <button type="button" class="chip" data-filter-demo>爱情</button>
+            <button type="button" class="chip active" data-lib-filter="theme" data-lib-value="全部">全部</button>
+            <button type="button" class="chip" data-lib-filter="theme" data-lib-value="都市">都市</button>
+            <button type="button" class="chip" data-lib-filter="theme" data-lib-value="古风">古风</button>
+            <button type="button" class="chip" data-lib-filter="theme" data-lib-value="玄幻">玄幻</button>
+            <button type="button" class="chip" data-lib-filter="theme" data-lib-value="爱情">爱情</button>
           </div>
           <div class="filter-row">
             <span class="lab">更新</span>
-            <button type="button" class="chip active" data-filter-demo>全部</button>
-            <button type="button" class="chip" data-filter-demo>连载中</button>
-            <button type="button" class="chip" data-filter-demo>已完结</button>
+            <button type="button" class="chip active" data-lib-filter="update" data-lib-value="全部">全部</button>
+            <button type="button" class="chip" data-lib-filter="update" data-lib-value="连载中">连载中</button>
+            <button type="button" class="chip" data-lib-filter="update" data-lib-value="已完结">已完结</button>
           </div>
           <div class="filter-row">
             <span class="lab">观看</span>
-            <button type="button" class="chip active" data-filter-demo>全部</button>
-            <button type="button" class="chip" data-filter-demo>免费</button>
-            <button type="button" class="chip" data-filter-demo>VIP</button>
-            <button type="button" class="chip" data-filter-demo>金币</button>
+            <button type="button" class="chip active" data-lib-filter="pay" data-lib-value="全部">全部</button>
+            <button type="button" class="chip" data-lib-filter="pay" data-lib-value="免费">免费</button>
+            <button type="button" class="chip" data-lib-filter="pay" data-lib-value="VIP">VIP</button>
+            <button type="button" class="chip" data-lib-filter="pay" data-lib-value="金币">金币</button>
           </div>
           <div class="filter-row">
             <span class="lab">排序</span>
-            <button type="button" class="chip active" data-filter-demo>推荐</button>
-            <button type="button" class="chip" data-filter-demo>热播</button>
-            <button type="button" class="chip" data-filter-demo>最新</button>
+            <button type="button" class="chip active" data-lib-filter="sort" data-lib-value="推荐">推荐</button>
+            <button type="button" class="chip" data-lib-filter="sort" data-lib-value="热播">热播</button>
+            <button type="button" class="chip" data-lib-filter="sort" data-lib-value="最新">最新</button>
           </div>
         </div>
         <div class="filters-dd" aria-label="片库下拉筛选">
@@ -2678,10 +2853,10 @@ body.layout-h5 #view-login { display: none !important; }
     </div>
     <div id="compDiscover">
       <div class="filter-row" style="margin-bottom:14px">
-        <button type="button" class="chip active" data-filter-demo>全部</button>
-        <button type="button" class="chip" data-filter-demo>少女</button>
-        <button type="button" class="chip" data-filter-demo>御姐</button>
-        <button type="button" class="chip" data-filter-demo>知性</button>
+        <button type="button" class="chip active" data-role-cat="all">全部</button>
+        <button type="button" class="chip" data-role-cat="少女">少女</button>
+        <button type="button" class="chip" data-role-cat="御姐">御姐</button>
+        <button type="button" class="chip" data-role-cat="知性">知性</button>
       </div>
       <div class="companion-grid" id="roleGrid"></div>
       <div id="pager-roles"></div>
@@ -2691,7 +2866,7 @@ body.layout-h5 #view-login { display: none !important; }
         <div class="chat-list" id="chatSideList"></div>
         <div class="chat-main">
           <div class="chat-head">
-            <div><strong id="chatTitle">角色</strong> <span class="muted" style="font-size:12px;margin-left:8px">免费体验中 · 今日剩余 8/10</span></div>
+            <div><strong id="chatTitle">角色</strong> <span class="muted" id="chatQuota" style="font-size:12px;margin-left:8px">免费体验中 · 今日剩余 10/10</span></div>
             <button type="button" class="chip" data-go="role">角色资料</button>
           </div>
           <div class="chat-msgs" id="chatMsgs">
@@ -2700,8 +2875,8 @@ body.layout-h5 #view-login { display: none !important; }
             <div class="bubble ai">好呀。你更想听故事，还是想倾诉今天发生的事？</div>
           </div>
           <div class="chat-input">
-            <input placeholder="输入消息（Demo 不发送）" />
-            <button type="button">发送</button>
+            <input id="chatInput" maxlength="500" placeholder="输入消息" />
+            <button type="button" id="chatSend">发送</button>
           </div>
         </div>
       </div>
@@ -2741,7 +2916,7 @@ body.layout-h5 #view-login { display: none !important; }
   <div class="wrap">
     <div class="chat-main chat-main-page">
       <div class="chat-head">
-        <div><strong id="chatPageTitle">角色</strong> <span class="muted" style="font-size:12px;margin-left:8px">免费体验中 · 今日剩余 8/10</span></div>
+        <div><strong id="chatPageTitle">角色</strong> <span class="muted" id="chatPageQuota" style="font-size:12px;margin-left:8px">免费体验中 · 今日剩余 10/10</span></div>
       </div>
       <div class="chat-msgs" id="chatPageMsgs">
         <div class="bubble ai">你好，我是你的 AI 伴侣。今天想聊点什么？</div>
@@ -2749,8 +2924,8 @@ body.layout-h5 #view-login { display: none !important; }
         <div class="bubble ai">好呀。你更想听故事，还是想倾诉今天发生的事？</div>
       </div>
       <div class="chat-input">
-        <input placeholder="输入消息（Demo 不发送）" />
-        <button type="button">发送</button>
+        <input id="chatPageInput" maxlength="500" placeholder="输入消息" />
+        <button type="button" id="chatPageSend">发送</button>
       </div>
     </div>
   </div>
@@ -2762,32 +2937,16 @@ body.layout-h5 #view-login { display: none !important; }
     <div class="ph ph-banner wish-banner">色块 · 心愿墙精彩推荐 Banner（运营位）</div>
     <div class="wish-toolbar">
       <div class="subnav">
-        <button type="button" class="active" data-wish-tab="ing">许愿中</button>
+        <button type="button" data-wish-tab="ing">许愿中</button>
         <button type="button" data-wish-tab="making">制作中</button>
-        <button type="button" data-wish-tab="done">已实现</button>
+        <button type="button" class="active" data-wish-tab="done">已实现</button>
       </div>
       <input id="wishSearch" placeholder="搜索心愿标题、内容或分类" />
     </div>
     <div class="wish-grid" id="wishGrid"></div>
     <div id="pager-wishes"></div>
   </div>
-  <button type="button" class="wish-fab" data-go="wish-new">立即许个愿</button>
-</section>
-
-<section class="view" id="view-wish-new">
-  <div class="wrap" style="max-width:640px">
-    <h2>填写心愿</h2>
-    <label class="muted">标题（5–40 字）</label>
-    <input style="width:100%;margin:6px 0 12px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--text)" placeholder="例如：希望推出一部职场成长短剧" />
-    <label class="muted">详细描述（20–500 字）</label>
-    <textarea rows="6" style="width:100%;margin:6px 0 12px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--text)" placeholder="想看怎样的剧情、角色或互动方式？"></textarea>
-    <div class="filter-row" style="margin-bottom:16px">
-      <button type="button" class="chip" data-filter-demo>短视频</button>
-      <button type="button" class="chip" data-filter-demo>短剧</button>
-      <button type="button" class="chip" data-filter-demo>其他</button>
-    </div>
-    <button type="button" class="login-btn" style="height:42px" data-go="wishes">下一步 · 预览（Demo 回列表）</button>
-  </div>
+  <button type="button" class="wish-fab" id="wishFab">立即许个愿</button>
 </section>
 
 <!-- GOSSIP -->
@@ -2797,7 +2956,6 @@ body.layout-h5 #view-login { display: none !important; }
       <div class="drama-l2" id="gossipTabs">
         <button type="button" class="nav-item active" data-gossip-tab="hot">热门</button>
         <button type="button" class="nav-item" data-gossip-tab="new">最新</button>
-        <button type="button" class="nav-item" data-gossip-tab="scoop">爆料</button>
       </div>
     </div>
     <div class="gossip-list" id="gossipList"></div>
@@ -2807,8 +2965,9 @@ body.layout-h5 #view-login { display: none !important; }
 <section class="view" id="view-gossip-article">
   <div class="wrap article-page">
     <h1 id="articleTitle">吃瓜标题</h1>
-    <div class="article-meta" id="articleMeta">热门 · 刚刚</div>
-    <div class="article-cover" id="articleCover">封面</div>
+    <div class="article-meta" id="articleMeta">2026年12月17日</div>
+    <div class="article-meta" id="articleViews">浏览 0</div>
+    <div class="article-cover" id="articleCover"></div>
     <div class="article-body" id="articleBody"></div>
   </div>
 </section>
@@ -2841,16 +3000,15 @@ body.layout-h5 #view-login { display: none !important; }
     <div>
       <h1 style="font-size:36px;margin:0 0 12px" id="dlLandingTitle">下载 51 短视频</h1>
       <p class="muted" style="line-height:1.6" id="dlLandingLead">在 App 内解锁完整内容、开通会员与金币能力。Web 只做浏览与引导下载。</p>
-      <p class="note" id="dlLandingNote" style="margin-top:12px">正式环境跳转已有下载落地页；本页为 Demo 占位。</p>
+      <p class="note" id="dlLandingNote" style="margin-top:12px">正在跳转现有下载落地页。PC 与 H5 使用同一地址。</p>
       <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
-        <button type="button" class="login-btn" style="height:44px" id="dlLandingIos">iOS 下载</button>
-        <button type="button" class="chip" style="padding:12px 18px" id="dlLandingApk">Android 下载</button>
+        <button type="button" class="login-btn" style="height:44px" id="dlLandingJump">前往下载落地页</button>
         <button type="button" class="chip" style="padding:12px 18px" data-go="me" data-me="road">回家的路</button>
       </div>
     </div>
     <div style="text-align:center">
-      <div class="ph ph-qr" style="margin:0 auto">色块 · App<br/>下载二维码</div>
-      <p class="muted" style="margin-top:10px;font-size:13px">扫码下载（占位）</p>
+      <div class="ph ph-qr" style="margin:0 auto">现有下载<br/>落地页</div>
+      <p class="muted" style="margin-top:10px;font-size:13px">安装与扫码在落地页完成</p>
     </div>
   </div>
 </section>
@@ -2863,17 +3021,17 @@ body.layout-h5 #view-login { display: none !important; }
   <div class="wrap me-layout">
     <aside class="me-home" id="meHome">
       <div class="me-profile">
-        <div class="av">柑</div>
+        <div class="av" id="meAv">游</div>
         <div>
-          <div class="nm">开心柑橘 <span class="tag vip" id="meVipTag">VIP</span></div>
-          <div class="uid">用户号 U-1024</div>
-          <div class="bio">Hi，我是开心柑橘！正式入驻 51 短视频，会持续分享喜欢的短剧与追剧心得。</div>
+          <div class="nm"><span id="meName">游客 83921</span> <span class="tag vip hidden" id="meVipTag">VIP</span></div>
+          <div class="uid" id="meUid">游客号 G-83921</div>
+          <div class="bio" id="meBio">本机游客账号。浏览、点赞、评论、收藏、关注都可直接用。登录正式账号后切换到你的资料。</div>
         </div>
       </div>
       <div class="me-stats">
-        <button type="button" data-me="following"><div class="n">36</div><div class="l">关注</div></button>
-        <button type="button" data-me="fav"><div class="n">52</div><div class="l">收藏</div></button>
-        <button type="button" data-me="history"><div class="n">18</div><div class="l">历史</div></button>
+        <button type="button" data-me="following"><div class="n" id="meStatFollow">0</div><div class="l">关注</div></button>
+        <button type="button" data-me="fav"><div class="n" id="meStatFav">0</div><div class="l">收藏</div></button>
+        <button type="button" data-me="history"><div class="n" id="meStatHistory">0</div><div class="l">历史</div></button>
       </div>
       <button type="button" class="me-vip" data-open-dl="vip">
         <span class="crown">VIP</span>
@@ -2891,7 +3049,8 @@ body.layout-h5 #view-login { display: none !important; }
       <div class="me-svc">
         <button type="button" data-me="group"><span><div class="t">加入官方群</div><div class="s">官方群交流、商务咨询</div></span><span class="arrow">›</span></button>
         <button type="button" data-me="road"><span><div class="t">回家的路</div><div class="s">Twitter 等官方入口，与 App 同配置</div></span><span class="arrow">›</span></button>
-        <button type="button" id="btnMeLogout"><span><div class="t">退出登录</div><div class="s">退出当前账号</div></span><span class="arrow">›</span></button>
+        <button type="button" id="btnMeLogin"><span><div class="t">切换账号</div><div class="s" id="btnMeLoginSub">登录正式账号，切换到你的资料</div></span><span class="arrow">›</span></button>
+        <button type="button" id="btnMeLogout" class="hidden"><span><div class="t">退出登录</div><div class="s">退出后回到本机游客账号</div></span><span class="arrow">›</span></button>
       </div>
     </aside>
     <div class="me-panel" id="mePanelWrap">
@@ -2917,12 +3076,15 @@ body.layout-h5 #view-login { display: none !important; }
 <div class="modal-mask" id="loginModal" aria-hidden="true">
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
     <button type="button" class="modal-close" id="loginModalClose" aria-label="关闭">×</button>
-    <h2 id="loginModalTitle">登录后继续</h2>
-    <p class="sub" id="loginModalSub">登录后可使用关注、点赞等互动 · Demo 表单</p>
+    <h2 id="loginModalTitle">登录正式账号</h2>
+    <p class="sub" id="loginModalSub">登录后切换到正式账号资料。游客本机的点赞、收藏、关注、历史不会合并。</p>
     <label>用户名</label>
     <input id="loginModalUser" placeholder="请输入账号" />
     <label>密码</label>
     <input id="loginModalPass" type="password" placeholder="请输入密码" />
+    <label id="loginModalPass2Lab" class="hidden">确认密码</label>
+    <input id="loginModalPass2" class="hidden" type="password" placeholder="请再次输入密码" />
+    <p class="muted" style="margin:10px 0 0;font-size:12px"><button type="button" class="chip" id="loginModalSwitch" style="padding:4px 8px">没有账号？去注册</button></p>
     <div class="modal-actions">
       <button type="button" class="cancel" id="loginModalCancel">取消</button>
       <button type="button" class="submit" id="loginModalSubmit">登录</button>
@@ -3008,6 +3170,28 @@ body.layout-h5 #view-login { display: none !important; }
   </div>
 </div>
 
+<div class="modal-mask" id="wishNewModal" aria-hidden="true">
+  <div class="modal-panel wish-new-panel" role="dialog" aria-modal="true" aria-labelledby="wishNewTitle">
+    <button type="button" class="modal-close" id="wishNewClose" aria-label="关闭">×</button>
+    <h2 id="wishNewTitle">填写心愿</h2>
+    <p class="sub">提交后进入许愿中，进度以心愿墙展示为准</p>
+    <label for="wishNewTitleInput">标题（5–40 字）</label>
+    <input id="wishNewTitleInput" maxlength="40" placeholder="例如：希望推出一部职场成长短剧" />
+    <label for="wishNewDesc">详细描述（20–500 字）</label>
+    <textarea id="wishNewDesc" rows="5" maxlength="500" placeholder="想看怎样的剧情、角色或互动方式？"></textarea>
+    <label>分类</label>
+    <div class="filter-row" id="wishNewCats">
+      <button type="button" class="chip active" data-filter-demo>短视频</button>
+      <button type="button" class="chip" data-filter-demo>短剧</button>
+      <button type="button" class="chip" data-filter-demo>其他</button>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="cancel" id="wishNewCancel">取消</button>
+      <button type="button" class="submit" id="wishNewSubmit">提交心愿</button>
+    </div>
+  </div>
+</div>
+
 <div class="blogger-mask" id="bloggerMask" aria-hidden="true">
   <aside class="blogger-drawer" role="dialog" aria-modal="true" aria-labelledby="bloggerTitle">
     <div class="blogger-head">
@@ -3043,10 +3227,109 @@ body.layout-h5 #view-login { display: none !important; }
   </aside>
 </div>
 
+<section id="view-gossip-admin">
+  <div class="admin-wrap">
+    <div class="admin-head">
+      <div>
+        <h1>吃瓜内容后台</h1>
+        <p>Web 独有内容。上架后出现在用户端吃瓜列表，下架后用户端不再展示。</p>
+      </div>
+      <button type="button" class="login-btn" id="btnGossipAdminNew" style="height:40px;padding:0 16px">新建文章</button>
+    </div>
+    <div class="admin-toolbar">
+      <input id="gossipAdminSearch" placeholder="搜索标题、作者或标签" />
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>标题</th>
+            <th>作者</th>
+            <th>发布时间</th>
+            <th>状态</th>
+            <th>浏览量</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="gossipAdminRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="modal-mask" id="gossipAdminModal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="gossipAdminModalTitle">
+    <button type="button" class="modal-close" id="gossipAdminClose" aria-label="关闭">×</button>
+    <h2 id="gossipAdminModalTitle">编辑文章</h2>
+    <div class="gossip-admin-grid">
+      <div class="span2">
+        <label for="gossipAdminTitle">标题</label>
+        <input id="gossipAdminTitle" maxlength="40" placeholder="文章标题" />
+      </div>
+      <div>
+        <label for="gossipAdminAuthor">作者</label>
+        <input id="gossipAdminAuthor" maxlength="20" placeholder="作者名" />
+      </div>
+      <div class="span2">
+        <label for="gossipAdminCover">封面图片</label>
+        <input id="gossipAdminCover" placeholder="https:// 或 assets/feed/beauty-portrait-1.jpg" />
+        <div class="gossip-cover-preview" id="gossipAdminCoverPreview">封面预览</div>
+      </div>
+      <div class="span2">
+        <label for="gossipAdminTags">标签</label>
+        <input id="gossipAdminTags" placeholder="用逗号分隔，最多 2 个" />
+      </div>
+      <div class="span2">
+        <label for="gossipAdminBody">正文</label>
+        <div class="gossip-rte" id="gossipAdminRte">
+          <div class="gossip-rte-bar">
+            <button type="button" data-rte="bold">加粗</button>
+            <button type="button" data-rte="italic">斜体</button>
+            <button type="button" data-rte="h3">小标题</button>
+            <button type="button" data-rte="ul">列表</button>
+            <button type="button" data-rte="link">链接</button>
+          </div>
+          <div id="gossipAdminBody" class="gossip-rte-body" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="输入正文"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="cancel" id="gossipAdminCancel">取消</button>
+      <button type="button" class="submit" id="gossipAdminSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="gossipAdminDeleteModal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="gossipAdminDeleteTitle">
+    <h2 id="gossipAdminDeleteTitle">删除文章</h2>
+    <p class="sub" id="gossipAdminDeleteSub">删除后用户端不再展示这篇文章。</p>
+    <div class="modal-actions">
+      <button type="button" class="cancel" id="gossipAdminDeleteCancel">取消</button>
+      <button type="button" class="submit" id="gossipAdminDeleteOk">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="gossipAdminLoginModal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="gossipAdminLoginTitle">
+    <button type="button" class="modal-close" id="gossipAdminLoginClose" aria-label="关闭">×</button>
+    <h2 id="gossipAdminLoginTitle">吃瓜后台登录</h2>
+    <p class="sub">运营账号登录后管理吃瓜文章。</p>
+    <label>运营账号</label>
+    <input id="gossipAdminLoginUser" placeholder="请输入运营账号" />
+    <label>密码</label>
+    <input id="gossipAdminLoginPass" type="password" placeholder="请输入密码" />
+    <div class="modal-actions">
+      <button type="button" class="cancel" id="gossipAdminLoginCancel">取消</button>
+      <button type="button" class="submit" id="gossipAdminLoginSubmit">登录</button>
+    </div>
+  </div>
+</div>
+
 <div class="demo-flag">
   <div style="margin-bottom:6px;font-weight:600;color:var(--text)">引流版 Demo</div>
-  <label><input type="checkbox" id="toggleLogin" /> 模拟已登录</label>
-  <label style="margin-top:6px"><input type="checkbox" id="toggleVip" /> 模拟 VIP</label>
+  <label><input type="checkbox" id="toggleLogin" /> 模拟正式账号</label>
   <button type="button" class="layout-btn" id="btnLayout">当前 PC · 切到 H5</button>
   <div style="margin-top:6px">静态壳 · 无真接口</div>
 </div>
@@ -3189,7 +3472,12 @@ body.layout-h5 #view-login { display: none !important; }
       id: 'd' + (i + 1),
       title: round ? `${base} ${round + 1}` : base,
       tags: `${genre} · ${40 + (i % 12) * 5}集`,
-      pay: payCycle[i % 3]
+      pay: payCycle[i % 3],
+      kind: i % 3 === 2 ? '漫剧' : '短剧',
+      theme: genre,
+      update: i % 4 === 0 ? '已完结' : '连载中',
+      heat: 800 + (i * 37) % 5000,
+      publishedAt: Date.parse('2026-12-17T12:00:00') - i * 3600000
     };
   });
   const videos = Array.from({ length: 68 }, (_, i) => {
@@ -3212,7 +3500,8 @@ body.layout-h5 #view-login { display: none !important; }
       bio: seed.bio,
       tags: seed.tags.slice(),
       traits: seed.traits.slice(),
-      card: seed.card
+      card: seed.card,
+      cat: /少女|甜系/.test(seed.slogan) ? '少女' : /御姐/.test(seed.slogan) ? '御姐' : /知性|清冷/.test(seed.slogan) ? '知性' : '其他'
     };
   });
   const wishTitles = [
@@ -3223,42 +3512,60 @@ body.layout-h5 #view-login { display: none !important; }
   ];
   const wishStatuses = ['ing', 'making', 'done'];
   const wishStatusLab = { ing: '许愿中', making: '制作中', done: '已实现' };
+  const wishUsers = ['晚风路过', '通勤刷剧', '阿年', '柚子汽水', '北岛来信', '小满今天也追剧', '海边便利店', '南巷听雨'];
+  const wishTimes = ['刚刚', '12 分钟前', '1 小时前', '昨天', '3 天前', '上周'];
+  const wishCats = ['短剧', '短视频', '其他'];
   /* 每态约 40 条，整页完整翻页可演示 */
-  const wishes = Array.from({ length: 120 }, (_, i) => ({
-    id: 'w' + (i + 1),
-    status: wishStatuses[i % 3],
-    support: 80 + (i * 17) % 900,
-    title: `${wishTitles[i % wishTitles.length]} ${Math.floor(i / wishTitles.length) + 1}`,
-    desc: '希望节奏紧凑、人物立体，少一些重复桥段，适合碎片时间刷完。'
-  }));
-  const gossipTabLab = { hot: '热门', new: '最新', scoop: '爆料' };
+  const wishes = Array.from({ length: 120 }, (_, i) => {
+    const status = wishStatuses[i % 3];
+    const cat = wishCats[Math.floor(i / 3) % wishCats.length];
+    const playVideo = videos[i % videos.length];
+    const play = status === 'done'
+      ? {
+          kind: 'video',
+          id: playVideo.id,
+          title: `${playVideo.title}：完整成片节奏紧凑、人物立体，少一些重复桥段，适合通勤和午休碎片时间一次看完`
+        }
+      : null;
+    return {
+      id: 'w' + (i + 1),
+      status,
+      support: 80 + (i * 17) % 900,
+      title: `${wishTitles[i % wishTitles.length]} ${Math.floor(i / wishTitles.length) + 1}`,
+      desc: '希望节奏紧凑、人物立体，少一些重复桥段，适合碎片时间刷完。',
+      author: wishUsers[i % wishUsers.length],
+      time: wishTimes[i % wishTimes.length],
+      cat,
+      play
+    };
+  });
   const gossipArticles = [
-    { id: 'g1', tab: 'hot', title: '片场夜戏拍到凌晨，女主这一镜直接封神', cover: '夜戏片场', tags: ['今日吃瓜', '片场花絮'], author: '瓜姐', comments: 3673, excerpt: '临时加拍的雨戏没有彩排，成片却成了这周转发最高的一段。', body: ['临时加拍的雨戏没有彩排。导演只给了三句词，女主站在积水里把对手戏接完，监视器回放时现场安静了几秒。', '这条物料先在站内热门挂了一晚，评论区都在问正片哪一集能看到完整版。运营说会放到短剧更新条里，Web 先放剧照和花絮。', '想看完整成片、后续花絮和演员更新，下载 51 短视频 App。'] },
-    { id: 'g2', tab: 'hot', title: '重生短剧开播 48 小时，评论区已经吵起来了', cover: '热评截图', tags: ['今日吃瓜', '短剧'], author: '追剧研究所', comments: 2104, excerpt: '有人说节奏太快，有人说这才是通勤能刷完的长度。', body: ['开播两天，讨论点集中在前三集：女主回婚礼当天的选择，到底算爽还是算赶。', '制作方在评论里回了一句「后面有解释」，没有剧透。片库页现在把这部挂在精选推荐第一屏。', '后续集数和演员访谈在 App 内更新。'] },
-    { id: 'g3', tab: 'hot', title: 'AI 漫剧这一季的画风，粉丝分成两派', cover: '漫剧分镜', tags: ['AI漫剧', '今日吃瓜'], author: '瓜农', comments: 986, excerpt: '一边觉得线条干净，一边觉得角色脸太像。', body: ['新一季 AI 漫剧上线后，封面点击很高，差评也集中在角色辨识度。', '频道页把「漫剧精选」和「恐怖怪谈」拆开了，方便只看其中一种的人。', '画风投票和作者说，App 里会继续更。'] },
-    { id: 'g4', tab: 'hot', title: '心愿墙里票数最高的题，终于排进制作', cover: '心愿墙', tags: ['心愿墙', '制作中'], author: '站内编辑', comments: 1520, excerpt: '职场成长短剧从许愿中挪到了制作中。', body: ['「想看一部职场成长短剧」在许愿中挂了很久，这周状态改成制作中。', '提交人写的是通勤能看完、少注水。制作备注只写了题材方向，没有档期。', '进度仍以心愿墙展示为准。'] },
-    { id: 'g5', tab: 'new', title: '今日上新：古风探案加更两集', cover: '古风海报', tags: ['今日吃瓜', '古风'], author: '瓜姐', comments: 640, excerpt: '片库筛选里能看到连载中，播放页选集同步到新的范围。', body: ['古风探案今天加更两集，标签仍是连载中。', '免费集还在每组前段，后面的 VIP 和金币集角标保持原样。', '更新提醒以 App 推送为准，Web 只做展示。'] },
-    { id: 'g6', tab: 'new', title: '新角色「晚星」进了发现页', cover: '角色卡', tags: ['AI伴侣', '上新'], author: '站内编辑', comments: 412, excerpt: '低语型人设，资料页可以直接开始聊天。', body: ['AI 伴侣发现页今天多了一张晚星。Slogan 写的是神秘、低语、适合谈心。', '未登录点开始聊天，会先到登录页。登录后 PC 在「我的女友」里开对话，H5 进入单独的聊天页。', '陪聊额度示意仍是今日剩余次数，正式环境以账号为准。'] },
-    { id: 'g7', tab: 'new', title: '真人短剧频道换了一组封面', cover: '真人剧照', tags: ['真人短剧', '封面'], author: '片场通', comments: 288, excerpt: '同一批剧，封面从竖构图换成了更亮的色块示意。', body: ['真人短剧频道今天换封面，剧名和集数没有变。', '点进播放页仍是左播放、右详情；H5 布局下改成播放器、简介、选集、推荐上下排。', '封面只是 Demo 色块，正式环境会换成剧照。'] },
-    { id: 'g8', tab: 'new', title: '搜索页把短剧和博主拆开了', cover: '搜索结果', tags: ['产品动态'], author: '站内编辑', comments: 156, excerpt: '同一个词，可以分别翻视频、短剧和博主。', body: ['顶栏搜索进结果页后，三个 Tab 分开计数。', '视频和短剧点进去走各自的播放壳，返回回到这次搜索。', '博主行目前只做关注样式，不进主页。'] },
-    { id: 'g9', tab: 'scoop', title: '有人在评论里认出了客串，剧方还没回应', cover: '评论区', tags: ['爆料', '短剧'], author: '瓜农', comments: 4201, excerpt: '第 12 集背景里站了两秒的人，被截图放大了。', body: ['评论区有人把背景路人放大，说是另一部剧的主演客串。截图传得很快，剧方账号还没有回复。', '正片对应集数在播放页选集里，角标仍按免费、VIP、金币区分。', '后续回应如果有，会先出现在 App 的内容动态里。'] },
-    { id: 'g10', tab: 'scoop', title: '金币集定价这周没变，余额不够会引导下载', cover: '金币角标', tags: ['金币', '下载'], author: '站内编辑', comments: 903, excerpt: '单集仍按 30 金币示意。Web 上充值按钮会打开下载。', body: ['登录且是 VIP，锁定内容直接可看。登录后用金币、余额够，会先弹出确认再扣。', '没登录，或者不是 VIP 且金币不够，都进同一个下载弹窗，文案会说明还需要 VIP 或金币。', '会员开通和钱包充值按钮同样打开下载，不在 Web 里完成支付。'] },
-    { id: 'g11', tab: 'scoop', title: '官方群入口只留在「我的」里', cover: '我的页', tags: ['我的', '官方群'], author: '站内编辑', comments: 221, excerpt: '加入官方群、回家的路、设置，三行并在列表底部。', body: ['我的页底部保留三行：加入官方群、回家的路、设置。', '设置里是资料和安全，退出登录也在这一页。', 'H5 下先看列表，点进行情后再出现返回。'] },
-    { id: 'g12', tab: 'scoop', title: '底栏下载全站都在，PC 扫码、H5 给安装按钮', cover: '下载条', tags: ['下载', 'H5'], author: '站内编辑', comments: 505, excerpt: '红果那种底部渐隐加按钮。来源不同，弹窗第一句不同。', body: ['每一页底部中间都有下载条，点开是统一弹窗。', 'PC 显示二维码。切到 H5 后，同一弹窗改成 Android APK、iOS 安装说明、添加到主屏幕。', '从锁屏、开通 VIP、充值进来时，标题和说明会换成对应那一句。'] }
+    { id: 'g1', published: true, title: '片场夜戏拍到凌晨，女主这一镜直接封神', cover: 'assets/feed/beauty-portrait-1.jpg', tags: ['今日吃瓜', '片场花絮'], author: '瓜姐', views: 3673, body: ['临时加拍的雨戏没有彩排。导演只给了三句词，女主站在积水里把对手戏接完，监视器回放时现场安静了几秒。', '这条物料先在站内热门挂了一晚，评论区都在问正片哪一集能看到完整版。运营说会放到短剧更新条里，Web 先放剧照和花絮。', '想看完整成片、后续花絮和演员更新，下载 51 短视频 App。'] },
+    { id: 'g2', published: true, title: '重生短剧开播 48 小时，评论区已经吵起来了', cover: 'assets/feed/beauty-portrait-2.jpg', tags: ['今日吃瓜', '短剧'], author: '追剧研究所', views: 2104, body: ['开播两天，讨论点集中在前三集：女主回婚礼当天的选择，到底算爽还是算赶。', '制作方在评论里回了一句「后面有解释」，没有剧透。片库页现在把这部挂在精选推荐第一屏。', '后续集数和演员访谈在 App 内更新。'] },
+    { id: 'g3', published: true, title: 'AI 漫剧这一季的画风，粉丝分成两派', cover: 'assets/feed/beauty-portrait-3.jpg', tags: ['AI漫剧', '今日吃瓜'], author: '瓜农', views: 986, body: ['新一季 AI 漫剧上线后，封面点击很高，差评也集中在角色辨识度。', '频道页把「漫剧精选」和「恐怖怪谈」拆开了，方便只看其中一种的人。', '画风投票和作者说，App 里会继续更。'] },
+    { id: 'g4', published: true, title: '心愿墙里票数最高的题，终于排进制作', cover: 'assets/feed/outdoor-portrait.jpg', tags: ['心愿墙', '制作中'], author: '站内编辑', views: 1520, body: ['「想看一部职场成长短剧」在许愿中挂了很久，这周状态改成制作中。', '提交人写的是通勤能看完、少注水。制作备注只写了题材方向，没有档期。', '进度仍以心愿墙展示为准。'] },
+    { id: 'g5', published: true, title: '今日上新：古风探案加更两集', cover: 'assets/feed/city-landscape.jpg', tags: ['今日吃瓜', '古风'], author: '瓜姐', views: 640, body: ['古风探案今天加更两集，标签仍是连载中。', '免费集还在每组前段，后面的 VIP 和金币集角标保持原样。', '更新提醒以 App 推送为准，Web 只做展示。'] },
+    { id: 'g6', published: true, title: '新角色「晚星」进了发现页', cover: 'assets/feed/cat-portrait.jpg', tags: ['AI伴侣', '上新'], author: '站内编辑', views: 412, body: ['AI 伴侣发现页今天多了一张晚星。Slogan 写的是神秘、低语、适合谈心。', '游客账号可直接开始聊天。PC 在「我的女友」里开对话，H5 进入单独的聊天页。', '陪聊额度示意仍是今日剩余次数，正式环境以当前账号为准。'] },
+    { id: 'g7', published: true, title: '真人短剧频道换了一组封面', cover: 'assets/feed/desk-landscape.jpg', tags: ['真人短剧', '封面'], author: '片场通', views: 288, body: ['真人短剧频道今天换封面，剧名和集数没有变。', '点进播放页仍是左播放、右详情；H5 布局下改成播放器、简介、选集、推荐上下排。', '封面只是 Demo 色块，正式环境会换成剧照。'] },
+    { id: 'g8', published: true, title: '搜索页把短剧和博主拆开了', cover: 'assets/feed/fitness-portrait.jpg', tags: ['产品动态'], author: '站内编辑', views: 156, body: ['顶栏搜索进结果页后，三个 Tab 分开计数。', '视频和短剧点进去走各自的播放壳，返回回到这次搜索。', '博主行可进入主页，并在主页取消关注。'] }
   ];
-  /* 每 Tab 扩到 12 条，演示翻页（4 条/页） */
+  /* 扩到 24 条，演示翻页（4 条/页）；热门按热度、最新按时间 */
   (function padGossip() {
-    ['hot', 'new', 'scoop'].forEach(tab => {
-      const base = gossipArticles.filter(a => a.tab === tab);
-      for (let i = base.length; i < 12; i++) {
-        const src = base[i % base.length];
-        gossipArticles.push({
-          ...src,
-          id: src.id + '-p' + i,
-          title: src.title + ' · ' + (i + 1),
-          comments: (src.comments || 100) + i * 37
-        });
-      }
+    const base = gossipArticles.slice();
+    for (let i = base.length; i < 24; i++) {
+      const src = base[i % base.length];
+      gossipArticles.push({
+        ...src,
+        id: src.id + '-p' + i,
+        published: true,
+        title: src.title + ' · ' + (i + 1),
+        views: (src.views || 100) + i * 37
+      });
+    }
+    gossipArticles.forEach((a, i) => {
+      const published = new Date(Date.parse('2026-12-17T18:00:00') - i * 86400000);
+      a.publishedAt = published.getTime();
+      a.date = `${published.getFullYear()}年${published.getMonth() + 1}月${published.getDate()}日`;
     });
   })();
 
@@ -3278,8 +3585,10 @@ body.layout-h5 #view-login { display: none !important; }
     searchTab: 'video',
     feedTab: 'rec',
     compTab: 'discover',
-    wishTab: 'ing',
+    wishTab: 'done',
     gossipTab: 'hot',
+    gossipAdminEditId: '',
+    gossipAdminDeleteId: '',
     articleId: 'g1',
     meDetail: false,
     loginReason: '',
@@ -3291,8 +3600,59 @@ body.layout-h5 #view-login { display: none !important; }
     isVip: false,
     coinBalance: 1280,
     unlocked: { video: {}, drama: {}, ep: {} },
-    paywall: { pay: 'vip', scope: 'video', id: '', ep: 0, price: 30 }
+    paywall: { pay: 'vip', scope: 'video', id: '', ep: 0, price: 30 },
+    searchQ: '',
+    wishQ: '',
+    roleCat: 'all',
+    lib: { kind: '全部', theme: '全部', update: '全部', pay: '全部', sort: '推荐' },
+    loginMode: 'login',
+    adminLoggedIn: false,
+    dramaSpeed: 1,
+    articleOpenedId: ''
   };
+
+  function emptyProfile() {
+    return { likes: {}, favs: {}, follows: {}, history: [], wishBoosts: {}, chatUsed: 0 };
+  }
+  const guestProfile = emptyProfile();
+  const officialProfile = emptyProfile();
+  function profile() {
+    return state.loggedIn ? officialProfile : guestProfile;
+  }
+  function authorKey(name) {
+    return String(name || '').replace(/^@/, '');
+  }
+  function isFollowed(name) {
+    return !!profile().follows[authorKey(name)];
+  }
+  function followAuthor(name) {
+    const key = authorKey(name);
+    if (!key) return;
+    profile().follows[key] = true;
+  }
+  function unfollowAuthor(name) {
+    delete profile().follows[authorKey(name)];
+  }
+  function pushHistory(item) {
+    const list = profile().history;
+    const idx = list.findIndex(x => x.kind === item.kind && x.id === item.id);
+    if (idx >= 0) list.splice(idx, 1);
+    list.unshift(item);
+  }
+  function chatLeft() {
+    return Math.max(0, 10 - (profile().chatUsed || 0));
+  }
+  function syncChatQuota() {
+    const text = `免费体验中 · 今日剩余 ${chatLeft()}/10`;
+    if ($('#chatQuota')) $('#chatQuota').textContent = text;
+    if ($('#chatPageQuota')) $('#chatPageQuota').textContent = text;
+  }
+  function syncMeStats() {
+    const p = profile();
+    if ($('#meStatFollow')) $('#meStatFollow').textContent = String(Object.keys(p.follows).length);
+    if ($('#meStatFav')) $('#meStatFav').textContent = String(Object.keys(p.favs).length);
+    if ($('#meStatHistory')) $('#meStatHistory').textContent = String(p.history.length);
+  }
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -3306,20 +3666,12 @@ body.layout-h5 #view-login { display: none !important; }
     showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
-  function isContentUnlocked(pay, scope, id, ep) {
-    if (!pay || pay === 'free') return true;
-    if (state.isVip) return true;
-    if (pay === 'coin') {
-      if (scope === 'video') return !!state.unlocked.video[id];
-      if (scope === 'drama') return !!state.unlocked.drama[id];
-      if (scope === 'ep') return !!state.unlocked.ep[`${id}:${ep}`];
-    }
-    if (pay === 'vip') return false;
-    return true;
+  function isContentUnlocked(pay) {
+    return !pay || pay === 'free';
   }
 
   function payLockHTML(pay, scope, id, ep) {
-    if (!pay || pay === 'free' || isContentUnlocked(pay, scope, id, ep)) return '';
+    if (!pay || pay === 'free' || isContentUnlocked(pay)) return '';
     /* 文案不提 VIP/金币，引导下载；短剧用「全集」、短视频用「此内容」 */
     const tip = (scope === 'ep' || scope === 'drama')
       ? '下载 APP 观看全集'
@@ -3373,12 +3725,8 @@ body.layout-h5 #view-login { display: none !important; }
       price: price || 30,
       selectEp: !!selectEp
     };
-    /* Demo：模拟 VIP 可直接看；正式 Web 无充值/开通，锁屏与解锁一律去落地页 */
-    if (state.isVip || isContentUnlocked(item.pay, item.scope, item.id, item.ep)) {
-      finishUnlock(item, '已解锁，可继续观看');
-      return;
-    }
-    openDownloadLanding(state.loggedIn ? 'lock-need' : 'lock-guest');
+    if (isContentUnlocked(item.pay)) return;
+    openDownloadLanding('lock-need');
   }
 
   function closePaywall() {
@@ -3517,14 +3865,31 @@ body.layout-h5 #view-login { display: none !important; }
     $('#homeVideos').innerHTML = videos.slice(0, HOME_GRID_LIMIT).map(v => coverCard(v, 'video')).join('');
   }
 
+  function filteredDramas() {
+    const f = state.lib || {};
+    const payMap = { VIP: 'vip', '金币': 'coin', '免费': 'free' };
+    let list = dramas.filter(d => {
+      if (f.kind && f.kind !== '全部' && d.kind !== f.kind) return false;
+      if (f.theme && f.theme !== '全部' && d.theme !== f.theme) return false;
+      if (f.update && f.update !== '全部' && d.update !== f.update) return false;
+      if (f.pay && f.pay !== '全部' && d.pay !== payMap[f.pay]) return false;
+      return true;
+    });
+    if (f.sort === '热播') list = list.slice().sort((a, b) => (b.heat || 0) - (a.heat || 0));
+    else if (f.sort === '最新') list = list.slice().sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
+    return list;
+  }
+
   function renderDramaLib() {
-    const list = dramas;
-    $('#dramaLibGrid').innerHTML = pageSlice(list, 'dramaLib').map(d => coverCard(d, 'drama')).join('');
+    const list = filteredDramas();
+    $('#dramaLibGrid').innerHTML = pageSlice(list, 'dramaLib').map(d => coverCard(d, 'drama')).join('')
+      || '<div class="note">没有符合条件的短剧</div>';
     setPagerHost('pager-dramaLib', 'dramaLib', list.length);
   }
 
   function renderRoles() {
-    const list = roles;
+    const cat = state.roleCat || 'all';
+    const list = cat === 'all' ? roles : roles.filter(r => r.cat === cat);
     $('#roleGrid').innerHTML = pageSlice(list, 'roles').map(r => `
       <div class="companion-card" data-open-role="${r.id}">
         <div class="ph ph-cover">色块 · 角色封面<br/>${r.name}</div>
@@ -3532,7 +3897,7 @@ body.layout-h5 #view-login { display: none !important; }
           <div class="name">${r.name}</div>
           <div class="slogan">${r.slogan}</div>
         </div>
-      </div>`).join('');
+      </div>`).join('') || '<div class="note">没有符合条件的角色</div>';
     setPagerHost('pager-roles', 'roles', list.length);
   }
 
@@ -3545,15 +3910,41 @@ body.layout-h5 #view-login { display: none !important; }
       </div>`).join('') || '<div class="note" style="margin:12px">暂无会话 · 去发现挑一个角色聊聊</div>';
   }
 
+  function wishPlayRowHTML(w) {
+    if (w.status !== 'done' || !w.play) return '';
+    const title = String(w.play.title || '').replace(/[<>&"]/g, s => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[s]));
+    return `<div class="wish-play-row"><button type="button" class="wish-play" data-play-id="${w.play.id}" title="${title}"><svg class="wish-play-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2"/><path d="M15.5 10.2 21 7.2v9.6l-5.5-3"/></svg><span class="wish-play-title">${title}</span></button></div>`;
+  }
+
   function renderWishes() {
-    const tab = state.wishTab || 'ing';
-    const list = wishes.filter(w => w.status === tab);
+    const tab = state.wishTab || 'done';
+    $$('[data-wish-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-wish-tab') === tab));
+    const q = (state.wishQ || '').trim();
+    const list = wishes.filter(w => {
+      if (w.status !== tab) return false;
+      if (!q) return true;
+      return [w.title, w.desc, w.cat].join(' ').indexOf(q) >= 0;
+    });
     $('#wishGrid').innerHTML = pageSlice(list, 'wishes').map(w => `
       <div class="wish-card" data-wish-id="${w.id}" role="button" tabindex="0">
-        <div class="st">${wishStatusLab[w.status]} · ${w.support} 人支持</div>
+        <div class="wish-post-head">
+          <div class="ph ph-avatar">${(w.author || '愿').slice(0, 1)}</div>
+          <div class="wish-post-user">
+            <div class="wish-post-name">${w.author}</div>
+            <div class="wish-post-time">${w.time} · 发布心愿</div>
+          </div>
+          <span class="wish-post-st">${wishStatusLab[w.status]}</span>
+        </div>
         <div class="wish-title">${w.title}</div>
         <div class="wish-desc">${w.desc}</div>
-        <button type="button" class="chip wish-boost" style="margin-top:10px">顶</button>
+        ${wishPlayRowHTML(w)}
+        <div class="wish-post-foot">
+          <div class="wish-post-tags"><span class="tag-pill">${w.cat}</span></div>
+          <div class="wish-post-actions">
+            <span class="wish-post-support" title="${w.support} 人支持">${w.support}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6"/><path d="M7 11l5-5 5 5"/></svg></span>
+            <button type="button" class="chip wish-boost" data-wish-boost="${w.id}">顶</button>
+          </div>
+        </div>
       </div>`).join('') || '<div class="note">该状态下暂无心愿</div>';
     setPagerHost('pager-wishes', 'wishes', list.length);
   }
@@ -3561,12 +3952,11 @@ body.layout-h5 #view-login { display: none !important; }
   function openWishDetail(id) {
     const w = wishes.find(x => x.id === id);
     if (!w) return;
+    state.wishDetailId = id;
     $('#wishDetailTitle').textContent = w.title;
     $('#wishDetailMeta').textContent =
-      `${wishStatusLab[w.status]} · ${w.support} 人支持 · 编号 ${w.id.toUpperCase()}`;
-    $('#wishDetailBody').textContent =
-      w.desc +
-      '\n\n补充说明（完整内容示意）：希望成片节奏紧凑、人物弧光清晰，少一些重复桥段与注水剧情；适合通勤、午休等碎片时间一次刷完。正式环境将展示提交人、分类标签、进度时间线与关联内容入口。';
+      `${w.author} · ${w.time} · ${wishStatusLab[w.status]} · ${w.support} 人支持 · ${w.cat}`;
+    $('#wishDetailBody').textContent = w.desc;
     const modal = $('#wishDetailModal');
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -3578,30 +3968,184 @@ body.layout-h5 #view-login { display: none !important; }
     modal.setAttribute('aria-hidden', 'true');
   }
 
-  function renderSearchLists() {
+  function openWishNew() {
+    const modal = $('#wishNewModal');
+    if (!modal) return;
+    $('#wishNewTitleInput').value = '';
+    $('#wishNewDesc').value = '';
+    $$('#wishNewCats .chip').forEach((chip, idx) => chip.classList.toggle('active', idx === 0));
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    $('#wishNewTitleInput').focus();
+  }
+
+  function closeWishNew() {
+    const modal = $('#wishNewModal');
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  function submitWishNew() {
+    const title = ($('#wishNewTitleInput').value || '').trim();
+    const desc = ($('#wishNewDesc').value || '').trim();
+    if (title.length < 5) {
+      showToast('请填写 5–40 字标题');
+      $('#wishNewTitleInput').focus();
+      return;
+    }
+    if (desc.length < 20) {
+      showToast('请填写 20–500 字详细描述');
+      $('#wishNewDesc').focus();
+      return;
+    }
+    const catBtn = $('#wishNewCats .chip.active');
+    wishes.unshift({
+      id: 'w' + Date.now(),
+      status: 'ing',
+      support: 1,
+      title,
+      desc,
+      author: state.loggedIn ? '开心柑橘' : '游客 83921',
+      time: '刚刚',
+      cat: (catBtn && catBtn.textContent.trim()) || '短视频',
+      play: null
+    });
+    closeWishNew();
+    state.wishTab = 'ing';
+    state.pages.wishes = 1;
+    renderWishes();
+    showToast('心愿已提交');
+  }
+
+  function boostWish(id) {
+    const w = wishes.find(x => x.id === id);
+    if (!w) return;
+    if (profile().wishBoosts[id]) {
+      showToast('已经顶过了');
+      return;
+    }
+    profile().wishBoosts[id] = true;
+    w.support += 1;
+    renderWishes();
+    showToast('已顶');
+  }
+
+  function searchHits() {
+    const q = (state.searchQ || '').trim();
+    const videoHits = !q || q === '关键词' ? videos.slice() : videos.filter(v => `${v.title} ${v.author}`.indexOf(q) >= 0);
+    const dramaHits = !q || q === '关键词' ? dramas.slice() : dramas.filter(d => `${d.title} ${d.tags} ${d.theme}`.indexOf(q) >= 0);
     const authors = [...new Map(videos.map(v => [v.author, v])).values()];
-    $('#searchVideo').innerHTML = pageSlice(videos, 'searchVideo').map(v => coverCard(v, 'video')).join('');
-    setPagerHost('pager-searchVideo', 'searchVideo', videos.length);
-    $('#searchDrama').innerHTML = pageSlice(dramas, 'searchDrama').map(d => coverCard(d, 'drama')).join('');
-    setPagerHost('pager-searchDrama', 'searchDrama', dramas.length);
-    $('#searchUser').innerHTML = pageSlice(authors, 'searchUser').map(v => `
-      <div class="msg-item" style="cursor:default">
+    const userHits = !q || q === '关键词' ? authors : authors.filter(v => String(v.author).indexOf(q) >= 0);
+    return { videoHits, dramaHits, userHits };
+  }
+
+  function renderSearchLists() {
+    const { videoHits, dramaHits, userHits } = searchHits();
+    $('#searchVideo').innerHTML = pageSlice(videoHits, 'searchVideo').map(v => coverCard(v, 'video')).join('')
+      || '<div class="note">没有找到相关内容</div>';
+    setPagerHost('pager-searchVideo', 'searchVideo', videoHits.length);
+    $('#searchDrama').innerHTML = pageSlice(dramaHits, 'searchDrama').map(d => coverCard(d, 'drama')).join('')
+      || '<div class="note">没有找到相关内容</div>';
+    setPagerHost('pager-searchDrama', 'searchDrama', dramaHits.length);
+    $('#searchUser').innerHTML = pageSlice(userHits, 'searchUser').map(v => `
+      <div class="msg-item" data-open-blogger="${encodeURIComponent(v.author)}">
         <div class="ph ph-avatar">博</div>
         <div><div style="font-weight:600">${v.author}</div><div class="muted" style="font-size:13px">作品 ${8 + (v.id.length % 20)} · 粉丝 ${(1.2 + (parseInt(v.id.slice(1), 10) % 40) / 10).toFixed(1)} 万</div></div>
-        <button type="button" class="chip">关注 +</button>
-      </div>`).join('');
-    setPagerHost('pager-searchUser', 'searchUser', authors.length);
+        <button type="button" class="chip" data-search-follow="${encodeURIComponent(v.author)}">${isFollowed(v.author) ? '已关注' : '关注 +'}</button>
+      </div>`).join('') || '<div class="note">没有找到相关内容</div>';
+    setPagerHost('pager-searchUser', 'searchUser', userHits.length);
     $$('[data-search-tab]').forEach(b => {
       const tab = b.getAttribute('data-search-tab');
-      if (tab === 'video') b.textContent = `视频 ${videos.length}`;
-      if (tab === 'drama') b.textContent = `短剧/漫剧 ${dramas.length}`;
-      if (tab === 'user') b.textContent = `博主 ${authors.length}`;
+      if (tab === 'video') b.textContent = `视频 ${videoHits.length}`;
+      if (tab === 'drama') b.textContent = `短剧/漫剧 ${dramaHits.length}`;
+      if (tab === 'user') b.textContent = `博主 ${userHits.length}`;
     });
+  }
+
+  function escapeHtml(text) {
+    return String(text || '').replace(/[<>&"]/g, s => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[s]));
+  }
+
+  function sanitizeArticleHtml(html) {
+    const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+    const allow = { P: 1, BR: 1, STRONG: 1, B: 1, EM: 1, I: 1, H3: 1, UL: 1, OL: 1, LI: 1, A: 1 };
+    const clean = (parent) => {
+      [...parent.children].forEach(child => {
+        clean(child);
+        if (child.tagName === 'DIV') {
+          const p = doc.createElement('p');
+          p.innerHTML = child.innerHTML;
+          child.replaceWith(p);
+          return;
+        }
+        if (!allow[child.tagName]) {
+          child.replaceWith(...child.childNodes);
+          return;
+        }
+        [...child.attributes].forEach(attr => {
+          const keepHref = child.tagName === 'A' && attr.name === 'href' && /^https?:\/\//i.test(attr.value);
+          if (!keepHref) child.removeAttribute(attr.name);
+        });
+        if (child.tagName === 'A') {
+          child.setAttribute('target', '_blank');
+          child.setAttribute('rel', 'noopener noreferrer');
+        }
+      });
+    };
+    clean(doc.body);
+    return doc.body.innerHTML;
+  }
+
+  function articleBodyHtml(article) {
+    if (article && article.bodyHtml) return sanitizeArticleHtml(article.bodyHtml);
+    return ((article && article.body) || []).map(p => `<p>${escapeHtml(p)}</p>`).join('');
+  }
+
+  function articleBodyEditorHtml(article) {
+    if (!article) return '';
+    if (article.bodyHtml) return sanitizeArticleHtml(article.bodyHtml);
+    return (article.body || []).map(p => `<p>${escapeHtml(p)}</p>`).join('');
+  }
+
+  function articleBodyPlain(html) {
+    const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+    return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function safeCoverUrl(raw) {
+    const url = String(raw || '').trim();
+    if (/^https?:\/\/[^\s"'()]+$/i.test(url)) return url;
+    if (/^assets\/[\w./-]+\.(jpg|jpeg|png|webp|gif)$/i.test(url)) return url;
+    return '';
+  }
+
+  function coverBackground(url) {
+    return url ? `url('${url}')` : '';
+  }
+
+  function renderGossipCoverPreview() {
+    const preview = $('#gossipAdminCoverPreview');
+    if (!preview) return;
+    const url = safeCoverUrl($('#gossipAdminCover').value);
+    preview.style.backgroundImage = coverBackground(url);
+    preview.textContent = url ? '' : '封面预览';
+  }
+
+  function publishedGossip() {
+    return gossipArticles.filter(a => a.published !== false);
+  }
+
+  function sortedGossip(tab) {
+    const list = publishedGossip().slice();
+    if (tab === 'new') list.sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
+    else list.sort((a, b) => (b.views || 0) - (a.views || 0));
+    return list;
   }
 
   function renderGossip() {
     const tab = state.gossipTab || 'hot';
-    const list = gossipArticles.filter(a => a.tab === tab);
+    const list = sortedGossip(tab);
     const key = 'gossip-' + tab;
     const host = $('#gossipList');
     if (!host) return;
@@ -3609,37 +4153,231 @@ body.layout-h5 #view-login { display: none !important; }
     const dates = ['2026年11月27日', '2026年11月26日', '2026年11月25日', '2026年11月24日'];
     const slice = pageSlice(list, key);
     const cards = slice.map((a, i) => {
-      const tags = a.tags || [gossipTabLab[a.tab] || '吃瓜', a.cover || '资讯'];
-      const hot = a.tab === 'hot' || i === 0;
-      const tagHtml = [
-        hot ? '<span class="tag-pill hot">热门</span>' : '',
-        ...tags.slice(0, 2).map(t => `<span class="tag-pill">${t}</span>`)
-      ].join('');
+      const tags = a.tags || ['吃瓜'];
+      const tagHtml = tags.slice(0, 2).map(t => `<span class="tag-pill">${t}</span>`).join('');
       const author = a.author || authors[i % authors.length];
       const date = a.date || dates[i % dates.length];
-      const cmt = a.comments != null ? a.comments : (800 + i * 371);
+      const views = a.views != null ? a.views : 0;
+      const cover = safeCoverUrl(a.cover);
       return `<button type="button" class="gossip-card" data-open-article="${a.id}">
-        <div class="cover-lab">色块 · ${a.cover}</div>
+        <div class="cover-lab"${cover ? ` style="background-image:${coverBackground(cover)}"` : ''}></div>
         <div class="shade" aria-hidden="true"></div>
         <div class="body">
           <div class="t">${a.title}</div>
           <div class="foot">
             <div class="tags">${tagHtml}</div>
-            <div class="meta"><span>${author} · ${date}</span><span class="cmt">💬 ${cmt}</span></div>
+            <div class="meta"><span>${author} · ${date}</span><span class="cmt">浏览 ${views}</span></div>
           </div>
         </div>
       </button>`;
     }).join('');
-    host.innerHTML = (cards || '<div class="note">这个分类下暂无内容</div>') + pagerHTML(key, list.length);
+    host.innerHTML = (cards || '<div class="note">暂无吃瓜内容</div>') + pagerHTML(key, list.length);
   }
 
-  function renderArticle() {
-    const a = gossipArticles.find(x => x.id === state.articleId) || gossipArticles[0];
-    if (!a) return;
+  function renderArticle(opts = {}) {
+    const a = publishedGossip().find(x => x.id === state.articleId) || publishedGossip()[0];
+    if (!a) {
+      $('#articleTitle').textContent = '文章已下架';
+      $('#articleMeta').textContent = '';
+      if ($('#articleViews')) $('#articleViews').textContent = '';
+      $('#articleCover').style.backgroundImage = '';
+      $('#articleBody').innerHTML = '<p>这篇文章已下架。</p>';
+      return;
+    }
+    if (opts.countView) {
+      a.views = (a.views || 0) + 1;
+    }
     $('#articleTitle').textContent = a.title;
-    $('#articleMeta').textContent = `${gossipTabLab[a.tab] || ''} · ${a.cover}`;
-    $('#articleCover').textContent = a.cover;
-    $('#articleBody').innerHTML = (a.body || []).map(p => `<p>${p}</p>`).join('');
+    $('#articleMeta').textContent = `${a.author || ''} · ${a.date || ''}`;
+    if ($('#articleViews')) $('#articleViews').textContent = `浏览 ${a.views || 0}`;
+    $('#articleCover').style.backgroundImage = coverBackground(safeCoverUrl(a.cover));
+    $('#articleBody').innerHTML = articleBodyHtml(a);
+  }
+
+  let siteLayoutBeforeAdmin = false;
+
+  function openGossipAdminLogin() {
+    const m = $('#gossipAdminLoginModal');
+    m.classList.add('open');
+    m.setAttribute('aria-hidden', 'false');
+    $('#gossipAdminLoginUser').focus();
+  }
+
+  function closeGossipAdminLogin() {
+    const m = $('#gossipAdminLoginModal');
+    m.classList.remove('open');
+    m.setAttribute('aria-hidden', 'true');
+  }
+
+  function setDemoMode(mode) {
+    const admin = mode === 'admin';
+    if (admin && !state.adminLoggedIn) {
+      openGossipAdminLogin();
+      return;
+    }
+    if (admin) {
+      siteLayoutBeforeAdmin = document.body.classList.contains('layout-h5');
+      applyLayout(false);
+    }
+    document.body.classList.toggle('demo-admin', admin);
+    $$('#demoModeSwitch [data-demo-mode]').forEach(btn => {
+      btn.classList.toggle('on', btn.getAttribute('data-demo-mode') === (admin ? 'admin' : 'site'));
+    });
+    if (admin) renderGossipAdmin();
+    else {
+      if (siteLayoutBeforeAdmin) {
+        siteLayoutBeforeAdmin = false;
+        applyLayout(true);
+      }
+      if (state.route === 'gossip-article') renderArticle();
+      if (state.route === 'gossip') renderGossip();
+    }
+  }
+
+  function gossipAdminList() {
+    const q = ($('#gossipAdminSearch')?.value || '').trim();
+    return gossipArticles.filter(a => {
+      if (!q) return true;
+      const hay = [a.title, a.author, (a.tags || []).join(' ')].join(' ');
+      return hay.indexOf(q) >= 0;
+    });
+  }
+
+  function renderGossipAdmin() {
+    const host = $('#gossipAdminRows');
+    if (!host) return;
+    const list = gossipAdminList();
+    host.innerHTML = list.map(a => `
+      <tr>
+        <td class="title">${escapeHtml(a.title)}</td>
+        <td>${escapeHtml(a.author || '')}</td>
+        <td>${escapeHtml(a.date || '')}</td>
+        <td><span class="admin-status${a.published !== false ? ' on' : ''}">${a.published !== false ? '已上架' : '已下架'}</span></td>
+        <td>${a.views || 0}</td>
+        <td>
+          <div class="admin-ops">
+            <button type="button" data-gossip-admin-edit="${a.id}">编辑</button>
+            <button type="button" data-gossip-admin-toggle="${a.id}">${a.published !== false ? '下架' : '上架'}</button>
+            <button type="button" class="primary" data-gossip-admin-del="${a.id}">删除</button>
+          </div>
+        </td>
+      </tr>`).join('') || '<tr><td colspan="6">没有符合条件的文章</td></tr>';
+  }
+
+  function openGossipAdminEditor(id) {
+    const article = id ? gossipArticles.find(a => a.id === id) : null;
+    state.gossipAdminEditId = article ? article.id : '';
+    $('#gossipAdminModalTitle').textContent = article ? '编辑文章' : '新建文章';
+    $('#gossipAdminTitle').value = article ? article.title : '';
+    $('#gossipAdminAuthor').value = article ? (article.author || '') : '站内编辑';
+    $('#gossipAdminCover').value = article ? (article.cover || '') : '';
+    renderGossipCoverPreview();
+    $('#gossipAdminTags').value = article ? (article.tags || []).join('，') : '';
+    $('#gossipAdminBody').innerHTML = articleBodyEditorHtml(article);
+    const modal = $('#gossipAdminModal');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    $('#gossipAdminTitle').focus();
+  }
+
+  function closeGossipAdminEditor() {
+    const modal = $('#gossipAdminModal');
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  function saveGossipAdminEditor() {
+    const title = ($('#gossipAdminTitle').value || '').trim();
+    const bodyHtml = sanitizeArticleHtml($('#gossipAdminBody').innerHTML);
+    const plain = articleBodyPlain(bodyHtml);
+    if (!title) {
+      showToast('请填写标题');
+      $('#gossipAdminTitle').focus();
+      return;
+    }
+    if (!plain) {
+      showToast('请填写正文');
+      $('#gossipAdminBody').focus();
+      return;
+    }
+    const cover = safeCoverUrl($('#gossipAdminCover').value);
+    if (!($('#gossipAdminCover').value || '').trim()) {
+      showToast('请填写封面图片链接');
+      $('#gossipAdminCover').focus();
+      return;
+    }
+    if (!cover) {
+      showToast('请填写有效的封面图片链接');
+      $('#gossipAdminCover').focus();
+      return;
+    }
+    const tags = ($('#gossipAdminTags').value || '').split(/[,，]/).map(s => s.trim()).filter(Boolean).slice(0, 2);
+    const payload = {
+      title,
+      author: ($('#gossipAdminAuthor').value || '').trim() || '站内编辑',
+      cover,
+      tags: tags.length ? tags : ['今日吃瓜'],
+      body: plain ? [plain] : [],
+      bodyHtml
+    };
+    if (state.gossipAdminEditId) {
+      const article = gossipArticles.find(a => a.id === state.gossipAdminEditId);
+      if (article) Object.assign(article, payload);
+    } else {
+      gossipArticles.unshift({
+        id: 'g' + Date.now(),
+        published: true,
+        views: 0,
+        publishedAt: Date.parse('2026-12-18T16:00:00'),
+        date: '2026年12月18日',
+        ...payload
+      });
+    }
+    closeGossipAdminEditor();
+    renderGossipAdmin();
+    renderGossip();
+    if (state.route === 'gossip-article') renderArticle();
+    showToast('文章已保存');
+  }
+
+  function toggleGossipPublish(id) {
+    const article = gossipArticles.find(a => a.id === id);
+    if (!article) return;
+    article.published = article.published === false;
+    renderGossipAdmin();
+    renderGossip();
+    if (state.route === 'gossip-article') renderArticle();
+    showToast(article.published ? '文章已上架' : '文章已下架');
+  }
+
+  function openGossipAdminDelete(id) {
+    const article = gossipArticles.find(a => a.id === id);
+    if (!article) return;
+    state.gossipAdminDeleteId = id;
+    $('#gossipAdminDeleteSub').textContent = `删除「${article.title}」后，用户端不再展示这篇文章。`;
+    const modal = $('#gossipAdminDeleteModal');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeGossipAdminDelete() {
+    const modal = $('#gossipAdminDeleteModal');
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    state.gossipAdminDeleteId = '';
+  }
+
+  function confirmGossipAdminDelete() {
+    const id = state.gossipAdminDeleteId;
+    const idx = gossipArticles.findIndex(a => a.id === id);
+    if (idx >= 0) gossipArticles.splice(idx, 1);
+    closeGossipAdminDelete();
+    renderGossipAdmin();
+    renderGossip();
+    if (state.route === 'gossip-article') renderArticle();
+    showToast('文章已删除');
   }
 
   function refreshPaged(key) {
@@ -3667,7 +4405,15 @@ body.layout-h5 #view-login { display: none !important; }
   function meMediaListHTML(scope, titles) {
     const tab = meMediaTab(scope);
     const isVideo = tab === 'video';
-    const list = isVideo ? videos : dramas;
+    const source = isVideo ? videos : dramas;
+    let list = source;
+    if (scope === 'fav') {
+      list = source.filter(item => profile().favs[`${isVideo ? 'video' : 'drama'}:${item.id}`]);
+    }
+    if (scope === 'history') {
+      const ids = profile().history.filter(h => h.kind === (isVideo ? 'video' : 'drama')).map(h => h.id);
+      list = ids.map(id => source.find(item => item.id === id)).filter(Boolean);
+    }
     const pageKey = `me-${scope}-${tab}`;
     const kind = isVideo ? 'video' : 'drama';
     const countLab = isVideo ? `短视频作品 · 共 ${list.length} 条` : `短剧 · 共 ${list.length} 部`;
@@ -3684,7 +4430,7 @@ body.layout-h5 #view-login { display: none !important; }
     }
     return `<h2>${titles.h2}</h2><p class="panel-sub">${sub}</p>
       ${meMediaSubnav(scope)}
-      <div class="grid-cards">${pageSlice(list, pageKey).map(item => coverCard(item, kind)).join('')}</div>
+      <div class="grid-cards">        ${pageSlice(list, pageKey).map(item => coverCard(item, kind)).join('') || '<div class="note">暂无内容</div>'}</div>
       ${pagerHTML(pageKey, list.length)}`;
   }
 
@@ -3695,9 +4441,12 @@ body.layout-h5 #view-login { display: none !important; }
           <div style="font-size:13px;max-width:280px;line-height:1.5">会员中心、历史、关注与收藏会在这里展开</div></div>
         </div>`,
       following: (() => {
-        const authors = [...new Map(videos.map(v => [v.author, v])).values()];
+        const authors = Object.keys(profile().follows);
+        if (!authors.length) {
+          return `<h2>我的关注</h2><p class="panel-sub">已关注的创作者 · 共 0 人</p><div class="note">还没有关注的创作者</div>`;
+        }
         return `<h2>我的关注</h2><p class="panel-sub">已关注的创作者 · 共 ${authors.length} 人</p>
-        ${pageSlice(authors, 'me-following').map(v => `<div class="list-row"><span>${v.author}</span><button type="button" class="chip" data-open-blogger="${encodeURIComponent(v.author)}">资料</button></div>`).join('')}
+        ${pageSlice(authors, 'me-following').map(name => `<div class="list-row"><span>@${name}</span><button type="button" class="chip" data-open-blogger="${encodeURIComponent('@' + name)}">资料</button></div>`).join('')}
         ${pagerHTML('me-following', authors.length)}`;
       })(),
       fav: meMediaListHTML('fav', {
@@ -3722,29 +4471,43 @@ body.layout-h5 #view-login { display: none !important; }
         drama: '最近看过的短剧'
       }),
       group: `<h2>加入官方群</h2><p class="panel-sub">官方群交流、商务咨询</p>
-        <div class="list-row"><span>官方用户交流群</span><button class="chip">立即加入</button></div>
-        <div class="list-row"><span>官方推特</span><button class="chip">立即关注</button></div>`,
+        <div class="list-row"><span>官方用户交流群</span><button type="button" class="chip" data-me-act="join-group">立即加入</button></div>
+        <div class="list-row"><span>官方推特</span><button type="button" class="chip" data-me-act="follow-x">立即关注</button></div>`,
       road: `<h2>回家的路</h2><p class="panel-sub">官方入口与 App 同配置</p>
-        <div class="list-row"><span>主站地址</span><button class="chip">复制</button></div>
-        <div class="list-row"><span>Twitter / X</span><button class="chip">打开</button></div>
-        <div class="list-row"><span>备用线路</span><button class="chip">进入</button></div>`
+        <div class="list-row"><span>主站地址</span><button type="button" class="chip" data-me-act="copy-home">复制</button></div>
+        <div class="list-row"><span>Twitter / X</span><button type="button" class="chip" data-me-act="open-x">打开</button></div>
+        <div class="list-row"><span>备用线路</span><button type="button" class="chip" data-me-act="open-backup">进入</button></div>`
     };
     return map[key] || map.history;
   }
 
   function setAuthUI() {
-    const on = state.loggedIn;
-    $('#btnAuth').classList.toggle('hidden', on);
-    $('#btnAvatar').classList.toggle('hidden', !on);
-    $('#toggleLogin').checked = on;
-    const vipToggle = $('#toggleVip');
-    if (vipToggle) vipToggle.checked = !!state.isVip;
+    const official = state.loggedIn;
+    const topAv = $('#topAv');
+    if (topAv) topAv.textContent = official ? '柑' : '游';
+    $('#toggleLogin').checked = official;
     const vipTag = $('#meVipTag');
-    if (vipTag) vipTag.classList.toggle('hidden', !state.isVip);
+    if (vipTag) vipTag.classList.add('hidden');
     const vipSub = $('#meVipSub');
-    if (vipSub) vipSub.textContent = state.isVip ? '已开通（示意）· 续费请前往 App' : '开通会员请前往 App';
-    if (!on && state.compTab === 'mine') setCompTab('discover');
-    if (!on && state.feedTab === 'follow') setFeedTab('rec', { promptLogin: false });
+    if (vipSub) vipSub.textContent = '开通会员请前往 App';
+    const meAv = $('#meAv');
+    const meName = $('#meName');
+    const meUid = $('#meUid');
+    const meBio = $('#meBio');
+    if (meAv) meAv.textContent = official ? '柑' : '游';
+    if (meName) meName.textContent = official ? '开心柑橘' : '游客 83921';
+    if (meUid) meUid.textContent = official ? '用户号 U-1024' : '游客号 G-83921';
+    if (meBio) {
+      meBio.textContent = official
+        ? 'Hi，我是开心柑橘！正式入驻 51 短视频，会持续分享喜欢的短剧与追剧心得。'
+        : '本机游客账号。浏览、点赞、评论、收藏、关注都可直接用。登录正式账号后切换到你的资料。';
+    }
+    const meLoginSub = $('#btnMeLoginSub');
+    if (meLoginSub) {
+      meLoginSub.textContent = official ? '登录其他正式账号' : '登录正式账号，切换到你的资料';
+    }
+    const meLogout = $('#btnMeLogout');
+    if (meLogout) meLogout.classList.toggle('hidden', !official);
   }
 
   function bindChatSession(id) {
@@ -3757,6 +4520,7 @@ body.layout-h5 #view-login { display: none !important; }
     $$('#chatSideList .chat-item').forEach(i => {
       i.classList.toggle('active', i.getAttribute('data-open-chat') === r.id);
     });
+    syncChatQuota();
   }
 
   const dramaOpsNames = {
@@ -3900,18 +4664,13 @@ body.layout-h5 #view-login { display: none !important; }
     const m = $('#loginModal');
     const title = $('#loginModalTitle');
     const sub = $('#loginModalSub');
-    if (title) title.textContent = '登录后继续';
-    if (sub) {
-      const map = {
-        'follow-tab': '登录后可查看关注动态 · Demo 表单',
-        'companion-mine': '登录后可查看我的女友会话 · Demo 表单',
-        'companion-chat': '登录后可开始聊天 · Demo 表单',
-        comment: '登录后可发表评论 · Demo 表单',
-        me: '登录后进入我的 · Demo 表单',
-        auth: '登录后可使用完整功能 · Demo 表单'
-      };
-      sub.textContent = map[reason] || '登录后可使用关注、点赞、评论、收藏、分享 · Demo 表单';
-    }
+    state.loginMode = 'login';
+    if (title) title.textContent = '登录正式账号';
+    if (sub) sub.textContent = '登录后切换到正式账号资料。游客本机的点赞、收藏、关注、历史不会合并。';
+    $('#loginModalPass2Lab')?.classList.add('hidden');
+    $('#loginModalPass2')?.classList.add('hidden');
+    if ($('#loginModalSubmit')) $('#loginModalSubmit').textContent = '登录';
+    if ($('#loginModalSwitch')) $('#loginModalSwitch').textContent = '没有账号？去注册';
     m.classList.add('open');
     m.setAttribute('aria-hidden', 'false');
     const input = $('#loginModalUser');
@@ -3925,39 +4684,46 @@ body.layout-h5 #view-login { display: none !important; }
   }
 
   function finishLoginSuccess() {
-    const reason = state.loginReason;
-    const back = state.loginBackTo;
     state.loginReason = '';
     state.loginBackTo = '';
     state.loggedIn = true;
     setAuthUI();
     closeLoginModal();
-    if (reason === 'follow-tab') {
-      if (state.route !== 'feed') show('feed', { feedTab: 'follow', promptLogin: false });
-      else setFeedTab('follow', { promptLogin: false });
+    showToast(state.loginMode === 'register' ? '注册成功，已登录正式账号' : '已登录正式账号');
+    if (state.route === 'feed') applyFeedContent();
+    if (state.route === 'me') renderMe();
+    syncMeStats();
+  }
+
+  function submitLoginModal() {
+    const user = ($('#loginModalUser').value || '').trim();
+    const pass = ($('#loginModalPass').value || '').trim();
+    if (!user) {
+      showToast('请输入账号');
+      $('#loginModalUser').focus();
       return;
     }
-    if (reason === 'companion-mine') {
-      if (state.route !== 'companion') show('companion');
-      setCompTab('mine');
+    if (!pass) {
+      showToast('请输入密码');
+      $('#loginModalPass').focus();
       return;
     }
-    if (reason === 'companion-chat' || back === 'companion-chat') {
-      enterCompanionChat();
-      return;
+    if (state.loginMode === 'register') {
+      const pass2 = ($('#loginModalPass2').value || '').trim();
+      if (pass !== pass2) {
+        showToast('两次输入的密码不一致');
+        $('#loginModalPass2').focus();
+        return;
+      }
     }
-    if (reason === 'me' || back === 'me') {
-      show('me', { list: true });
-      return;
-    }
-    if (back && back !== state.route) show(back);
+    finishLoginSuccess();
   }
 
   const DL_COPY = {
     dock: {
       title: '下载 51 短视频',
       lead: '打开 App 看完整短视频、短剧与更多能力。Web 只做浏览与引导下载。',
-      note: '正式环境跳转已有下载落地页；本页为 Demo 占位。'
+      note: '正在跳转现有下载落地页。PC 与 H5 使用同一地址。'
     },
     'lock-guest': {
       title: '下载 App 解锁观看',
@@ -3979,6 +4745,7 @@ body.layout-h5 #view-login { display: none !important; }
   function openDownloadLanding(source) {
     const copy = DL_COPY[source] || DL_COPY.dock;
     state.dlSource = source || 'dock';
+    showToast('正在跳转下载落地页');
     show('download', { backTo: safeRoute(state.route === 'download' ? (state.backTo || 'feed') : state.route) });
     const title = $('#dlLandingTitle');
     const lead = $('#dlLandingLead');
@@ -4092,15 +4859,20 @@ body.layout-h5 #view-login { display: none !important; }
     });
     const follow = $('#bloggerFollow');
     if (follow) {
-      follow.textContent = '关注';
+      follow.textContent = isFollowed(nm) ? '已关注' : '关注';
       follow.onclick = () => {
-        if (!state.loggedIn) {
-          openLoginModal('follow');
-          return;
+        if (isFollowed(nm)) {
+          unfollowAuthor(nm);
+          follow.textContent = '关注';
+          showToast('已取消关注');
+        } else {
+          followAuthor(nm);
+          follow.textContent = '已关注';
+          showToast('已关注');
         }
-        const on = follow.textContent === '关注';
-        follow.textContent = on ? '已关注' : '关注';
-        showToast(on ? '已关注' : '已取消关注');
+        if (state.route === 'feed') applyFeedContent();
+        if (state.route === 'me') renderMe();
+        syncMeStats();
       };
     }
     const whisper = $('#bloggerWhisper');
@@ -4173,13 +4945,38 @@ body.layout-h5 #view-login { display: none !important; }
     num.textContent = String(Math.max(0, n + delta));
   }
 
-  function handleVideoAct(act) {
+  function handleVideoAct(act, ev) {
     const type = act.getAttribute('data-act');
+    if (type === 'avatar' && ev && ev.target.closest('.follow-lab')) {
+      const raw = act.getAttribute('data-open-blogger') || '';
+      const name = decodeURIComponent(raw) || '@创作者';
+      if (isFollowed(name)) return;
+      followAuthor(name);
+      $$('.act[data-act="avatar"]').forEach(el => {
+        if (authorKey(decodeURIComponent(el.getAttribute('data-open-blogger') || '')) === authorKey(name)) {
+          const l = el.querySelector('.follow-lab');
+          if (l) l.textContent = '已关注';
+        }
+      });
+      showToast('已关注');
+      syncMeStats();
+      return;
+    }
     if (type === 'like' || type === 'fav') {
       const on = act.classList.toggle('on');
       const ico = act.querySelector('.ico');
       if (ico) ico.textContent = type === 'like' ? (on ? '♥' : '♡') : (on ? '★' : '☆');
       bumpNum(act, on ? 1 : -1);
+      const itemId = act.getAttribute('data-item-id') || state.videoId || state.dramaId;
+      const key = (state.route === 'drama-play' ? 'drama:' : 'video:') + itemId;
+      if (type === 'like') {
+        if (on) profile().likes[key] = true;
+        else delete profile().likes[key];
+      } else {
+        if (on) profile().favs[key] = true;
+        else delete profile().favs[key];
+        syncMeStats();
+      }
       return;
     }
     if (type === 'avatar') {
@@ -4215,22 +5012,18 @@ body.layout-h5 #view-login { display: none !important; }
         <div class="desc">${item.desc}</div>
       </div>
       <div class="actions">
-        <div class="act" data-act="avatar" data-open-blogger="${encodeURIComponent(item.author)}"><div class="ph ph-avatar">头像</div><span class="follow-lab">+关注</span></div>
-        <div class="act" data-need-login data-act="like"><span class="ico">♡</span><span class="num">${item.like}</span></div>
-        <div class="act" data-need-login data-act="comment"><span class="ico">💬</span><span class="num">${item.comment}</span></div>
-        <div class="act" data-need-login data-act="fav"><span class="ico">☆</span><span class="num">${item.fav}</span></div>
-        <div class="act" data-need-login data-act="share"><span class="ico">↗</span><span class="num">分享</span></div>
+        <div class="act" data-act="avatar" data-open-blogger="${encodeURIComponent(item.author)}"><div class="ph ph-avatar">头像</div><span class="follow-lab">${isFollowed(item.author) ? '已关注' : '+关注'}</span></div>
+        <div class="act${profile().likes['video:' + id] ? ' on' : ''}" data-act="like" data-item-id="${id}"><span class="ico">${profile().likes['video:' + id] ? '♥' : '♡'}</span><span class="num">${item.like + (profile().likes['video:' + id] ? 1 : 0)}</span></div>
+        <div class="act" data-act="comment"><span class="ico">💬</span><span class="num">${item.comment}</span></div>
+        <div class="act${profile().favs['video:' + id] ? ' on' : ''}" data-act="fav" data-item-id="${id}"><span class="ico">${profile().favs['video:' + id] ? '★' : '☆'}</span><span class="num">${item.fav + (profile().favs['video:' + id] ? 1 : 0)}</span></div>
+        <div class="act" data-act="share"><span class="ico">↗</span><span class="num">分享</span></div>
       </div>
     </div>`;
   }
 
   function applyFeedContent() {
     const follow = state.feedTab === 'follow';
-    const items = follow ? [
-      { id: 'fv1', pay: 'free', author: '@山林记', desc: '你关注的创作者更新了 · 雨后采蘑菇 ASMR #户外', like: 12, comment: 8, fav: 3, orient: 'portrait', cover: 'assets/feed/outdoor-portrait.jpg' },
-      { id: 'fv2', pay: 'vip', author: '@整理派', desc: '关注动态 · 完整版 · 办公桌收纳一周复盘 #生活', like: 9, comment: 5, fav: 2, orient: 'landscape', cover: 'assets/feed/desk-landscape.jpg' },
-      { id: 'fv3', pay: 'coin', author: '@毛孩日记', desc: '关注动态 · 完整版 · 猫咪起床气合集 #萌宠', like: 28, comment: 16, fav: 11, orient: 'portrait', cover: 'assets/feed/cat-portrait.jpg' }
-    ] : [
+    const recItems = [
       /* 推荐流：每博主 1～2 条精彩免费，其余在播放页内引导下载 */
       { id: 'v1', pay: 'free', author: '@镜头里的她', desc: '今日氛围感 · 街拍随手一帧 #美女 #穿搭', like: 1288, comment: 214, fav: 96, orient: 'portrait', cover: 'assets/feed/beauty-portrait-1.jpg' },
       { id: 'v1b', pay: 'free', author: '@镜头里的她', desc: '夜色街角第二镜 · 同系列精选免费 #美女', like: 986, comment: 168, fav: 72, orient: 'portrait', cover: 'assets/feed/beauty-portrait-2.jpg' },
@@ -4240,9 +5033,15 @@ body.layout-h5 #view-login { display: none !important; }
       { id: 'v3', pay: 'free', author: '@健身时刻', desc: '居家训练打卡 · 免费示范 #健身', like: 512, comment: 64, fav: 38, orient: 'portrait', cover: 'assets/feed/fitness-portrait.jpg' },
       { id: 'v3b', pay: 'vip', author: '@健身时刻', desc: '进阶计划合集 · 下载 APP 观看此内容 #健身', like: 1204, comment: 190, fav: 102, orient: 'portrait', cover: 'assets/feed/outdoor-portrait.jpg' }
     ];
+    const followed = Object.keys(profile().follows);
+    const items = follow
+      ? recItems.filter(item => followed.indexOf(authorKey(item.author)) >= 0)
+      : recItems;
     const swipe = $('#feedSwipe');
     if (swipe) {
-      swipe.innerHTML = items.map(feedSlideHTML).join('');
+      swipe.innerHTML = items.length
+        ? items.map(feedSlideHTML).join('')
+        : '<div class="note" style="margin:48px 24px;color:#fff">还没有关注的创作者<br/><button type="button" class="chip" data-feed-tab="rec" style="margin-top:12px">去推荐看看</button></div>';
       swipe.scrollTop = 0;
     }
   }
@@ -4251,12 +5050,8 @@ body.layout-h5 #view-login { display: none !important; }
     renderVideoSwipe();
   }
 
-  function setFeedTab(tab, { promptLogin = true } = {}) {
+  function setFeedTab(tab) {
     const want = tab === 'follow' ? 'follow' : 'rec';
-    if (want === 'follow' && !state.loggedIn) {
-      if (promptLogin) openLoginModal('follow-tab');
-      return;
-    }
     state.feedTab = want;
     $$('[data-feed-tab]').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-feed-tab') === state.feedTab);
@@ -4269,7 +5064,7 @@ body.layout-h5 #view-login { display: none !important; }
     if (route === 'drama' || route === 'drama-lib' || route === 'drama-play') return 'drama';
     if (route === 'gossip' || route === 'gossip-article') return 'gossip';
     if (route === 'companion' || route === 'companion-chat' || route === 'role' || String(route).indexOf('comp') === 0) return 'companion';
-    if (route === 'wishes' || route === 'wish-new') return 'wishes';
+    if (route === 'wishes') return 'wishes';
     if (route === 'feed' || route === 'video') return 'feed';
     return '';
   }
@@ -4313,15 +5108,15 @@ body.layout-h5 #view-login { display: none !important; }
       return `AI伴侣 / ${r.name}`;
     },
     'gossip-article': () => {
-      const a = gossipArticles.find(x => x.id === state.articleId) || gossipArticles[0];
+      const a = publishedGossip().find(x => x.id === state.articleId) || publishedGossip()[0];
       return `吃瓜 / ${a ? a.title : '正文'}`;
     },
-    'wish-new': () => '心愿墙 / 填写心愿',
     search: () => '搜索',
   };
 
   function safeRoute(route) {
     if (!route || route === 'home' || route === 'messages') return 'feed';
+    if (route === 'wish-new') return 'wishes';
     return route;
   }
 
@@ -4331,11 +5126,11 @@ body.layout-h5 #view-login { display: none !important; }
       openLoginModal(opts.reason || 'auth', { backTo: opts.backTo || state.route || 'feed' });
       return;
     }
-    if (route === 'me' && !state.loggedIn) {
-      openLoginModal('me', { backTo: 'me' });
-      return;
-    }
     if (state.route === 'drama-play' && route !== 'drama-play') clearDramaAutoPlay();
+    if (route !== 'wishes') {
+      closeWishNew();
+      closeWishDetail();
+    }
     if (opts.backTo) state.backTo = safeRoute(opts.backTo);
     if (opts.crumb) state.crumb = opts.crumb;
     state.route = route;
@@ -4352,7 +5147,6 @@ body.layout-h5 #view-login { display: none !important; }
       'companion-chat': 'view-companion-chat',
       role: 'view-role',
       wishes: 'view-wishes',
-      'wish-new': 'view-wish-new',
       search: 'view-search',
       download: 'view-download',
       me: 'view-me'
@@ -4399,13 +5193,18 @@ body.layout-h5 #view-login { display: none !important; }
     }
     if (route === 'companion-chat') bindChatSession(state.roleId);
     if (route === 'gossip') renderGossip();
-    if (route === 'gossip-article') renderArticle();
+    if (route === 'gossip-article') renderArticle({ countView: true });
     if (route === 'drama') setDramaCat(state.dramaMenuId || 'featured');
     if (route === 'search') {
       const q = (opts.q != null ? opts.q : ($('#searchInput').value || $('#searchPageInput').value || '关键词')).trim() || '关键词';
+      state.searchQ = q;
       $('#searchQ').textContent = q;
       $('#searchInput').value = q;
       $('#searchPageInput').value = q;
+      state.pages.searchVideo = 1;
+      state.pages.searchDrama = 1;
+      state.pages.searchUser = 1;
+      renderSearchLists();
     }
     if (route === 'me') {
       if (opts.list) state.meDetail = false;
@@ -4414,11 +5213,11 @@ body.layout-h5 #view-login { display: none !important; }
       renderMe();
     }
     if (route === 'feed') {
-      if (opts.feedTab) setFeedTab(opts.feedTab, { promptLogin: !!opts.promptLogin });
-      else setFeedTab('rec', { promptLogin: false });
+      setFeedTab(opts.feedTab || 'rec');
     } else {
       closeLoginModal();
     }
+    if (route === 'wishes') renderWishes();
     location.hash = '#/' + route + (route === 'me' ? '/' + state.me : '');
   }
 
@@ -4438,15 +5237,8 @@ body.layout-h5 #view-login { display: none !important; }
     }
     $$('#meHome [data-me]').forEach(b => b.classList.toggle('active', b.getAttribute('data-me') === state.me));
     $('#mePanel').innerHTML = meHTML(state.me);
-    const logout = $('#btnLogout');
-    if (logout) logout.onclick = () => {
-      state.loggedIn = false;
-      state.isVip = false;
-      state.meDetail = false;
-      setAuthUI();
-      show('feed');
-    };
     setAuthUI();
+    syncMeStats();
   }
 
   const dramaPlaySolids = ['#c47a4a', '#3d6b8a', '#5a7a4e', '#8a5a6b', '#4a5a78'];
@@ -4494,10 +5286,10 @@ body.layout-h5 #view-login { display: none !important; }
         <button type="button" class="dp-more" data-drama-more="${d.id}">▶ 查看更多 · 全${totalEp}集</button>
       </div>
       <div class="dp-acts">
-        <div class="act" data-need-login data-act="fav"><span class="ico">☆</span><span class="num">${fav}</span></div>
+        <div class="act${profile().favs['drama:' + d.id] ? ' on' : ''}" data-act="fav" data-item-id="${d.id}"><span class="ico">${profile().favs['drama:' + d.id] ? '★' : '☆'}</span><span class="num">${fav}</span></div>
         <div class="act" data-drama-comment data-act="comment"><span class="ico">💬</span><span class="num">${cmt}</span></div>
-        <div class="act" data-need-login data-act="like"><span class="ico">♡</span><span class="num">${like}</span></div>
-        <div class="act" data-need-login data-act="share"><span class="ico">↗</span><span class="num">分享</span></div>
+        <div class="act${profile().likes['drama:' + d.id] ? ' on' : ''}" data-act="like" data-item-id="${d.id}"><span class="ico">${profile().likes['drama:' + d.id] ? '♥' : '♡'}</span><span class="num">${like}</span></div>
+        <div class="act" data-act="share"><span class="ico">↗</span><span class="num">分享</span></div>
       </div>
       <div class="dp-bar">
         <button type="button" data-drama-play aria-label="播放">▶</button>
@@ -4505,11 +5297,8 @@ body.layout-h5 #view-login { display: none !important; }
         <span class="dp-time" id="dramaPlayTime">00:00 / 03:40</span>
         <div class="dp-progress" aria-hidden="true"><i id="dramaPlayBar"></i></div>
         <div class="dp-tools">
-          <button type="button">弹</button>
-          <button type="button">720P</button>
-          <button type="button">倍速</button>
-          <button type="button">音量</button>
-          <button type="button">全屏</button>
+          <button type="button" data-drama-speed>倍速</button>
+          <button type="button" data-drama-full>全屏</button>
         </div>
       </div>
     </div>`;
@@ -4621,6 +5410,9 @@ body.layout-h5 #view-login { display: none !important; }
   function openDrama(id, backTo) {
     state.dramaId = id;
     state.dramaEp = 1;
+    const d = dramas.find(x => x.id === id);
+    if (d) pushHistory({ kind: 'drama', id: d.id, title: d.title });
+    syncMeStats();
     show('drama-play', { backTo: safeRoute(backTo || 'feed') });
   }
   function openVideo(id, backTo) {
@@ -4645,6 +5437,8 @@ body.layout-h5 #view-login { display: none !important; }
       cover: covers[i % covers.length]
     }));
     /* 点封面先进二级上下滑播放页；付费条在播放页内点「下载 APP」再去落地页 */
+    pushHistory({ kind: 'video', id: v.id, title: v.title });
+    syncMeStats();
     openVideoQueue(pack, idx < 0 ? 0 : idx, backTo || 'feed');
   }
   function bindRoleProfile(id) {
@@ -4682,10 +5476,6 @@ body.layout-h5 #view-login { display: none !important; }
   }
   function openChat(id) {
     state.roleId = id;
-    if (!state.loggedIn) {
-      openLoginModal('companion-chat', { backTo: 'companion-chat' });
-      return;
-    }
     enterCompanionChat();
   }
 
@@ -4693,6 +5483,55 @@ body.layout-h5 #view-login { display: none !important; }
     const dlBtn = e.target.closest('[data-open-dl]');
     if (dlBtn) {
       openDownloadLanding(dlBtn.getAttribute('data-open-dl') || 'dock');
+      return;
+    }
+
+    const searchFollow = e.target.closest('[data-search-follow]');
+    if (searchFollow) {
+      const name = decodeURIComponent(searchFollow.getAttribute('data-search-follow') || '');
+      if (!isFollowed(name)) {
+        followAuthor(name);
+        searchFollow.textContent = '已关注';
+        showToast('已关注');
+        syncMeStats();
+      }
+      return;
+    }
+
+    const meAct = e.target.closest('[data-me-act]');
+    if (meAct) {
+      const act = meAct.getAttribute('data-me-act');
+      if (act === 'join-group') showToast('已打开官方用户交流群');
+      else if (act === 'follow-x') showToast('已打开官方推特');
+      else if (act === 'copy-home') showToast('主站地址已复制');
+      else if (act === 'open-x') showToast('已打开 Twitter / X');
+      else if (act === 'open-backup') showToast('已进入备用线路');
+      return;
+    }
+
+    const roleCat = e.target.closest('[data-role-cat]');
+    if (roleCat) {
+      state.roleCat = roleCat.getAttribute('data-role-cat') || 'all';
+      $$('[data-role-cat]').forEach(b => b.classList.toggle('active', b === roleCat));
+      state.pages.roles = 1;
+      renderRoles();
+      return;
+    }
+
+    const speedBtn = e.target.closest('[data-drama-speed]');
+    if (speedBtn) {
+      const steps = [1, 1.25, 1.5, 2];
+      const idx = steps.indexOf(state.dramaSpeed || 1);
+      state.dramaSpeed = steps[(idx + 1) % steps.length];
+      speedBtn.textContent = state.dramaSpeed + 'x';
+      showToast('倍速 ' + state.dramaSpeed + 'x');
+      return;
+    }
+    const fullBtn = e.target.closest('[data-drama-full]');
+    if (fullBtn) {
+      const stage = $('#dramaSwipe');
+      if (stage && stage.requestFullscreen) stage.requestFullscreen().catch(() => showToast('已进入全屏'));
+      else showToast('已进入全屏');
       return;
     }
 
@@ -4708,15 +5547,7 @@ body.layout-h5 #view-login { display: none !important; }
         openDramaDrawer('comment');
         return;
       }
-      if (act.getAttribute('data-act') === 'avatar') {
-        handleVideoAct(act);
-        return;
-      }
-      if (act.hasAttribute('data-need-login') && !state.loggedIn) {
-        openLoginModal(act.getAttribute('data-act') === 'comment' ? 'comment' : '');
-        return;
-      }
-      handleVideoAct(act);
+      handleVideoAct(act, e);
       return;
     }
 
@@ -4774,7 +5605,16 @@ body.layout-h5 #view-login { display: none !important; }
       return;
     }
 
-    if (e.target.closest('.wish-boost')) return;
+    const wishPlay = e.target.closest('.wish-play');
+    if (wishPlay) {
+      openVideo(wishPlay.getAttribute('data-play-id'), 'wishes');
+      return;
+    }
+    const wishBoost = e.target.closest('.wish-boost');
+    if (wishBoost) {
+      boostWish(wishBoost.getAttribute('data-wish-boost'));
+      return;
+    }
     const wishCard = e.target.closest('#wishGrid .wish-card[data-wish-id]');
     if (wishCard) {
       openWishDetail(wishCard.getAttribute('data-wish-id'));
@@ -4846,12 +5686,7 @@ body.layout-h5 #view-login { display: none !important; }
       return;
     }
     if (t.hasAttribute('data-comp-tab')) {
-      const tab = t.getAttribute('data-comp-tab');
-      if (tab === 'mine' && !state.loggedIn) {
-        openLoginModal('companion-mine');
-        return;
-      }
-      setCompTab(tab);
+      setCompTab(t.getAttribute('data-comp-tab'));
       return;
     }
     if (t.hasAttribute('data-wish-tab')) {
@@ -4937,7 +5772,6 @@ body.layout-h5 #view-login { display: none !important; }
       role: 'companion',
       'companion-chat': 'companion',
       'gossip-article': 'gossip',
-      'wish-new': 'wishes',
       search: state.backTo || 'feed',
       login: state.backTo === 'companion-chat' ? 'companion' : (state.backTo || 'feed')
     };
@@ -4966,26 +5800,15 @@ body.layout-h5 #view-login { display: none !important; }
     runSearch($('#searchPageInput').value);
   };
 
-  $('#btnAuth').onclick = () => openLoginModal('auth', { backTo: state.route || 'feed' });
   $('#btnAvatar').onclick = () => show('me', { list: true });
   $('#btnStartChat').onclick = () => openChat(state.roleId);
   $('#toggleLogin').onchange = () => {
     state.loggedIn = $('#toggleLogin').checked;
-    if (!state.loggedIn) state.isVip = false;
     setAuthUI();
     refreshPayLocks();
-    if (state.route === 'feed') setFeedTab(state.feedTab, { promptLogin: false });
-    if (state.route === 'me' && !state.loggedIn) show('feed');
-  };
-  $('#toggleVip').onchange = () => {
-    state.isVip = $('#toggleVip').checked;
-    if (state.isVip && !state.loggedIn) {
-      state.loggedIn = true;
-      setAuthUI();
-    }
-    setAuthUI();
-    refreshPayLocks();
+    if (state.route === 'feed') applyFeedContent();
     if (state.route === 'me') renderMe();
+    syncMeStats();
   };
 
   function applyLayout(h5) {
@@ -5015,15 +5838,17 @@ body.layout-h5 #view-login { display: none !important; }
   $('#btnDockDownload').onclick = () => openDownloadLanding('dock');
   const sideDl = $('#btnSideDownload');
   if (sideDl) sideDl.onclick = () => openDownloadLanding('dock');
+  const meLogin = $('#btnMeLogin');
+  if (meLogin) meLogin.onclick = () => openLoginModal('auth', { backTo: 'me' });
   const meLogout = $('#btnMeLogout');
   if (meLogout) {
     meLogout.onclick = () => {
       state.loggedIn = false;
-      state.isVip = false;
-      state.meDetail = false;
       setAuthUI();
-      showToast('已退出登录');
-      show('feed');
+      showToast('已退出，回到本机游客账号');
+      if (state.route === 'feed') applyFeedContent();
+      if (state.route === 'me') renderMe();
+      syncMeStats();
     };
   }
   const bloggerClose = $('#bloggerClose');
@@ -5031,23 +5856,34 @@ body.layout-h5 #view-login { display: none !important; }
   $('#bloggerMask')?.addEventListener('click', (e) => {
     if (e.target === $('#bloggerMask')) closeBloggerDrawer();
   });
-  const dlIos = $('#dlLandingIos');
-  const dlApkLand = $('#dlLandingApk');
-  if (dlIos) dlIos.onclick = () => showToast('Demo 占位 · 正式环境跳落地页安装');
-  if (dlApkLand) dlApkLand.onclick = () => showToast('Demo 占位 · 正式环境跳落地页安装');
-  $('#dramaLibFilters')?.addEventListener('change', (e) => {
-    const sel = e.target.closest('[data-filter-select]');
-    if (!sel) return;
-    const lab = sel.closest('.filter-dd')?.querySelector('.lab')?.textContent || '筛选';
-    showToast(`${lab}：${sel.value}（Demo 列表不重算）`);
-  });
+  const dlJump = $('#dlLandingJump');
+  if (dlJump) dlJump.onclick = () => showToast('正在跳转下载落地页');
+  function applyLibFilter(key, value) {
+    state.lib[key] = value;
+    state.pages.dramaLib = 1;
+    renderDramaLib();
+  }
   $('#dramaLibFilters')?.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-lib-filter]');
+    if (chip) {
+      const key = chip.getAttribute('data-lib-filter');
+      const value = chip.getAttribute('data-lib-value');
+      $$('#dramaLibFilters [data-lib-filter="' + key + '"]').forEach(b => b.classList.toggle('active', b === chip));
+      applyLibFilter(key, value);
+      return;
+    }
     const btn = e.target.closest('[data-filter-sort]');
     if (!btn) return;
     const group = btn.closest('.filter-sort');
     if (!group) return;
     $$('.sort-btn', group).forEach(b => b.classList.toggle('active', b === btn));
-    showToast(`排序：${btn.textContent}（Demo 列表不重算）`);
+    applyLibFilter('sort', btn.textContent.trim());
+  });
+  $('#dramaLibFilters')?.addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-filter-select]');
+    if (!sel) return;
+    const map = { type: 'kind', theme: 'theme', update: 'update', pay: 'pay' };
+    applyLibFilter(map[sel.name] || sel.name, sel.value);
   });
   $('#btnLayout').onclick = () => applyLayout(!document.body.classList.contains('layout-h5'));
   $('#btnMeBack').onclick = () => { state.meDetail = false; renderMe(); };
@@ -5079,14 +5915,13 @@ body.layout-h5 #view-login { display: none !important; }
   $('#shareModal').addEventListener('click', (e) => {
     if (e.target === $('#shareModal')) closeShareModal();
   });
-  $('#shareSave').onclick = () => { closeShareModal(); };
-  $('#shareCopy').onclick = () => { closeShareModal(); };
+  $('#shareSave').onclick = () => { closeShareModal(); showToast('分享卡片已保存'); };
+  $('#shareCopy').onclick = () => { closeShareModal(); showToast('链接已复制'); };
   $('#paywallClose').onclick = () => closePaywall();
   $('#paywallSecondary').onclick = () => closePaywall();
   $('#paywallPrimary').onclick = () => confirmPaywall();
   /* 解锁弹窗为编辑/确认类：点遮罩不关闭 */
   $('#dramaCommentSend').onclick = () => {
-    if (!state.loggedIn) { openLoginModal('comment'); return; }
     const input = $('#dramaCommentInput');
     const text = (input.value || '').trim();
     if (!text) { input.focus(); return; }
@@ -5105,23 +5940,133 @@ body.layout-h5 #view-login { display: none !important; }
   });
   $('#wishDetailClose').onclick = () => closeWishDetail();
   $('#wishDetailOk').onclick = () => closeWishDetail();
-  $('#wishDetailBoost').onclick = () => closeWishDetail();
+  $('#wishDetailBoost').onclick = () => {
+    if (state.wishDetailId) boostWish(state.wishDetailId);
+  };
   $('#wishDetailModal').addEventListener('click', (e) => {
     if (e.target === $('#wishDetailModal')) closeWishDetail();
   });
+  $('#wishFab').onclick = () => openWishNew();
+  $('#wishNewClose').onclick = () => closeWishNew();
+  $('#wishNewCancel').onclick = () => closeWishNew();
+  $('#wishNewSubmit').onclick = () => submitWishNew();
+  /* 填写心愿为编辑弹窗：点遮罩不关闭 */
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     closeDownloadModal();
     closeVideoCommentDrawer();
     closeShareModal();
     closeWishDetail();
+    closeWishNew();
+    closeGossipAdminEditor();
+    closeGossipAdminDelete();
+    closeGossipAdminLogin();
     closeDramaDrawer();
     closePaywall();
   });
 
+  $$('#demoModeSwitch [data-demo-mode]').forEach(btn => {
+    btn.onclick = () => setDemoMode(btn.getAttribute('data-demo-mode'));
+  });
+  $('#btnGossipAdminNew').onclick = () => openGossipAdminEditor('');
+  $('#gossipAdminClose').onclick = () => closeGossipAdminEditor();
+  $('#gossipAdminCancel').onclick = () => closeGossipAdminEditor();
+  $('#gossipAdminSave').onclick = () => saveGossipAdminEditor();
+  $('#gossipAdminRte').addEventListener('mousedown', (e) => {
+    if (e.target.closest('[data-rte]')) e.preventDefault();
+  });
+  $('#gossipAdminRte').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-rte]');
+    if (!btn) return;
+    const cmd = btn.getAttribute('data-rte');
+    $('#gossipAdminBody').focus();
+    if (cmd === 'bold') document.execCommand('bold');
+    else if (cmd === 'italic') document.execCommand('italic');
+    else if (cmd === 'h3') document.execCommand('formatBlock', false, 'h3');
+    else if (cmd === 'ul') document.execCommand('insertUnorderedList');
+    else if (cmd === 'link') {
+      const url = (window.prompt('输入链接地址') || '').trim();
+      if (!url) return;
+      if (!/^https?:\/\//i.test(url)) {
+        showToast('链接需以 http:// 或 https:// 开头');
+        return;
+      }
+      document.execCommand('createLink', false, url);
+    }
+  });
+  $('#gossipAdminSearch').oninput = () => renderGossipAdmin();
+  $('#gossipAdminCover').oninput = () => renderGossipCoverPreview();
+  $('#gossipAdminDeleteCancel').onclick = () => closeGossipAdminDelete();
+  $('#gossipAdminDeleteOk').onclick = () => confirmGossipAdminDelete();
+  $('#view-gossip-admin').addEventListener('click', (e) => {
+    const editBtn = e.target.closest('[data-gossip-admin-edit]');
+    if (editBtn) {
+      openGossipAdminEditor(editBtn.getAttribute('data-gossip-admin-edit'));
+      return;
+    }
+    const toggleBtn = e.target.closest('[data-gossip-admin-toggle]');
+    if (toggleBtn) {
+      toggleGossipPublish(toggleBtn.getAttribute('data-gossip-admin-toggle'));
+      return;
+    }
+    const delBtn = e.target.closest('[data-gossip-admin-del]');
+    if (delBtn) openGossipAdminDelete(delBtn.getAttribute('data-gossip-admin-del'));
+  });
+  /* 编辑文章、删除确认为编辑/确认弹窗：点遮罩不关闭 */
+
   $('#loginModalClose').onclick = () => closeLoginModal();
   $('#loginModalCancel').onclick = () => closeLoginModal();
-  $('#loginModalSubmit').onclick = () => finishLoginSuccess();
+  $('#loginModalSubmit').onclick = () => submitLoginModal();
+  $('#loginModalSwitch').onclick = () => {
+    const toRegister = state.loginMode !== 'register';
+    state.loginMode = toRegister ? 'register' : 'login';
+    $('#loginModalTitle').textContent = toRegister ? '注册正式账号' : '登录正式账号';
+    $('#loginModalSubmit').textContent = toRegister ? '注册' : '登录';
+    $('#loginModalSwitch').textContent = toRegister ? '已有账号？去登录' : '没有账号？去注册';
+    $('#loginModalPass2Lab').classList.toggle('hidden', !toRegister);
+    $('#loginModalPass2').classList.toggle('hidden', !toRegister);
+  };
+  $('#wishSearch')?.addEventListener('input', () => {
+    state.wishQ = $('#wishSearch').value || '';
+    state.pages.wishes = 1;
+    renderWishes();
+  });
+  function sendChat(inputId, listId) {
+    const input = $(inputId);
+    const text = (input.value || '').trim();
+    if (!text) { input.focus(); return; }
+    if (chatLeft() <= 0) {
+      showToast('今日免费次数已用完');
+      openDownloadLanding('dock');
+      return;
+    }
+    profile().chatUsed += 1;
+    const list = $(listId);
+    const mine = document.createElement('div');
+    mine.className = 'bubble me';
+    mine.textContent = text;
+    list.appendChild(mine);
+    const reply = document.createElement('div');
+    reply.className = 'bubble ai';
+    reply.textContent = '收到。想继续聊刚才这件事，还是换个话题？';
+    list.appendChild(reply);
+    input.value = '';
+    list.scrollTop = list.scrollHeight;
+    syncChatQuota();
+  }
+  $('#chatSend')?.addEventListener('click', () => sendChat('#chatInput', '#chatMsgs'));
+  $('#chatPageSend')?.addEventListener('click', () => sendChat('#chatPageInput', '#chatPageMsgs'));
+  $('#gossipAdminLoginClose').onclick = () => closeGossipAdminLogin();
+  $('#gossipAdminLoginCancel').onclick = () => closeGossipAdminLogin();
+  $('#gossipAdminLoginSubmit').onclick = () => {
+    const user = ($('#gossipAdminLoginUser').value || '').trim();
+    const pass = ($('#gossipAdminLoginPass').value || '').trim();
+    if (!user) { showToast('请输入运营账号'); return; }
+    if (!pass) { showToast('请输入密码'); return; }
+    state.adminLoggedIn = true;
+    closeGossipAdminLogin();
+    setDemoMode('admin');
+  };
 
   const videoSwipeHost = $('#videoSwipe');
   if (videoSwipeHost) {
@@ -5134,6 +6079,8 @@ body.layout-h5 #view-login { display: none !important; }
   applyLayout(false);
   fillHome();
   setAuthUI();
+  syncMeStats();
+  syncChatQuota();
   show('feed');
 })();
 </script>
