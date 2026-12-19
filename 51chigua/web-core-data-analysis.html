@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>51吃瓜 · Web 近90天数据分析</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: #f6f5f3;
+    color: #1c1c1f;
+    font: 15px/1.65 "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+  .prd-shell {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1120px);
+    gap: 20px;
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 20px 20px 48px;
+    align-items: start;
+  }
+  .prd-nav {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+    background: #fff;
+    border: 1px solid #e4e2de;
+    border-radius: 12px;
+    padding: 12px 10px;
+  }
+  .prd-nav .nav-title {
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    color: #c45c12;
+    margin: 0 0 8px;
+    padding: 0 6px 8px;
+    border-bottom: 1px solid #efe8ef;
+  }
+  .prd-nav a {
+    display: block;
+    padding: 7px 8px;
+    margin: 2px 0;
+    border-radius: 8px;
+    color: #3a3a42;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.35;
+    border: 1px solid transparent;
+  }
+  .prd-nav a:hover { background: #f6f5f3; }
+  .prd-nav a.on {
+    background: #f8efe6;
+    border-color: #ead7c4;
+    color: #9a4510;
+    font-weight: 600;
+  }
+  .wrap { max-width: 1120px; margin: 0; padding: 8px 0 0; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 28px 0 10px; scroll-margin-top: 16px; }
+  h3 { font-size: 15px; margin: 16px 0 8px; }
+  h4 { font-size: 13px; margin: 12px 0 6px; color: #5e5e66; font-weight: 650; }
+  .meta { color: #5e5e66; font-size: 13px; margin-bottom: 12px; }
+  .meta span + span::before { content: "·"; margin: 0 6px; color: #c5c2bb; }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 10px; padding-left: 18px; }
+  li { margin: 4px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 13px;
+    margin: 8px 0 16px;
+  }
+  th, td {
+    border: 1px solid #e4e2de;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f3f0f2; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .note { color: #5e5e66; font-size: 13px; }
+  .card {
+    background: #fff;
+    border: 1px solid #e4e2de;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0 16px;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 8px 0 16px;
+  }
+  .kpi {
+    background: #fff;
+    border: 1px solid #e4e2de;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .kpi .l { font-size: 12px; color: #5e5e66; }
+  .kpi .v {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-top: 2px;
+  }
+  .kpi .v small { font-size: 13px; font-weight: 500; color: #5e5e66; }
+  .chart-box {
+    background: #fff;
+    border: 1px solid #e4e2de;
+    border-radius: 12px;
+    padding: 12px 14px 8px;
+    margin: 8px 0 16px;
+  }
+  .chart-box h3 { margin: 0 0 8px; font-size: 13px; color: #5e5e66; font-weight: 650; }
+  .chart-wrap { position: relative; height: 280px; }
+  .chart-wrap.tall { height: 320px; }
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(240px, 38%) 1fr;
+    gap: 20px;
+    background: #fff;
+    border: 1px solid #e4e2de;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .pair .chart-box { margin: 0; border: 0; padding: 0; }
+  .pair .chart-wrap { height: 260px; }
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 8px 0 16px;
+  }
+  .seg .card { margin: 0; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 650;
+    color: #9a4510;
+    background: #f8efe6;
+    border: 1px solid #ead7c4;
+    border-radius: 999px;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 1100px) {
+    .prd-shell { grid-template-columns: 1fr; padding: 16px; }
+    .prd-nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      max-height: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 10px;
+    }
+    .prd-nav .nav-title { width: 100%; margin-bottom: 4px; padding-bottom: 6px; }
+    .kpis, .seg { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 800px) {
+    .pair, .kpis, .seg { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="prd-shell">
+  <nav class="prd-nav" id="prd-nav" aria-label="报告快捷定位">
+    <div class="nav-title">快捷定位</div>
+    <a href="#sec-purpose">说明与口径</a>
+    <a href="#sec-seg">三段定位</a>
+    <a href="#sec-user">用户</a>
+    <a href="#sec-conv">Web→APP 转化</a>
+    <a href="#sec-pv">浏览消费</a>
+    <a href="#sec-land">入口与落地页</a>
+    <a href="#sec-eng">互动停留</a>
+    <a href="#sec-sum">小结</a>
+    <a href="#sec-dir">产品方向</a>
+  </nav>
+
+  <div class="wrap">
+    <h1>51吃瓜 · Web 近90天数据分析</h1>
+    <div class="meta">
+      <span>2026-12-19</span>
+      <span>适用：内部产品</span>
+      <span>主看段 2：11-17～12-14</span>
+      <span>落地页：12-01～12-17 PDF</span>
+      <span>一套适配 · H5 为主</span>
+    </div>
+
+    <h2 id="sec-purpose">说明与口径</h2>
+    <ul>
+      <li>目的：看清现状，找产品能优化的方向。</li>
+      <li>日趋势、转化：用 Web 日表与 APP 日表能对上的日期。</li>
+      <li>落地页：用 GA4 PDF 的 17 天合计，单独成节。</li>
+      <li>原始日表来不及补 12-15～12-17，这 3 天不进日折线。</li>
+      <li>PDF 与日表重叠的是 12-01～12-14；落地占比仍按 PDF 原窗口写，不拆日、不缩放。</li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>数据</th><th>窗口</th><th>本报告怎么用</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Web 日表（新旧 GA 合并）</td>
+          <td>09-16～12-14</td>
+          <td>段 1 参考；段 2 核心；过渡段说明后不用</td>
+        </tr>
+        <tr>
+          <td>APP 每日统计</td>
+          <td>至 12-15</td>
+          <td>转化比只算到 12-14，与 Web 日表对齐</td>
+        </tr>
+        <tr>
+          <td>GA4 落地页 PDF（sns-2）</td>
+          <td>12-01～12-17</td>
+          <td>只用于入口与落地页；不改写段 2 日均</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3>转化比怎么算</h3>
+    <ul>
+      <li>当日转化比 = 当日 APP「新增」÷ 当日 Web「新增用户」。</li>
+      <li>这是两个系统同一天新增数字的比。</li>
+      <li>用来看数量关系。</li>
+    </ul>
+    <h3>PDF 合计怎么读</h3>
+    <ul>
+      <li>PDF 写：会话 8,936 万 · 浏览 10.27 亿 · 活跃用户 7,582 万。</li>
+      <li>活跃用户 7,582 万未与日表 DAU 对齐，本报告不用它算日均、也不和 DAU 比。</li>
+      <li>落地会话取自落地页报告；后三列（PV、活跃用户、人均互动）取自「页面和屏幕」，含站内访问。</li>
+      <li>两类数分别描述首次进入和站内浏览，分开看。</li>
+    </ul>
+
+    <h2 id="sec-seg">三段定位</h2>
+    <div class="seg">
+      <div class="card">
+        <div class="tag">参考</div>
+        <h3 style="margin-top:0">段 1</h3>
+        <p class="note">09-16～11-07 · 旧 GA · 53 天</p>
+        <ul>
+          <li>日均 DAU 约 607 万</li>
+          <li>日均 PV 约 4945 万</li>
+          <li>人均浏览约 8.2</li>
+          <li>时间较早，只作参考</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="tag">说明后不用</div>
+        <h3 style="margin-top:0">过渡段</h3>
+        <p class="note">11-08～11-16 · 跨新旧 GA · 9 天</p>
+        <ul>
+          <li>日均 DAU 约 1240 万，高于前后窗口</li>
+          <li>人均浏览约 5.3、互动约 136 秒，低于前后窗口</li>
+          <li>人头与每人阅读同时反向变动</li>
+          <li>又换了 GA，后面分析不用</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="tag">核心</div>
+        <h3 style="margin-top:0">段 2</h3>
+        <p class="note">11-17～12-14 · 新 GA · 28 天</p>
+        <ul>
+          <li>日均 DAU 约 474 万</li>
+          <li>日均 PV 约 5727 万</li>
+          <li>人均浏览约 12.1</li>
+          <li>后文用户、转化、浏览、互动以这段为准</li>
+        </ul>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>窗口</th>
+          <th class="num">日均 DAU</th>
+          <th class="num">日均 PV</th>
+          <th class="num">人均浏览</th>
+          <th class="num">互动时长</th>
+          <th class="num">互动率</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>11-01～11-07</td>
+          <td class="num">约 542 万</td>
+          <td class="num">约 5109 万</td>
+          <td class="num">9.47</td>
+          <td class="num">约 273 秒</td>
+          <td class="num">约 61%</td>
+        </tr>
+        <tr>
+          <td>11-08～11-16 过渡段</td>
+          <td class="num">约 1240 万</td>
+          <td class="num">约 6033 万</td>
+          <td class="num">5.31</td>
+          <td class="num">约 136 秒</td>
+          <td class="num">约 34%</td>
+        </tr>
+        <tr>
+          <td>11-17～11-23 段 2 第一周</td>
+          <td class="num">约 484 万</td>
+          <td class="num">约 5498 万</td>
+          <td class="num">11.37</td>
+          <td class="num">约 322 秒</td>
+          <td class="num">约 71%</td>
+        </tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>11-08 单日 DAU 约 2855 万，人均浏览约 2.77，互动率约 14%。</li>
+      <li>改产品要同时看「有多少人」和「每人看多少」。</li>
+      <li>过渡段这两类指标同时大幅反向，只在本节说明。</li>
+    </ul>
+
+    <h2 id="sec-user">用户</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="l">段 2 日均 DAU</div><div class="v">474<small> 万</small></div></div>
+      <div class="kpi"><div class="l">最低～最高</div><div class="v">440～526<small> 万</small></div></div>
+      <div class="kpi"><div class="l">前 14 天日均</div><div class="v">477<small> 万</small></div></div>
+      <div class="kpi"><div class="l">后 14 天日均</div><div class="v">471<small> 万</small></div></div>
+    </div>
+    <ul>
+      <li>这 28 天每天活跃大概四百多万。</li>
+      <li>四周日均：484 万 → 469 万 → 475 万 → 468 万。</li>
+      <li>前后 14 天大约差 1%。</li>
+    </ul>
+    <div class="chart-box">
+      <h3>段 2 每日 DAU（万人）· 橙色点为周六、周日</h3>
+      <div class="chart-wrap tall"><canvas id="chartDau"></canvas></div>
+    </div>
+    <h3>一周里的量</h3>
+    <table>
+      <thead>
+        <tr><th>星期</th><th class="num">日均 DAU</th><th class="num">日均 PV</th><th class="num">人均浏览</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>周一</td><td class="num">475 万</td><td class="num">5904 万</td><td class="num">12.46</td></tr>
+        <tr><td>周二</td><td class="num">460 万</td><td class="num">5584 万</td><td class="num">12.13</td></tr>
+        <tr><td>周三</td><td class="num">458 万</td><td class="num">5535 万</td><td class="num">12.08</td></tr>
+        <tr><td>周四</td><td class="num">458 万</td><td class="num">5488 万</td><td class="num">12.00</td></tr>
+        <tr><td>周五</td><td class="num">474 万</td><td class="num">5509 万</td><td class="num">11.63</td></tr>
+        <tr><td>周六</td><td class="num">490 万</td><td class="num">5923 万</td><td class="num">12.11</td></tr>
+        <tr><td>周日</td><td class="num">503 万</td><td class="num">6144 万</td><td class="num">12.23</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>周六、周日的日均 DAU、日均 PV 高于周二～周四。</li>
+      <li>周日是七天里日均 DAU、日均 PV 最高的一天。</li>
+      <li>各天人均浏览大约 11.6～12.5。</li>
+      <li>业务已知：没有周末单独运营；内容特性下周末会好一些。此条不是从表内推出来的原因。</li>
+    </ul>
+    <h3>新增用户怎么读</h3>
+    <ul>
+      <li>段 2 每日「新增用户 / UV」大约 83%～88%，前后都在约 85%。</li>
+      <li>网站很难稳定认出同一个人。</li>
+      <li>GA「新增」容易把回头客算成新的。</li>
+      <li>这个比例按网站统计限制来读。</li>
+      <li>用户模块更看 DAU 稳不稳、星期规律。</li>
+    </ul>
+    <p class="note">段 1 参考：日均 DAU 约 607 万（旧 GA）。段 1 里周六、周日 DAU 也高于工作日。新增占比同样在八成多。</p>
+
+    <h2 id="sec-conv">Web → APP 转化</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Web 新增 / 日</div><div class="v">408<small> 万</small></div></div>
+      <div class="kpi"><div class="l">APP 新增 / 日</div><div class="v">80.1<small> 万</small></div></div>
+      <div class="kpi"><div class="l">转化比日均</div><div class="v">19.7%</div></div>
+      <div class="kpi"><div class="l">多数日区间</div><div class="v">17～21%</div></div>
+    </div>
+    <ul>
+      <li>窗口：11-17～12-14，与 Web 日表、APP 日表交集。</li>
+      <li>最低日约 17.2%（11-20）。</li>
+      <li>最高日约 28.6%（12-12），只陈述。</li>
+      <li>APP 表有 12-15，Web 日表止于 12-14，12-15 不纳入。</li>
+    </ul>
+    <table>
+      <thead>
+        <tr>
+          <th>周</th><th>日期</th>
+          <th class="num">转化比日均</th>
+          <th class="num">APP 新增日均</th>
+          <th class="num">Web 新增日均</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>第 1 周</td><td>11-17～11-23</td><td class="num">19.0%</td><td class="num">79.9 万</td><td class="num">422 万</td></tr>
+        <tr><td>第 2 周</td><td>11-24～11-30</td><td class="num">19.4%</td><td class="num">77.6 万</td><td class="num">402 万</td></tr>
+        <tr><td>第 3 周</td><td>12-01～12-07</td><td class="num">19.1%</td><td class="num">78.2 万</td><td class="num">409 万</td></tr>
+        <tr><td>第 4 周</td><td>12-08～12-14</td><td class="num">21.2%</td><td class="num">84.5 万</td><td class="num">399 万</td></tr>
+      </tbody>
+    </table>
+    <div class="chart-box">
+      <h3>每日：Web 新增 / APP 新增（万人）与转化比 %</h3>
+      <div class="chart-wrap tall"><canvas id="chartConv"></canvas></div>
+    </div>
+    <ul>
+      <li>第 4 周转化比日均高于前三周。</li>
+      <li>按星期差别不大，周六约 21.0%。</li>
+    </ul>
+    <p class="note">段 1 参考：转化比日均约 12.9%。中间换过 Web GA，不作涨跌结论。过渡段不用。</p>
+
+    <h2 id="sec-pv">浏览消费</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="l">日均 PV</div><div class="v">5727<small> 万</small></div></div>
+      <div class="kpi"><div class="l">人均浏览</div><div class="v">12.1</div></div>
+      <div class="kpi"><div class="l">前 14 天 PV 日均</div><div class="v">5541<small> 万</small></div></div>
+      <div class="kpi"><div class="l">后 14 天 PV 日均</div><div class="v">5912<small> 万</small></div></div>
+    </div>
+    <ul>
+      <li>活跃人数变化小。</li>
+      <li>总浏览后半段 / 后两周更高。</li>
+      <li>每人浏览：11.37 → 11.92 → 12.47 → 12.61。</li>
+      <li>前 14 天人均约 11.64，后 14 天约 12.54。</li>
+    </ul>
+    <div class="chart-box">
+      <h3>四周：日均 PV（万）与人均浏览</h3>
+      <div class="chart-wrap"><canvas id="chartPv"></canvas></div>
+    </div>
+    <p class="note">段 1 参考：日均 PV 约 4945 万、人均浏览约 8.2。段 1 内后半人均浏览也高于前半。</p>
+
+    <h2 id="sec-land">入口与落地页</h2>
+    <p class="note">来源：GA4 PDF，51吃瓜-sns-2，2026-12-01～12-17，共 17 天。与段 2 日表窗口不同，本节独立阅读。</p>
+    <ul>
+      <li>可识别入口里，详情页与首页合计占全站落地会话 53.76%。</li>
+      <li>搜索结果页浏览 12,692 万次，作为入口的会话占 7.63%。</li>
+      <li>前 7 类占比按 PDF 原文引用。</li>
+      <li>路径按「包含」筛选，类别之间可能重叠，不做加总还原全站。</li>
+      <li>GA4 (other) 合并 14.72% 落地会话，未设置 1.86%。</li>
+      <li>/topic/、/special/ 未查到独立记录。</li>
+    </ul>
+    <div class="pair">
+      <div class="chart-box">
+        <h3>落地会话占全站 %</h3>
+        <div class="chart-wrap"><canvas id="chartLand"></canvas></div>
+      </div>
+      <div>
+        <ul>
+          <li>详情落地会话最多，占 29.12%。</li>
+          <li>首页其次，占 24.64%。</li>
+          <li>频道占 12.40%。</li>
+          <li>搜索结果 + 搜索入口合计约 13%。</li>
+        </ul>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>类型</th>
+          <th>路径</th>
+          <th class="num">落地会话</th>
+          <th class="num">占全站</th>
+          <th class="num">浏览量 PV</th>
+          <th>人均互动</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>文章详情</td><td>/archives/</td>
+          <td class="num">26,020,770</td><td class="num">29.12%</td>
+          <td class="num">385,939,282</td><td>4 分 51 秒</td>
+        </tr>
+        <tr>
+          <td>首页</td><td>/ · 精确</td>
+          <td class="num">22,016,142</td><td class="num">24.64%</td>
+          <td class="num">43,578,373</td><td>26 秒</td>
+        </tr>
+        <tr>
+          <td>频道及分页</td><td>/category/</td>
+          <td class="num">11,080,991</td><td class="num">12.40%</td>
+          <td class="num">135,624,449</td><td>1 分 57 秒</td>
+        </tr>
+        <tr>
+          <td>搜索结果</td><td>/search/</td>
+          <td class="num">6,817,451</td><td class="num">7.63%</td>
+          <td class="num">126,923,082</td><td>1 分 44 秒</td>
+        </tr>
+        <tr>
+          <td>搜索入口</td><td>/search-page.html · 精确</td>
+          <td class="num">4,778,164</td><td class="num">5.35%</td>
+          <td class="num">41,021,203</td><td>12 秒</td>
+        </tr>
+        <tr>
+          <td>标签聚合</td><td>/tag/</td>
+          <td class="num">2,370,690</td><td class="num">2.65%</td>
+          <td class="num">26,070,417</td><td>1 分 14 秒</td>
+        </tr>
+        <tr>
+          <td>普通列表分页</td><td>/page/</td>
+          <td class="num">2,184,893</td><td class="num">2.45%</td>
+          <td class="num">46,239,780</td><td>2 分 00 秒</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">人均互动按该组活跃用户累计，跨组用户有重叠。标签页仅供参考，专题总量待核实。</p>
+    <div class="chart-box">
+      <h3>各组人均互动（秒）· 来自页面和屏幕，不是落地会话本身的停留</h3>
+      <div class="chart-wrap"><canvas id="chartLandEng"></canvas></div>
+    </div>
+    <h3>核心路径能量化到哪一步</h3>
+    <table>
+      <thead>
+        <tr><th>步骤</th><th>本期可核实的数据与边界</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>列表或推荐曝光</td>
+          <td>频道页浏览 135,624,449 次，普通分页浏览 46,239,780 次。未见单张推荐卡曝光事件。</td>
+        </tr>
+        <tr>
+          <td>点击进入详情</td>
+          <td>详情浏览 385,939,282 次，含直接进入。全站 click 共 8,872,352 次，无法单独归因给列表点击。</td>
+        </tr>
+        <tr>
+          <td>停留与完读</td>
+          <td>详情人均累计互动 4 分 51 秒。筛选 scroll 后仅显示 81,866 次事件，对应浏览基数也变为 4,734,738，不能推算全量完读率。</td>
+        </tr>
+        <tr>
+          <td>二跳</td>
+          <td>15 个事件中未见相关推荐点击、返回列表再点的独立标记，无法从汇总报表还原同一会话的顺序。</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3>和日表交集（只作对照）</h3>
+    <ul>
+      <li>12-01～12-14 日表：日均 DAU 约 471 万，日均 PV 约 5912 万，日均会话约 514 万。</li>
+      <li>这 14 天会话加总约 7202 万，PV 加总约 8.28 亿。</li>
+      <li>PDF 是 17 天合计，且活跃用户口径未对齐，不拿来和上列加总对账。</li>
+    </ul>
+
+    <h2 id="sec-eng">互动停留</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="l">日均互动时长</div><div class="v">336<small> 秒</small></div></div>
+      <div class="kpi"><div class="l">日均互动率</div><div class="v">73%</div></div>
+      <div class="kpi"><div class="l">前 14 天时长</div><div class="v">324<small> 秒</small></div></div>
+      <div class="kpi"><div class="l">后 14 天时长</div><div class="v">348<small> 秒</small></div></div>
+    </div>
+    <ul>
+      <li>后半段 / 后两周，互动时长更高。</li>
+      <li>后半段 / 后两周，互动率更高。</li>
+      <li>四周互动：322 → 325 → 347 → 349 秒。</li>
+      <li>四周互动率：71% → 72% → 73% → 75%。</li>
+    </ul>
+    <div class="chart-box">
+      <h3>四周：互动时长（秒）与互动率（%）</h3>
+      <div class="chart-wrap"><canvas id="chartEng"></canvas></div>
+    </div>
+    <p class="note">段 1 参考：日均互动约 246 秒、互动率约 60%。段 1 内后半也高于前半。</p>
+
+    <div hidden>
+    <h2 id="sec-gap">待补数据</h2>
+    <ul>
+      <li>已经有：Web 日汇总、APP 日新增、当日转化比、12 月落地页类型（PDF）。</li>
+      <li>下面这些还没有。</li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>编号</th><th>待补</th><th>补上后有助于</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>D1</td><td>流量来源（含搜索引擎等）</td><td>人从哪进站</td></tr>
+        <tr><td>D2</td><td>落地页按日拆分；topic / special 独立量</td><td>把 17 天合计收成可和日趋势对齐的入口结构</td></tr>
+        <tr><td>D3</td><td>会话内看几篇 / 详情后再点下一篇</td><td>「多看」发生在哪一步</td></tr>
+        <tr><td>D4</td><td>站内搜索：有结果率、点进详情、无结果词</td><td>搜索入口之后怎么走</td></tr>
+        <tr><td>D5</td><td>各频道点进详情比例</td><td>频道与导航</td></tr>
+        <tr><td>D6</td><td>供稿 / 推荐规则等日历</td><td>和曲线对齐日期</td></tr>
+        <tr><td>D7</td><td>H5 / 电脑拆分</td><td>验证九成以上 H5</td></tr>
+        <tr><td>D8</td><td>Web→下载→打开 APP 的同人步骤</td><td>在已有转化比之上拆漏斗</td></tr>
+        <tr><td>D9</td><td>Web 日表 12-15～12-17、APP 12-16～12-17</td><td>与 PDF 窗口取齐</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="sec-sum">小结</h2>
+    <ol>
+      <li>段 2 每天活跃大约四百多万，四周差得不多。</li>
+      <li>周六、周日人数和浏览更高。</li>
+      <li>总浏览、每人浏览后半段 / 后两周更高。</li>
+      <li>互动时长、互动率后半段 / 后两周更高。</li>
+      <li>新增比例高，按网站统计限制读。</li>
+      <li>APP 新增日均约 80 万；转化比大约 20%。</li>
+      <li>12 月可识别入口里，详情和首页合计约占落地会话一半以上。</li>
+      <li>首页、搜索入口的人均互动明显短于详情、频道、搜索结果。</li>
+    </ol>
+    <p class="note">过渡段不进入小结依据。PDF 17 天窗口与段 2 日表分开陈述。</p>
+
+    <h2 id="sec-dir">产品方向</h2>
+    <h3>到站后多看、看久一点</h3>
+    <ul>
+      <li>段 2 人数稳，浏览和停留后两周更高。</li>
+      <li>周六日量更高，盯到站后消费。</li>
+      <li>方向：提升单次到站浏览次数；提升停留与互动。</li>
+    </ul>
+    <h3>按落地类型看入口</h3>
+    <ul>
+      <li>详情是最大落地类型，人均互动也最长。</li>
+      <li>首页落地会话接近详情，人均互动 26 秒。</li>
+      <li>搜索入口人均互动 12 秒；搜索结果页浏览量高、作为入口的会话占比低于详情和首页。</li>
+      <li>方向：按落地类型分别看进入后的消费，而不是只看全站人均。</li>
+    </ul>
+    <h3>提高对应到 APP 新增的比例</h3>
+    <ul>
+      <li>段 2 转化比约 20%。</li>
+      <li>方向：提高接触 APP 的机会与完成度；让转化比多数日子更稳。</li>
+      <li>有同人漏斗后再拆步骤。</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const D = {"s2_dates":["11-17","11-18","11-19","11-20","11-21","11-22","11-23","11-24","11-25","11-26","11-27","11-28","11-29","11-30","12-01","12-02","12-03","12-04","12-05","12-06","12-07","12-08","12-09","12-10","12-11","12-12","12-13","12-14"],"s2_dau":[451.12,467.28,473.41,499.12,509.18,496.16,490.08,472.31,457.15,456.38,469.11,485.45,505.86,439.68,458.55,460.62,449.58,469.5,492.8,526.16,467.95,459.7,447.57,451.78,460.17,470.91,483.26,502.27],"s2_weekend":[0,0,0,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,0],"s2_web_new":[399.83,405.16,410.95,442.57,442.82,427.82,424.65,407.47,387.42,390.68,402.11,411.47,437.75,375.16,398.01,398.61,391.6,401.58,422.78,451.33,399.22,386.47,389.48,384.06,390.48,403.42,410.88,425.88],"s2_app_new":[75.7,77.56,76.17,76.13,78.2,84.26,91.12,74.98,76.5,80.59,76.19,76.06,82.16,77.06,77.71,80.8,76.91,74.86,81.02,82.04,73.99,72.17,77.1,80.2,79.66,115.21,81.3,86.0],"s2_conv":[18.93,19.14,18.54,17.2,17.66,19.7,21.46,18.4,19.75,20.63,18.95,18.49,18.77,20.54,19.53,20.27,19.64,18.64,19.16,18.18,18.53,18.67,19.8,20.88,20.4,28.56,19.79,20.19],"weeks_label":["第1周","第2周","第3周","第4周"],"weeks_pv":[5498,5585,5919,5905],"weeks_ppv":[11.37,11.92,12.47,12.61],"weeks_eng":[322,325,347,349],"weeks_er":[70.7,72.3,73.4,75.4],"land_labels":["详情","首页","频道","搜索结果","搜索入口","标签","普通分页"],"land_share":[29.12,24.64,12.4,7.63,5.35,2.65,2.45],"land_eng_sec":[291,26,117,104,12,74,120]};
+
+const ACCENT = "#c45c12";
+const MUTED = "#9a9aa3";
+const GRID = "rgba(28,28,31,.08)";
+Chart.defaults.font.family = '"PingFang SC","Noto Sans SC",sans-serif';
+Chart.defaults.font.size = 11;
+Chart.defaults.color = "#5e5e66";
+
+function wColors(f){ return f.map(w => w ? ACCENT : MUTED); }
+function wRadius(f){ return f.map(w => w ? 4.5 : 2); }
+
+new Chart(document.getElementById("chartDau"), {
+  type: "line",
+  data: {
+    labels: D.s2_dates,
+    datasets: [{
+      data: D.s2_dau,
+      borderColor: ACCENT,
+      backgroundColor: "rgba(196,92,18,.08)",
+      fill: true,
+      tension: 0.25,
+      borderWidth: 2,
+      pointBackgroundColor: wColors(D.s2_weekend),
+      pointBorderColor: wColors(D.s2_weekend),
+      pointRadius: wRadius(D.s2_weekend)
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false }, ticks: { maxTicksLimit: 10, maxRotation: 0 } },
+      y: { grid: { color: GRID }, suggestedMin: 420, title: { display: true, text: "万人" } }
+    }
+  }
+});
+
+new Chart(document.getElementById("chartConv"), {
+  data: {
+    labels: D.s2_dates,
+    datasets: [
+      { type: "bar", label: "Web 新增", data: D.s2_web_new, backgroundColor: "rgba(154,154,163,.28)", yAxisID: "y", order: 2 },
+      { type: "bar", label: "APP 新增", data: D.s2_app_new, backgroundColor: "rgba(196,92,18,.35)", yAxisID: "y", order: 2 },
+      { type: "line", label: "转化比 %", data: D.s2_conv, borderColor: ACCENT, yAxisID: "y1", tension: 0.25, pointRadius: 2, borderWidth: 2, order: 1 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: "bottom" } },
+    scales: {
+      x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0 } },
+      y: { position: "left", grid: { color: GRID }, title: { display: true, text: "万人" } },
+      y1: { position: "right", grid: { drawOnChartArea: false }, suggestedMin: 15, suggestedMax: 30, title: { display: true, text: "%" } }
+    }
+  }
+});
+
+new Chart(document.getElementById("chartPv"), {
+  data: {
+    labels: D.weeks_label,
+    datasets: [
+      { type: "bar", label: "日均 PV（万）", data: D.weeks_pv, backgroundColor: "rgba(196,92,18,.28)", yAxisID: "y" },
+      { type: "line", label: "人均浏览", data: D.weeks_ppv, borderColor: ACCENT, yAxisID: "y1", tension: 0.3, pointRadius: 4, borderWidth: 2 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: "bottom" } },
+    scales: {
+      y: { grid: { color: GRID }, title: { display: true, text: "PV 万" } },
+      y1: { position: "right", grid: { drawOnChartArea: false }, suggestedMin: 10, suggestedMax: 14, title: { display: true, text: "人均" } }
+    }
+  }
+});
+
+new Chart(document.getElementById("chartEng"), {
+  data: {
+    labels: D.weeks_label,
+    datasets: [
+      { type: "bar", label: "互动秒", data: D.weeks_eng, backgroundColor: "rgba(196,92,18,.28)", yAxisID: "y" },
+      { type: "line", label: "互动率 %", data: D.weeks_er, borderColor: ACCENT, yAxisID: "y1", tension: 0.3, pointRadius: 4, borderWidth: 2 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: "bottom" } },
+    scales: {
+      y: { grid: { color: GRID }, title: { display: true, text: "秒" } },
+      y1: { position: "right", grid: { drawOnChartArea: false }, suggestedMin: 65, suggestedMax: 80, title: { display: true, text: "%" } }
+    }
+  }
+});
+
+new Chart(document.getElementById("chartLand"), {
+  type: "bar",
+  data: {
+    labels: D.land_labels,
+    datasets: [{ data: D.land_share, backgroundColor: "rgba(196,92,18,.55)", borderRadius: 4 }]
+  },
+  options: {
+    indexAxis: "y",
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: GRID }, title: { display: true, text: "%" }, suggestedMax: 35 },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById("chartLandEng"), {
+  type: "bar",
+  data: {
+    labels: D.land_labels,
+    datasets: [{ data: D.land_eng_sec, backgroundColor: "rgba(196,92,18,.45)", borderRadius: 4 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: GRID }, title: { display: true, text: "秒" } }
+    }
+  }
+});
+
+const nav = document.getElementById("prd-nav");
+const links = [...nav.querySelectorAll("a")];
+const ids = links.map(a => a.getAttribute("href").slice(1));
+function markNav() {
+  let cur = ids[0];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 80) cur = id;
+  });
+  links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
+}
+document.addEventListener("scroll", markNav, { passive: true });
+markNav();
+</script>
+</body>
+</html>
