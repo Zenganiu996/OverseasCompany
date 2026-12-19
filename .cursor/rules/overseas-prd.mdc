@@ -5,6 +5,8 @@ alwaysApply: true
 
 # OverseasCompany · HTML PRD 规范
 
+涉及 51 短视频（含 `51shortvideo/`）的需求、方案、PRD、原型、评审或验收用例，开始前先读 `海外项目/51短视频/guest-account-rules.md`，按文末清单复核。若本地缺少该内部文档，明确提示缺失，保留相关问题待确认。
+
 后续本仓库**所有正式需求文档**按本规则生成与修改。`海外项目/需求规范.md` 仅为产品组制度参考，**不替代**本规则。
 
 参考范例：`海外项目/千幕/1.0.3/二期/千幕二期-首页技能与画布Agent.html`、`fangzhou/文章生成设置.html`、`qianmu/phase2-home-skill-canvas-agent.html`。左侧快捷导航版式参考：`海外项目/51吃瓜/需求/wish-wall-lite-prd-demo.html`、`qianmu/qianmu-2.1.0-prd-demo.html`。
