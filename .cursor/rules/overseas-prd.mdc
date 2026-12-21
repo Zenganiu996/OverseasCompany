@@ -5,6 +5,8 @@ alwaysApply: true
 
 # OverseasCompany · HTML PRD 规范
 
+所有项目先读并执行 [MD → Demo → PRD 评审流程](../../海外项目/requirements-workflow.md)。本规则细化正式稿交付标准。
+
 涉及 51 短视频（含 `51shortvideo/`）的需求、方案、PRD、原型、评审或验收用例，开始前先读 `海外项目/51短视频/guest-account-rules.md`，按文末清单复核。若本地缺少该内部文档，明确提示缺失，保留相关问题待确认。
 
 后续本仓库**所有正式需求文档**按本规则生成与修改。`海外项目/需求规范.md` 仅为产品组制度参考，**不替代**本规则。
