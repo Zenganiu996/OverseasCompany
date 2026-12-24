@@ -3311,22 +3311,6 @@ body.demo-admin #view-gossip-admin { display: block; }
   </div>
 </div>
 
-<div class="modal-mask" id="gossipAdminLoginModal" aria-hidden="true">
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="gossipAdminLoginTitle">
-    <button type="button" class="modal-close" id="gossipAdminLoginClose" aria-label="关闭">×</button>
-    <h2 id="gossipAdminLoginTitle">吃瓜后台登录</h2>
-    <p class="sub">运营账号登录后管理吃瓜文章。</p>
-    <label>运营账号</label>
-    <input id="gossipAdminLoginUser" placeholder="请输入运营账号" />
-    <label>密码</label>
-    <input id="gossipAdminLoginPass" type="password" placeholder="请输入密码" />
-    <div class="modal-actions">
-      <button type="button" class="cancel" id="gossipAdminLoginCancel">取消</button>
-      <button type="button" class="submit" id="gossipAdminLoginSubmit">登录</button>
-    </div>
-  </div>
-</div>
-
 <div class="demo-flag">
   <div style="margin-bottom:6px;font-weight:600;color:var(--text)">引流版 Demo</div>
   <label><input type="checkbox" id="toggleLogin" /> 模拟正式账号</label>
@@ -3606,7 +3590,6 @@ body.demo-admin #view-gossip-admin { display: block; }
     roleCat: 'all',
     lib: { kind: '全部', theme: '全部', update: '全部', pay: '全部', sort: '推荐' },
     loginMode: 'login',
-    adminLoggedIn: false,
     dramaSpeed: 1,
     articleOpenedId: ''
   };
@@ -4196,25 +4179,9 @@ body.demo-admin #view-gossip-admin { display: block; }
 
   let siteLayoutBeforeAdmin = false;
 
-  function openGossipAdminLogin() {
-    const m = $('#gossipAdminLoginModal');
-    m.classList.add('open');
-    m.setAttribute('aria-hidden', 'false');
-    $('#gossipAdminLoginUser').focus();
-  }
-
-  function closeGossipAdminLogin() {
-    const m = $('#gossipAdminLoginModal');
-    m.classList.remove('open');
-    m.setAttribute('aria-hidden', 'true');
-  }
-
   function setDemoMode(mode) {
     const admin = mode === 'admin';
-    if (admin && !state.adminLoggedIn) {
-      openGossipAdminLogin();
-      return;
-    }
+    if (admin === document.body.classList.contains('demo-admin')) return;
     if (admin) {
       siteLayoutBeforeAdmin = document.body.classList.contains('layout-h5');
       applyLayout(false);
@@ -5960,7 +5927,6 @@ body.demo-admin #view-gossip-admin { display: block; }
     closeWishNew();
     closeGossipAdminEditor();
     closeGossipAdminDelete();
-    closeGossipAdminLogin();
     closeDramaDrawer();
     closePaywall();
   });
@@ -6056,18 +6022,6 @@ body.demo-admin #view-gossip-admin { display: block; }
   }
   $('#chatSend')?.addEventListener('click', () => sendChat('#chatInput', '#chatMsgs'));
   $('#chatPageSend')?.addEventListener('click', () => sendChat('#chatPageInput', '#chatPageMsgs'));
-  $('#gossipAdminLoginClose').onclick = () => closeGossipAdminLogin();
-  $('#gossipAdminLoginCancel').onclick = () => closeGossipAdminLogin();
-  $('#gossipAdminLoginSubmit').onclick = () => {
-    const user = ($('#gossipAdminLoginUser').value || '').trim();
-    const pass = ($('#gossipAdminLoginPass').value || '').trim();
-    if (!user) { showToast('请输入运营账号'); return; }
-    if (!pass) { showToast('请输入密码'); return; }
-    state.adminLoggedIn = true;
-    closeGossipAdminLogin();
-    setDemoMode('admin');
-  };
-
   const videoSwipeHost = $('#videoSwipe');
   if (videoSwipeHost) {
     videoSwipeHost.addEventListener('scroll', () => {
