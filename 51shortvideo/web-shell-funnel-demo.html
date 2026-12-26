@@ -1179,18 +1179,6 @@ body:not(:has(#view-wishes.active)) .wish-fab { display: none; }
 .me-duo button.active { border-color: var(--accent); background: #f3f3f5; }
 .me-duo .t { font-weight: 650; font-size: 13px; }
 .me-duo .s { color: var(--muted); font-size: 12px; margin-top: 4px; }
-.me-quick {
-  display: flex; flex-direction: column; gap: 2px; margin-bottom: 16px;
-  border: 1px solid var(--line); border-radius: 10px; padding: 4px; background: var(--bg);
-}
-.me-quick button {
-  border: 0; background: transparent; cursor: pointer; padding: 10px 12px; border-radius: 8px;
-  display: flex; align-items: center; justify-content: space-between; color: var(--text); font-size: 13px; text-align: left;
-}
-.me-quick button:hover { background: var(--bg3); }
-.me-quick button.active { background: var(--bg3); font-weight: 650; }
-.me-quick .lab { font-weight: 600; }
-.me-quick .hint { color: var(--muted); font-size: 12px; }
 .me-svc-title {
   margin: 0 0 8px; font-size: 12px; font-weight: 650; color: var(--muted);
   letter-spacing: .04em; text-transform: none;
@@ -1224,15 +1212,6 @@ body:not(:has(#view-wishes.active)) .wish-fab { display: none; }
   flex: 1; display: grid; place-items: center; text-align: center; color: var(--muted);
 }
 .me-empty .big { font-size: 40px; margin-bottom: 12px; opacity: .5; }
-.me-pkg {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 16px 0;
-}
-.me-pkg .pkg {
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--bg);
-  cursor: pointer;
-}
-.me-pkg .pkg:hover, .me-pkg .pkg.on { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 1px var(--accent); }
-.me-pkg .price { font-size: 22px; font-weight: 700; margin: 8px 0 4px; }
 .stat-row { display: flex; gap: 24px; margin: 12px 0 20px; }
 .stat-row .n { font-size: 22px; font-weight: 700; }
 .stat-row .l { color: var(--muted); font-size: 12px; }
@@ -2643,11 +2622,22 @@ body.demo-admin #view-gossip-admin { display: block; }
 .player-video .feed-tabs button.active:after{content:'';position:absolute;bottom:-2px;left:32%;right:32%;height:3px;background:white;border-radius:3px}
 .own{background:#ffe3a1;color:#583e16;font-size:12px;padding:3px 6px;margin-right:6px;border-radius:5px}
 .author{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.author small{display:block;margin-bottom:8px;color:#ffdfb3}
-.info progress{height:4px;width:100%;accent-color:white}
+.clipBar{position:absolute;z-index:9;bottom:8px;left:20px;right:20px;height:32px;display:flex;align-items:center;gap:8px;color:white;font:12px/1 system-ui;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000;white-space:nowrap}
+.clipBar button{font-size:14px;color:white;background:none;border:0;min-width:30px;height:100%;cursor:pointer;padding:0}
+.clipBar input{flex:1;min-width:0;width:0;height:100%;margin:0;appearance:none;background:transparent;cursor:pointer;touch-action:none}
+.clipBar input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,white var(--at),#ffffff70 var(--at))}
+.clipBar input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:white;margin-top:-3px}
+.clipBar input::-moz-range-track{height:4px;background:#ffffff70}
+.clipBar input::-moz-range-progress{height:4px;background:white}
+.clipBar .emptyTrack{height:4px;background:#ffffff99;flex:1;border-radius:4px}
+.feed-slide button.clipBar{background:transparent;border:0;padding:0;cursor:pointer;text-align:left}
+body.layout-h5 .clipBar{bottom:0;left:10px;right:12px;height:28px;font-size:11px}
+body.layout-h5.tone-dark .dl-dock{transform:translate(-50%,calc(var(--phone-h) / 2 - var(--tab-h) - 78px))}
 .discover{padding:80px 18px 170px;color:white;text-align:center;max-width:660px;margin:auto}
 .discover>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
 .discover .card{background:#282830;color:white}.discover .card .sub,.discover .card .title{color:white}
 .card .wfCover{display:flex;justify-content:space-between;align-items:flex-start;background:center/cover;aspect-ratio:3/4;position:relative;gap:4px;flex-wrap:wrap;padding:5px}
+.card[data-open-drama] .wfCover{container-type:inline-size}.card[data-open-drama] .wfCover em{position:absolute;top:5px;right:5px;white-space:nowrap}.card[data-open-drama] .wfCover>span:not(.rank-badge){display:flex;flex-direction:column;align-items:center}.card[data-open-drama] .wfCover>span:empty{display:none}@container (max-width:115px){.card[data-open-drama] .wfCover>span:not(.rank-badge){margin-top:24px}}
 .wfCover em{border-radius:6px;font:11px/1.4 sans-serif;background:#111b;color:white;padding:3px 5px}.wfCover>span{font-size:11px;color:white}
 .dp-progress{cursor:pointer}#agreeLab{font-size:13px}#loginModal .modal{max-height:90dvh;overflow:auto}
 @media(max-width:768px){body.layout-h5 #lab{bottom:auto;top:48px;right:4px;font-size:10px;padding:5px;opacity:.82}body.layout-h5 #lab[open]{opacity:1}body.layout-h5 #demoModeSwitch{display:none}}
@@ -2674,6 +2664,8 @@ body.layout-h5 #view-drama-play{padding-bottom:150px}
 #view-drama-play .dp-progress{touch-action:none}
 .player-video .feed-tabs{background:rgba(15,15,22,.64)}
 #view-drama-play .ep-ranges{overflow-x:auto;flex-wrap:wrap}
+body.layout-h5:has(#view-feed.active,#view-video.active) .dl-fade{display:none}
+@media(max-width:768px){body.layout-h5:has(#view-drama.active,#view-drama-lib.active) #lab:not([open]){top:8px;right:auto;left:4px}}
 #lab[open]{max-height:72vh;overflow:auto}
 @media(min-width:769px){body.layout-h5 #lab:not([open]){max-width:130px}body.layout-h5 #lab:not([open]) summary::after{content:'演示设置'}}
 #feedSwipe .discover{padding-top:calc(var(--top-h) + 70px);min-height:100%;box-sizing:border-box}
@@ -3098,16 +3090,10 @@ body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
         </span>
         <span class="cta">下载 APP</span>
       </button>
-      <div class="me-quick"><button data-me="vip">会员套餐 ›</button>
-        <button type="button" data-me="history"><span class="lab">观看历史</span><span class="hint">最近看过 ›</span></button>
-        <button type="button" data-me="following"><span class="lab">我的关注</span><span class="hint">已关注 ›</span></button>
-        <button type="button" data-me="fav"><span class="lab">我的收藏</span><span class="hint">已收藏 ›</span></button>
-      </div>
       <div class="me-svc">
         <button type="button" data-me="group"><span><div class="t">加入官方群</div><div class="s">官方群交流、商务咨询</div></span><span class="arrow">›</span></button>
         <button type="button" data-me="road"><span><div class="t">回家的路</div><div class="s">Twitter 等官方入口，与 App 同配置</div></span><span class="arrow">›</span></button>
         <button type="button" id="btnMeLogin"><span><div class="t">切换账号</div><div class="s" id="btnMeLoginSub">登录正式账号，切换到你的资料</div></span><span class="arrow">›</span></button>
-        <button type="button" id="btnMeLogout" class="hidden"><span><div class="t">退出登录</div><div class="s">退出后仍可浏览公开内容</div></span><span class="arrow">›</span></button>
       </div>
     </aside>
     <div class="me-panel" id="mePanelWrap">
@@ -3632,7 +3618,7 @@ body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
   }catch{}}
   function switchUser(id,message){
     if(id!==db.who){Object.keys(pos).forEach(k=>delete pos[k]);Object.keys(progress).forEach(k=>delete progress[k]);state.pages={};state.videoQueue=[]} db.who=id; state.loggedIn=!!db.names[id];trail=[];state.meDetail=false;state.me='history';state.feedTab='rec';
-    $('#chatInput').value=$('#chatPageInput').value='';closeLoginModal();paintChat();persist();setAuthUI();show('me',{list:true});showToast(message|| (id?'已切换到 '+currentName():'已退出，可继续浏览公开内容'));
+    $('#chatInput').value=$('#chatPageInput').value='';closeLoginModal();paintChat();persist();setAuthUI();show('me',{list:true});showToast(message|| (id?'已切换到 '+currentName():'账号暂不可用，可继续浏览公开内容'));
   }
   function setAuthUI(){
     state.loggedIn=!!db.names[db.who];
@@ -3642,7 +3628,6 @@ body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
     $('#meBio').textContent=state.loggedIn?'同一账号可在 Web 与 APP 登录':db.who?'可直接互动。注册当前账号后，在 APP 登录即可继续使用。':'登录后查看自己的关注、收藏和历史';
     $('#btnMeLogin .t').textContent=state.loggedIn?'切换账号':'登录／注册';
     $('#btnMeLoginSub').textContent=state.loggedIn?'登录其他账号':db.who?'注册保留当前记录，或登录已有账号':'使用已有账号或注册新账号';
-    $('#btnMeLogout').classList.toggle('hidden',!state.loggedIn);
   }
   function loginMode(reg){
     state.loginMode=reg?'register':'login';
@@ -3747,13 +3732,14 @@ body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
   }
 
 
+  function episodeLabel(d){return (d.update==='已完结'?'全 ':'更新至 ')+d.total+' 集'}
   function coverCard(item, kind) {
     const pay = item.pay === 'vip' ? '<span class="tag vip">VIP</span>' : item.pay === 'coin' ? '<span class="tag coin">金币</span>' : '';
     const rank = item.rank ? `<span class="rank-badge">${item.rank}</span>` : '';
     const sub = item.tags || item.author || '';
     const go = kind === 'drama' ? `data-open-drama="${item.id}"` : `data-open-video="${item.id}"`;
     const drama=kind==='drama';
-    const label=drama?(item.update==='已完结'?'全 '+item.total+' 集 · 已完结':'更新至 '+item.total+' 集'):'▶ '+item.plays;
+    const label=drama?episodeLabel(item):'▶ '+item.plays;
     return `<div class="card" ${go}><div class="card-cover wfCover" style="background-image:url('${item.cover}')">${rank}<span>${pay}${item.mixed?' 金币':''}</span><em>${label}</em></div>
       <div class="meta"><div class="title">${item.title}</div><div class="sub">${drama?item.theme:item.author+' ♡ '+(item.like+Number(!!profile().likes['video:'+item.id]))}</div></div></div>`
   }
@@ -4402,17 +4388,6 @@ body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
         video: '收藏的短视频',
         drama: '收藏的短剧'
       }),
-      vip: `<h2>会员中心</h2>
-        <p class="panel-sub">当前：${state.isVip ? '已开通（示意）' : '未开通'}</p>
-        <div class="note" style="margin:0 0 16px">
-          Web 端不能开通或续费会员。完整会员权益、支付与订单请在 51 短视频 App 内完成。
-        </div>
-        <div class="me-pkg">
-          <div class="pkg on"><div class="tag vip">黑金卡</div><div class="price">¥30</div><div class="muted">30 天 · App 内开通</div></div>
-          <div class="pkg"><div class="tag vip">骑士卡</div><div class="price">¥78</div><div class="muted">App 内开通</div></div>
-          <div class="pkg"><div class="tag vip">皇冠卡</div><div class="price">¥258</div><div class="muted">App 内开通</div></div>
-        </div>
-        <button type="button" class="login-btn" id="btnDemoVip" data-open-dl="vip" style="height:42px;width:100%;max-width:320px">下载 APP 开通会员</button>`,
       history: meMediaListHTML('history', {
         h2: '观看历史',
         video: '最近看过的短视频',
@@ -4822,6 +4797,18 @@ body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
     }
   }
 
+  const clipTime=n=>'00:'+String(Math.floor(n/5)).padStart(2,'0');
+  function clipControls(id,pay){
+    if(pay!=='free')return '<button type="button" class="clipBar" data-open-dl="video" aria-label="下载 APP 观看此内容"><span>▶</span><span class="emptyTrack"></span>00:00</button>';
+    const n=progress[state.feedTab+state.route+id]||0;
+    return `<div class="clipBar"><button type="button" aria-label="暂停">Ⅱ</button><input type="range" min="0" max="100" value="${n}" style="--at:${n}%" aria-label="播放进度"><span>${clipTime(n)} / 00:20</span></div>`;
+  }
+  function setClipPosition(el,n){
+    const range=el.querySelector('.clipBar input');
+    progress[state.feedTab+state.route+el.dataset.videoId]=n;
+    range.value=n;range.style.setProperty('--at',n+'%');
+    range.nextElementSibling.textContent=clipTime(n)+' / 00:20';
+  }
   function feedSlideHTML(item) {
     const orient = item.orient === 'landscape' ? 'landscape' : 'portrait';
     const cover = item.cover || 'assets/feed/beauty-portrait-1.jpg';
@@ -4837,9 +4824,10 @@ body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
         ${payLockHTML(pay, 'video', id)}
       </div>
       <div class="info">
-        <div class="author">${badge(item)}${escapeHtml(item.author)}</div><progress max="100" value="0"></progress>
+        <div class="author">${badge(item)}${escapeHtml(item.author)}</div>
         <div class="desc">${item.desc}</div>
       </div>
+      ${clipControls(id,pay)}
       <div class="actions">
         <div class="act" data-act="avatar" data-open-blogger="${encodeURIComponent(item.author)}"><div class="ph ph-avatar">头像</div><span class="follow-lab">${isFollowed(item.author) ? '已关注' : '+关注'}</span></div>
         <div class="act${profile().likes['video:' + id] ? ' on' : ''}" data-act="like" data-item-id="${id}"><span class="ico">${profile().likes['video:' + id] ? '♥' : '♡'}</span><span class="num">${item.like + (profile().likes['video:' + id] ? 1 : 0)}</span></div>
@@ -4878,7 +4866,15 @@ body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
   }
   function feedEvents(){
     const host=$('#feedSwipe');let start;
-    host.ontouchstart=e=>{start=e.changedTouches[0]};
+    document.addEventListener('click',e=>{
+      const btn=e.target.closest('.clipBar button');if(!btn)return;
+      const paused=btn.closest('.feed-slide').toggleAttribute('data-paused');
+      btn.textContent=paused?'▶':'Ⅱ';btn.setAttribute('aria-label',paused?'播放':'暂停');
+    });
+    document.addEventListener('input',e=>{
+      if(e.target.matches('.clipBar input'))setClipPosition(e.target.closest('.feed-slide'),Number(e.target.value))
+    });
+    host.ontouchstart=e=>{start=e.target.closest('.clipBar')?null:e.changedTouches[0]};
     host.ontouchend=e=>{
       if(!start)return;
       let end=e.changedTouches[0],dx=end.clientX-start.clientX;
@@ -4893,9 +4889,9 @@ body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
     };
     setInterval(()=>{
       if(document.hidden||wfBox.open||$('.modal-mask.open,.drawer-mask.open,.blogger-mask.open')||!['feed','video'].includes(state.route))return;
-      let el=getActiveFeedSlide();if(!el||el.dataset.pay!=='free')return;
+      let el=getActiveFeedSlide();if(!el||el.dataset.pay!=='free'||el.hasAttribute('data-paused')||el.querySelector('input:active'))return;
       const key=state.feedTab+state.route+el.dataset.videoId;
-      progress[key]=((progress[key]||0)+1)%101;el.querySelector('progress').value=progress[key]
+      setClipPosition(el,((progress[key]||0)+1)%101)
     },200)
   }
   function applyVideoPayLock() {
@@ -5078,7 +5074,7 @@ body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
   }
 
   const meNames = {
-    following: '关注', fav: '收藏', vip: '会员中心',
+    following: '关注', fav: '收藏',
     history: '观看历史', group: '加入官方群', road: '回家的路'
   };
 
@@ -5139,7 +5135,7 @@ body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
         <div class="dp-title">${d.title}</div>
         <div class="dp-tags">${tagHtml}<span>逆袭</span></div>
         <div class="dp-ep">第${ep}集 ｜ 剧情简介：${blurb}<span class="chev"> ›</span></div>
-        <button type="button" class="dp-more" data-drama-more="${d.id}">▶ 查看更多 · 全${totalEp}集</button>
+        <button type="button" class="dp-more" data-drama-more="${d.id}">▶ 查看更多 · ${episodeLabel(d)}</button>
       </div>
       <div class="dp-acts">
         <div class="act${profile().favs['drama:' + d.id] ? ' on' : ''}" data-act="fav" data-item-id="${d.id}"><span class="ico">${profile().favs['drama:' + d.id] ? '★' : '☆'}</span><span class="num">${fav}</span></div>
@@ -5653,7 +5649,6 @@ body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
   if (sideDl) sideDl.onclick = () => triggerDownload('dock');
   const meLogin = $('#btnMeLogin');
   if (meLogin) meLogin.onclick = () => openLoginModal('auth', { backTo: 'me' });
-  $('#btnMeLogout').onclick=()=>switchUser('');
   const bloggerClose = $('#bloggerClose');
   if (bloggerClose) bloggerClose.onclick = () => closeBloggerDrawer();
   $('#bloggerMask')?.addEventListener('click', (e) => {
@@ -7328,7 +7323,7 @@ module.exports = {
 function qrRequire(k){const m={};qrModules[k](m,qrRequire);return m.exports}const QR=qrRequire('./index');
   function cover(i){return 'assets/feed/'+['beauty-portrait-1','beauty-portrait-2','beauty-portrait-3','fitness-portrait','outdoor-portrait','city-landscape','desk-landscape','food-portrait','cat-portrait'][i%9]+'.jpg'}
   videos.forEach((v,i)=>Object.assign(v,{original:[0,3,6,9].includes(i%10),pay:['free','free','free','coin','free','coin','free','vip','free','vip'][i%10],cover:cover(i),plays:10203+i*148,like:312+i*9,fav:75+i,desc:v.title}));
-  dramas.forEach((d,i)=>{d.total=i===0?24:i===1?8:parseInt(d.tags.split('·')[1]);d.tags=d.theme+' · '+d.total+'集';d.mixed=i===0;d.cover=cover(i+2)});
+  dramas.forEach((d,i)=>{d.total=i===0?24:i===1?8:parseInt(d.tags.split('·')[1]);d.tags=d.theme+' · '+episodeLabel(d);d.mixed=i===0;d.cover=cover(i+2)});
   wishes.forEach((w,i)=>{
     w.idx=Math.floor(i/3);w.author=['小满','可可','阿城','林澈','阿川','柚子','南川','陆陆'][w.idx%8];
     if(w.idx===0){w.title='希望推出一部职场成长题材的AI短剧';w.desc='从新人到团队负责人，人物成长清晰、剧情紧凑。'}

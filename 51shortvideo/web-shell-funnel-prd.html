@@ -279,7 +279,7 @@ body { background: #f6f5f3; color: #1c1c1f; font: 15px/1.7 "PingFang SC", "Noto 
   <h2 id="sec-matrix">三、需求功能矩阵</h2><table><thead><tr><th>功能 ID</th><th>模块</th><th>名称</th><th>描述</th><th>适用端</th></tr></thead>
 <tbody>
   <tr><td><a href="#wf-01">WF-01</a></td><td>全局壳</td><td>全局导航、顶栏与路由返回栈</td><td>五入口、顶栏及多级来源返回</td><td>PC / H5</td></tr>
-  <tr><td><a href="#wf-02">WF-02</a></td><td>账号体系</td><td>游客、注册与账号切换</td><td>游客注册、账号切换、退出与恢复</td><td>PC / H5</td></tr>
+  <tr><td><a href="#wf-02">WF-02</a></td><td>账号体系</td><td>游客、注册与账号切换</td><td>游客注册、账号切换与异常恢复</td><td>PC / H5</td></tr>
   <tr><td><a href="#wf-03">WF-03</a></td><td>短视频</td><td>关注、原创、推荐与二级播放</td><td>三栏、原创标识、推荐排序与来源队列</td><td>PC / H5</td></tr>
   <tr><td><a href="#wf-04">WF-04</a></td><td>短视频</td><td>博主主页与作品归属</td><td>置顶作品、取关确认与计数</td><td>PC / H5</td></tr>
   <tr><td><a href="#wf-05">WF-05</a></td><td>通用互动</td><td>评论与分享弹窗</td><td>分作品及剧集评论、分享与邀请</td><td>PC / H5</td></tr>
@@ -416,8 +416,8 @@ body { background: #f6f5f3; color: #1c1c1f; font: 15px/1.7 "PingFang SC", "Noto 
     <h4>3. 页面交互</h4>
     <ul>
       <li>游客 A 注册当前账号后，编号、关注、点赞、收藏、评论、历史、支持记录和 AI 用量保持原值。</li>
-      <li>登录 B 前提示「当前记录不会转入其他账号」，提供「先注册当前账号」。登录成功后显示 B 的资料和记录，A 的记录仍归 A。</li>
-      <li>主动退出清除个人视图，重开仍可公开浏览。点收藏等个人操作展示登录、注册和客服入口。</li>
+      <li>登录 B 前提示「当前记录不会转入其他账号」，仅游客可选「先注册当前账号」。登录成功后显示 B 的资料和记录，A 的记录仍归 A。</li>
+      <li>PC 和 H5 均不提供主动退出入口。切号取消、关闭或登录失败，仍保留当前账号及记录。刷新或重开沿用当前有效账号。</li>
       <li>用户主动选择「注册新账号」时确认「新账号不会继承原账号记录」，取消留在原页。</li>
     </ul>
     <h4>4. 异常</h4>
@@ -452,7 +452,7 @@ body { background: #f6f5f3; color: #1c1c1f; font: 15px/1.7 "PingFang SC", "Noto 
     <h4>3. 页面交互</h4>
     <ul>
       <li>PC 点击栏名，H5 还可左右滑动切换相邻栏。切栏暂停原视频，返回恢复独立位置及进度。上下滑或鼠标滚轮一次切一条，回滑恢复排好的顺序。</li>
-      <li>免费作品进入当前画面即播。付费内容停在封面，展示「下载 APP 观看此内容」和「下载 APP」，点击执行 WF-14，可继续滑动。</li>
+      <li>短视频底部常驻播放条，H5 位于下载条与底部导航之间，推荐流与单作品页一致。免费作品可播放、暂停、拖动定位并查看当前和总时长。付费封面进度停在 00:00，点击播放条执行 WF-14。免费作品进入当前画面即播。付费内容停在封面，展示「下载 APP 观看此内容」和「下载 APP」，点击执行 WF-14，可继续滑动。</li>
       <li>右侧依次是头像、点赞、评论、收藏、分享。点头像开主页，点头像下「+关注」只执行关注。「已关注」保持当前关系。</li>
       <li>点赞和收藏可再次点击取消，图标和数字同步加减一，收藏列表同步。评论和分享按 WF-05。</li>
       <li>零关注时展示「暂无关注」和双列作品，首行优先不同作者免费作品。封面展示播放量及观看条件，下方展示标题、头像昵称和右侧点赞数。点封面进入当前列表，返回保留位置。</li>
@@ -566,7 +566,7 @@ body { background: #f6f5f3; color: #1c1c1f; font: 15px/1.7 "PingFang SC", "Noto 
           <li>纯网格形态（二次元、擦边短剧、真人短剧）：直接展示网格列表（每页 32 部）与标准翻页器。</li>
         </ul>
       </li>
-      <li>短剧卡片展示 3∶4 封面、剧名、题材。左上标 VIP、金币，免费隐藏。右上独立显示「更新至 X 集」或「全 N 集 · 已完结」，空间不足时错行。</li>
+      <li>短剧卡片展示 3∶4 封面、剧名、题材。左上标 VIP、金币，免费隐藏。所有短剧封面的集数固定在右上角，完结显示「全 N 集」，连载显示「更新至 X 集」。窄卡优先保证集数单行，付费标识靠左下移避让。</li>
       <li>片库筛选二级页 5 维条件及取值（默认全选「全部」+「推荐」，每页 24 部）：</li>
     </ul>
     <table>
@@ -687,7 +687,7 @@ body { background: #f6f5f3; color: #1c1c1f; font: 15px/1.7 "PingFang SC", "Noto 
       <li>点击底部「下一集」：未到末集时切换至 <code>ep + 1</code>，同步高亮对应选集区间与集号按钮，提示「已切换到第 {ep} 集」；已是最后一集时提示「已经是最后一集」。</li>
       <li>点击底部倍速按钮：切换播放倍速，按钮文本更新为「1x / 1.25x / 1.5x / 2x」，提示「倍速 {speed}x」。</li>
       <li>点击底部「全屏」按钮：调用全屏 API 将播放器容器全屏展示；再按 Esc 或退出全屏恢复原布局。</li>
-      <li>点击播放器左下「查看更多 · 全 N 集」：PC 端自动切换并聚焦右侧「视频」Tab 选集区；H5 端平滑滚动至下方选集区。</li>
+      <li>播放器左下「查看更多」后按剧集状态展示「全 N 集」或「更新至 X 集」。点击后，PC 端自动切换并聚焦右侧「视频」Tab 选集区；H5 端平滑滚动至下方选集区。</li>
       <li>点击右侧互动列评论图标：切换至「评论」Tab；点击收藏/点赞实时变更图标与计数并同步「我的收藏 · 短剧」。</li>
       <li>点击「下载 APP」按 WF-14 原地扫码或直接下载。</li>
       <li>播放与暂停可切换，暂停时保持进度。点击进度条定位当前集，倍速改变播放进度。手选和连播使用相同分集条件，末组按实际集数截断。</li>
@@ -955,15 +955,15 @@ body { background: #f6f5f3; color: #1c1c1f; font: 15px/1.7 "PingFang SC", "Noto 
     <ul>
       <li>资料区展示头像、昵称、账号编号和个人邀请码。「复制账号信息」复制编号及邀请码，供客服核验。成功提示「已复制」。</li>
       <li>关注、收藏、历史数字与对应列表一致。关注展示博主和资料入口，收藏、历史均分作品和短剧，支持分页。最近观看置顶。</li>
-      <li>会员卡显示「开通会员请前往 App」和「下载 APP」。会员套餐展示在售档次、价格、周期与权益说明。「下载 APP 开通会员」和会员卡均执行 WF-14。</li>
-      <li>游客显示「登录／注册」，已注册显示「切换账号」与「退出登录」。注册表单含账号、密码、确认密码和用户协议，登录只填账号密码。</li>
+      <li>会员卡显示「开通会员请前往 App」和「下载 APP」。点击卡片任意位置直接执行 WF-14，PC 弹出扫码窗，H5 按设备下载。Web 不展示套餐、价格或权益列表。</li>
+      <li>游客显示「登录／注册」，已注册仅显示「切换账号」。注册表单含账号、密码、确认密码和用户协议，登录只填账号密码。</li>
       <li>普通账号为英文字母开头的 6–20 位字母与数字组合。邮箱格式用户名为 6–64 位，仅作用户名。密码 8–20 位含英文字母和数字，确认密码须相同。</li>
     </ul>
     <h4>3. 页面交互</h4>
     <ul>
       <li>游客打开登录弹窗，提示当前记录不会转入其他账号。点「先注册当前账号」展示原编号与保留记录说明，注册与登录可相互切换。</li>
-      <li>勾选协议后可提交注册。登录成功展示对应资料，切号、退出与独立注册按 WF-02。点遮罩保留表单，取消或关闭保持原账号。</li>
-      <li>点统计数字或菜单进入对应列表，点作品进入相应播放器，返回保留分页。</li>
+      <li>勾选协议后可提交注册。登录成功展示对应资料，切号与独立注册按 WF-02。点遮罩保留表单，取消或关闭保持原账号。</li>
+      <li>关注、收藏、历史仅保留顶部统计栏一组入口，点击数字或名称进入对应列表，点作品进入相应播放器，返回保留分页。</li>
       <li>「加入官方群」按配置打开交流群或官方账号。「回家的路」支持复制主站地址、打开官方账号与备用线路。</li>
     </ul>
     <h4>4. 异常</h4>
@@ -973,7 +973,7 @@ body { background: #f6f5f3; color: #1c1c1f; font: 15px/1.7 "PingFang SC", "Noto 
       <li>空列表提示「暂无内容」或「还没有关注的创作者」。复制失败展示可手动复制的原文。外链未配置提示「入口暂不可用」。</li>
     </ul>
     <h4>5. 数据流转</h4>
-    <p>账号中心返回当前身份和登录限制。个人记录按当前账号读取。会员套餐及外部服务沿用 APP 运营配置。</p>
+    <p>账号中心返回当前身份和登录限制。个人记录按当前账号读取。外部服务沿用 APP 运营配置。</p>
   </section>
 
   <!-- WF-14 -->
@@ -990,7 +990,7 @@ body { background: #f6f5f3; color: #1c1c1f; font: 15px/1.7 "PingFang SC", "Noto 
 </tbody></table>
     <h4>2. 业务规则</h4>
     <ul>
-      <li>主入口包括 PC 左下角下载卡和 H5 底栏上方下载条。内容入口包括短视频和短剧付费提示、会员卡、会员开通按钮、博主悄悄话和 AI 次数用完后「下载 APP 继续聊」。</li>
+      <li>主入口包括 PC 左下角下载卡和 H5 底栏上方下载条。内容入口包括短视频和短剧付费提示、会员卡、博主悄悄话和 AI 次数用完后「下载 APP 继续聊」。</li>
       <li>仅浏览付费作品时显示引导。点击对应入口后执行一次分端动作。将「下载 APP 观看全集」保留在短剧付费集。</li>
       <li>PC 二维码扫码后由手机执行对应下载动作。识别依据为扫码手机的系统。</li>
       <li>安装引导与系统授权由用户确认，系统取消时留在当前状态，由用户决定是否再次下载。</li>
@@ -1119,9 +1119,9 @@ body { background: #f6f5f3; color: #1c1c1f; font: 15px/1.7 "PingFang SC", "Noto 
   <h2 id="sec-accept">五、验收清单</h2><table><thead><tr><th>通过</th><th>功能 ID</th><th>操作场景</th><th>预期结果</th></tr></thead>
 <tbody>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 1"></td><td>WF-02</td><td>01 · 游客收藏、刷新、另开标签页</td><td>编号与收藏一致，可复制编号和邀请码，复制失败可手动选取。</td></tr>
-  <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 2"></td><td>WF-02</td><td>02 · 注册当前游客、切号、退出</td><td>注册保留编号、互动与 AI 用量。切号失败留在 A，成功仅见 B，退出重开只可公开浏览。联调时核对两端登录记录。</td></tr>
+  <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 2"></td><td>WF-02</td><td>02 · 注册当前游客、切号与重开</td><td>注册保留编号、互动与 AI 用量。注册后仅可切号，取消或失败留在 A，成功仅见 B，刷新和重开仍为 B（登录有效时）。联调时核对两端登录记录。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 3"></td><td>WF-13</td><td>03 · 登录及注册校验</td><td>检查普通账号、邮箱、密码、确认密码和协议。重名可转登录，登录受限显示剩余时间。</td></tr>
-  <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 4"></td><td>WF-14</td><td>04 · 逐个点击付费入口</td><td>短视频、剧集、会员、悄悄话和 AI 均保留下载入口。剧集展示「下载 APP 观看全集」。曝光不触发下载。</td></tr>
+  <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 4"></td><td>WF-14</td><td>04 · 逐个点击付费入口</td><td>短视频、剧集、会员、悄悄话和 AI 均保留下载入口。会员卡直达下载，无套餐页。剧集展示「下载 APP 观看全集」。曝光不触发下载。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 5"></td><td>WF-14</td><td>05 · PC 悬浮和点击下载</td><td>左下移入显码，移入弹窗保持，移出收起。点击固定，关闭、遮罩或 Esc 返回原位置，失败可重试。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 6"></td><td>WF-14</td><td>06 · H5 点击或手机扫码</td><td>Android 发起安装包下载，iOS 发起描述文件下载，无中转页。取消不重试，受阻提示对应浏览器。联调分查扫码、下载、安装及渠道。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 7"></td><td>WF-05</td><td>07 · 分享作品和邀请</td><td>海报、链接与扫码定位同一作品及集数。已有邀请人不覆盖，注册不重置补填期限。</td></tr>
@@ -1129,8 +1129,8 @@ body { background: #f6f5f3; color: #1c1c1f; font: 15px/1.7 "PingFang SC", "Noto 
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 9"></td><td>WF-03</td><td>09 · 供给充足时刷前十条</td><td>首条免费原创，前三条免费且换作者，十条含 3–5 条原创、至少 6 条免费，第六条优先片库金币，后接免费。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 10"></td><td>WF-04</td><td>10 · 关注、打开主页、取消关注</td><td>关注栏按发布时间倒序，主页置顶在前。取消取关仍关注，确认后各处同步。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 11"></td><td>WF-03</td><td>11 · 从搜索、收藏、博主进入播放</td><td>上下滑只看来源列表。搜索进博主再看作品，返回恢复搜索词、页码与位置。</td></tr>
-  <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 12"></td><td>WF-13</td><td>12 · 依次观看甲、乙、甲</td><td>历史仅保留甲、乙各一条，甲在前，点击回到对应作品。</td></tr>
-  <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 13"></td><td>WF-06</td><td>13 · 筛选短剧并选集</td><td>免费只含全免剧，混合剧可按两种收费类型找到。更新、完结、集数与各集条件一致。</td></tr>
+  <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 12"></td><td>WF-13</td><td>12 · 依次观看甲、乙、甲</td><td>从唯一的顶部历史入口进入，历史仅保留甲、乙各一条，甲在前，点击回到对应作品。</td></tr>
+  <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 13"></td><td>WF-06</td><td>13 · 筛选短剧并选集</td><td>免费只含全免剧，混合剧可按两种收费类型找到。右上固定显示「全 N 集」或「更新至 X 集」，选集条件一致。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 14"></td><td>WF-07</td><td>14 · 暂停、倍速、连播与手选</td><td>暂停不换集，倍速改变进度，末组按实际集数。付费集手选和连播均停在下载引导。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 15"></td><td>WF-05</td><td>15 · 换视频、换集、发送评论</td><td>视频评论独立。分集评论随集切换，整剧评论保留。成功更新数量，失败保留输入。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 16"></td><td>WF-08</td><td>16 · AI 剩最后一次</td><td>失败不扣次数，成功回复可读完。再发提示明日零点恢复，关闭保留草稿，点下载才触发。</td></tr>
@@ -1141,7 +1141,7 @@ body { background: #f6f5f3; color: #1c1c1f; font: 15px/1.7 "PingFang SC", "Noto 
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 21"></td><td>WF-13</td><td>21 · 官方群与回家的路</td><td>群、官方账号、备用线路分别打开对应目标，主站可复制，未配置提示「入口暂不可用」。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 22"></td><td>WF-02</td><td>22 · 原账号暂不可用</td><td>可看公开内容，互动提示登录或联系客服，另开账号须确认，取消不新建。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 23"></td><td>WF-02、WF-14</td><td>23 · 联调首次失败与新增统计</td><td>临时故障可重试，超限次日再试，受限引导客服。刷新、多开与游客注册不重复计新增，不计安装。</td></tr>
-  <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 24"></td><td>WF-03</td><td>24 · PC 点栏名、H5 左右滑</td><td>离开暂停，回栏恢复原作品和进度。上下滑仅换当前栏作品，已下架跳过。</td></tr>
+  <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 24"></td><td>WF-03</td><td>24 · PC 点栏名、H5 左右滑</td><td>H5 底部播放条可见，免费作品可暂停和拖动。离开暂停，回栏恢复原作品和进度。上下滑仅换当前栏作品，已下架跳过。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 25"></td><td>WF-03</td><td>25 · 零关注、无作品及刷完</td><td>零关注双列，有关注无作品显示空态。末条停留，再上滑仍在关注且标「为你推荐」，下滑返回。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 26"></td><td>WF-03</td><td>26 · 联调跨页、刷新与跨日</td><td>同轮去重，刷新回滑不重复计位。前 50 条争取 20–25 条原创，随后每十条 3–5 条，跨日下一条重新计。</td></tr>
   <tr><td><input class="accept-chk" type="checkbox" aria-label="验收 27"></td><td>WF-03</td><td>27 · 加载失败、空列表、单条</td><td>单源失败先播另一类，均失败保位重试。空列表可刷新，仅一条原地重播。</td></tr>
