@@ -1029,7 +1029,7 @@ body.tone-dark .player-video .feed-tabs {
   color: #fff; border-radius: 999px; padding: 14px 22px; font-weight: 700; cursor: pointer;
   box-shadow: 0 10px 28px rgba(48,48,52,.22);
 }
-#view-wishes:not(.active) .wish-fab { display: none; }
+body:not(:has(#view-wishes.active)) .wish-fab { display: none; }
 .wish-card {
   background: var(--bg2); border: 1px solid var(--line); border-radius: 14px;
   padding: 14px 14px 12px; cursor: pointer; min-width: 0;
@@ -2608,7 +2608,82 @@ body.demo-admin #view-gossip-admin { display: block; }
   font-size: 12px;
 }
 </style>
-</head>
+<style>body.layout-h5{--phone-w:min(402px,100vw);--phone-h:min(874px,100dvh)}
+#lab{z-index:99;right:12px;bottom:12px;max-width:196px;background:#22242e;color:white;padding:9px 12px;cursor:pointer;border-radius:14px}
+#lab select,#lab button{display:block;max-width:100%;margin:8px 0;border:1px solid #ccc;padding:7px;border-radius:7px;color:#242432;background:white}
+#lab p{line-height:1.7;color:#ddd}
+#chatQuota,#chatPageQuota,[hidden]{display:none!important}
+#appToast{z-index:9999;pointer-events:none}
+#wfBox,#hoverQR{border:none;background:#fff;color:#191924;text-align:center;padding:26px;border-radius:22px;box-shadow:0 15px 55px #14162940;width:min(356px,90vw);line-height:1.6}
+#wfBox{margin:auto}#wfBox::backdrop{background:#0e10268c}
+#wfBox h2,#hoverQR h3{margin:0 0 8px;font-size:20px}
+#wfBox .cross{position:absolute;right:10px;top:8px;border:0;background:none;color:#555;font-size:24px}
+#wfBox footer{display:flex;gap:10px}#wfBox footer button,#hoverQR button,.qrMount button{flex:1;border:none;border-radius:12px;padding:12px;background:#eeeef4;margin-top:16px;color:#333}
+#wfBox footer button:last-child{background:#20212c;color:white}
+#wfBox small,#hoverQR small{color:#797c86}#wfBox textarea{width:100%}
+#hoverQR{position:fixed;bottom:80px;left:14px;z-index:200;width:282px}
+.qrMount canvas{width:210px;max-width:100%}.ph-qr canvas{width:100%;height:auto}
+#view-wishes{background:#f4f3f6;min-height:90vh;color:#21212c}
+#view-wishes .wish-banner{display:none}#view-wishes .wrap{padding-bottom:150px}
+#view-wishes .wish-grid{grid-template-columns:repeat(auto-fill,minmax(min(355px,100%),1fr));align-items:start;gap:14px}
+#view-wishes .wfWish{display:flex;flex-direction:row;align-items:center;gap:15px;border:0;border-radius:15px;background:white;padding:16px;min-width:0;box-shadow:0 1px 3px #00000004}
+.wcText{min-width:0;flex:1}.wcText header,.wcText footer{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.wcText header img{width:31px;height:31px;object-fit:cover;border-radius:50%}
+.wcText header span{margin-left:auto;font-size:12px;border-radius:20px;padding:4px 10px;background:#dfedf1}
+.wcText header .ing{color:#66449c;background:#eee6ff}
+.wcText h3,.wcText p{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:7px 0 0;font-size:16px;line-height:1.45}
+.wcText p,.wcText footer{font-weight:400;color:#60616c;font-size:14px}
+.wcText footer{margin-top:12px;min-height:27px}
+.wcText footer span,.wcText footer .wish-boost{margin-left:auto}
+#view-wishes .wcText button{background:#f6f6f8;border:1px solid #d7d7de;border-radius:22px;color:#30313a;padding:6px 13px;font-weight:600}
+.wcMedia{width:28%;aspect-ratio:3/4;border-radius:10px;background:center/cover;display:grid;place-items:center}
+.wcMedia span{padding:9px 12px;font-size:13px;color:white;border-radius:28px;background:#0007}
+.player-video .feed-tabs button{position:relative;white-space:nowrap}
+.player-video .feed-tabs sup{color:#ffd777;position:absolute;right:0;top:0}
+.player-video .feed-tabs button.active:after{content:'';position:absolute;bottom:-2px;left:32%;right:32%;height:3px;background:white;border-radius:3px}
+.own{background:#ffe3a1;color:#583e16;font-size:12px;padding:3px 6px;margin-right:6px;border-radius:5px}
+.author{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.author small{display:block;margin-bottom:8px;color:#ffdfb3}
+.info progress{height:4px;width:100%;accent-color:white}
+.discover{padding:80px 18px 170px;color:white;text-align:center;max-width:660px;margin:auto}
+.discover>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+.discover .card{background:#282830;color:white}.discover .card .sub,.discover .card .title{color:white}
+.card .wfCover{display:flex;justify-content:space-between;align-items:flex-start;background:center/cover;aspect-ratio:3/4;position:relative;gap:4px;flex-wrap:wrap;padding:5px}
+.wfCover em{border-radius:6px;font:11px/1.4 sans-serif;background:#111b;color:white;padding:3px 5px}.wfCover>span{font-size:11px;color:white}
+.dp-progress{cursor:pointer}#agreeLab{font-size:13px}#loginModal .modal{max-height:90dvh;overflow:auto}
+@media(max-width:768px){body.layout-h5 #lab{bottom:auto;top:48px;right:4px;font-size:10px;padding:5px;opacity:.82}body.layout-h5 #lab[open]{opacity:1}body.layout-h5 #demoModeSwitch{display:none}}
+body:not(.layout-h5) .wish-fab{bottom:64px}
+body.layout-h5 .wish-fab{transform:translate(calc(var(--phone-w) / 2 - 130px),calc(var(--phone-h) / 2 - 200px));padding:10px 16px}
+body.layout-h5 .wfWish{gap:12px}
+body.layout-h5 #lab:not([open]){right:4px;top:54px;bottom:auto;max-width:42px}
+body.layout-h5 #lab summary{font-size:0}body.layout-h5 #lab summary::after{content:'演示';font-size:11px}
+body.layout-h5 #lab[open]{top:52px;bottom:auto}
+.feed-slide{content-visibility:auto;contain-intrinsic-height:100vh}
+.player-video .feed-tabs button:not(.active){color:#ddd}
+body.layout-h5 .player-video .info{bottom:90px}
+body.layout-h5 .player-video .actions{bottom:96px}
+body:has(.drawer-mask.open,.modal-mask.open,.blogger-mask.open) #lab{display:none}
+body:not(.layout-h5):has(#view-companion.active) #lab{bottom:90px}
+.player-video .stage:after{content:'';position:absolute;inset:55% 0 0;pointer-events:none;z-index:1;background:linear-gradient(transparent,#0009)}
+.dp-stage .dp-frame{background-size:cover!important;background-position:center!important}
+#dramaSideCover{background:center/cover}
+body.layout-h5 #view-drama-play{padding-bottom:150px}
+#view-wishes .wcText header{white-space:nowrap;overflow:hidden}
+#view-wishes .wcText header span{flex-shrink:0}
+.feed-swipe{scroll-behavior:auto}
+#dramaIntro.unfold{display:block;max-height:none;overflow:visible;white-space:normal}
+#view-drama-play .dp-progress{touch-action:none}
+.player-video .feed-tabs{background:rgba(15,15,22,.64)}
+#view-drama-play .ep-ranges{overflow-x:auto;flex-wrap:wrap}
+#lab[open]{max-height:72vh;overflow:auto}
+@media(min-width:769px){body.layout-h5 #lab:not([open]){max-width:130px}body.layout-h5 #lab:not([open]) summary::after{content:'演示设置'}}
+#feedSwipe .discover{padding-top:calc(var(--top-h) + 70px);min-height:100%;box-sizing:border-box}
+.discover:has(#reloadList){display:grid;place-content:center;gap:18px}
+#reloadList{font:inherit;border:0;border-radius:20px;background:white;color:#222;padding:10px 30px}
+body.layout-h5 .player-video .info .desc{max-height:42px;overflow:hidden}
+#shareModal .poster{overflow:hidden}
+#loginModal .modal-panel,#wishNewModal .modal-panel,.share-panel{max-height:90dvh;overflow:auto}
+.wfCover>span{background:#15152199;border-radius:5px}.wfCover>span:empty{display:none}
+</style></head>
 <body>
 <div class="demo-mode" id="demoModeSwitch" role="tablist" aria-label="演示切换">
   <button type="button" class="on" data-demo-mode="site">用户端</button>
@@ -2654,9 +2729,7 @@ body.demo-admin #view-gossip-admin { display: block; }
 <section class="view" id="view-feed">
   <div class="player-video">
     <div class="feed-tabs">
-      <button type="button" class="active" data-feed-tab="rec">推荐</button>
-      <button type="button" data-feed-tab="follow">关注</button>
-    </div>
+      <button data-feed-tab="follow">关注</button><button data-feed-tab="original">原创<sup>✦</sup></button><button class="active" data-feed-tab="rec">推荐</button></div>
     <div class="feed-swipe" id="feedSwipe" aria-label="短视频上下滑动"></div>
   </div>
 </section>
@@ -2866,7 +2939,7 @@ body.demo-admin #view-gossip-admin { display: block; }
         <div class="chat-list" id="chatSideList"></div>
         <div class="chat-main">
           <div class="chat-head">
-            <div><strong id="chatTitle">角色</strong> <span class="muted" id="chatQuota" style="font-size:12px;margin-left:8px">免费体验中 · 今日剩余 10/10</span></div>
+            <div><strong id="chatTitle">角色</strong> <span class="muted" id="chatQuota" style="font-size:12px;margin-left:8px"></span></div>
             <button type="button" class="chip" data-go="role">角色资料</button>
           </div>
           <div class="chat-msgs" id="chatMsgs">
@@ -2916,7 +2989,7 @@ body.demo-admin #view-gossip-admin { display: block; }
   <div class="wrap">
     <div class="chat-main chat-main-page">
       <div class="chat-head">
-        <div><strong id="chatPageTitle">角色</strong> <span class="muted" id="chatPageQuota" style="font-size:12px;margin-left:8px">免费体验中 · 今日剩余 10/10</span></div>
+        <div><strong id="chatPageTitle">角色</strong> <span class="muted" id="chatPageQuota" style="font-size:12px;margin-left:8px"></span></div>
       </div>
       <div class="chat-msgs" id="chatPageMsgs">
         <div class="bubble ai">你好，我是你的 AI 伴侣。今天想聊点什么？</div>
@@ -2995,23 +3068,7 @@ body.demo-admin #view-gossip-admin { display: block; }
 </section>
 
 <!-- DOWNLOAD · 统一落地页（锁屏/解锁/会员/底栏下载均跳这里，无弹窗） -->
-<section class="view" id="view-download">
-  <div class="wrap download-page">
-    <div>
-      <h1 style="font-size:36px;margin:0 0 12px" id="dlLandingTitle">下载 51 短视频</h1>
-      <p class="muted" style="line-height:1.6" id="dlLandingLead">在 App 内解锁完整内容、开通会员与金币能力。Web 只做浏览与引导下载。</p>
-      <p class="note" id="dlLandingNote" style="margin-top:12px">正在跳转现有下载落地页。PC 与 H5 使用同一地址。</p>
-      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
-        <button type="button" class="login-btn" style="height:44px" id="dlLandingJump">前往下载落地页</button>
-        <button type="button" class="chip" style="padding:12px 18px" data-go="me" data-me="road">回家的路</button>
-      </div>
-    </div>
-    <div style="text-align:center">
-      <div class="ph ph-qr" style="margin:0 auto">现有下载<br/>落地页</div>
-      <p class="muted" style="margin-top:10px;font-size:13px">安装与扫码在落地页完成</p>
-    </div>
-  </div>
-</section>
+<section hidden></section>
 
 <!-- LOGIN 页已废弃：全局统一用 #loginModal -->
 <section class="view" id="view-login" hidden aria-hidden="true"></section>
@@ -3041,7 +3098,7 @@ body.demo-admin #view-gossip-admin { display: block; }
         </span>
         <span class="cta">下载 APP</span>
       </button>
-      <div class="me-quick">
+      <div class="me-quick"><button data-me="vip">会员套餐 ›</button>
         <button type="button" data-me="history"><span class="lab">观看历史</span><span class="hint">最近看过 ›</span></button>
         <button type="button" data-me="following"><span class="lab">我的关注</span><span class="hint">已关注 ›</span></button>
         <button type="button" data-me="fav"><span class="lab">我的收藏</span><span class="hint">已收藏 ›</span></button>
@@ -3050,7 +3107,7 @@ body.demo-admin #view-gossip-admin { display: block; }
         <button type="button" data-me="group"><span><div class="t">加入官方群</div><div class="s">官方群交流、商务咨询</div></span><span class="arrow">›</span></button>
         <button type="button" data-me="road"><span><div class="t">回家的路</div><div class="s">Twitter 等官方入口，与 App 同配置</div></span><span class="arrow">›</span></button>
         <button type="button" id="btnMeLogin"><span><div class="t">切换账号</div><div class="s" id="btnMeLoginSub">登录正式账号，切换到你的资料</div></span><span class="arrow">›</span></button>
-        <button type="button" id="btnMeLogout" class="hidden"><span><div class="t">退出登录</div><div class="s">退出后回到本机游客账号</div></span><span class="arrow">›</span></button>
+        <button type="button" id="btnMeLogout" class="hidden"><span><div class="t">退出登录</div><div class="s">退出后仍可浏览公开内容</div></span><span class="arrow">›</span></button>
       </div>
     </aside>
     <div class="me-panel" id="mePanelWrap">
@@ -3061,16 +3118,6 @@ body.demo-admin #view-gossip-admin { display: block; }
 </section>
 </div>
 
-<div class="modal-mask" id="paywallModal" aria-hidden="true">
-  <div class="paywall-panel" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
-    <button type="button" class="modal-close" id="paywallClose" aria-label="关闭">×</button>
-    <div class="paywall-ico" id="paywallIco" aria-hidden="true">♛</div>
-    <h2 id="paywallTitle">使用金币解锁</h2>
-    <p class="sub" id="paywallSub">确认后将扣除金币，解锁后可继续观看</p>
-    <button type="button" class="paywall-primary coin" id="paywallPrimary">确认扣除金币</button>
-    <button type="button" class="paywall-secondary" id="paywallSecondary">取消</button>
-  </div>
-</div>
 <div class="toast" id="appToast" role="status" aria-live="polite"></div>
 
 <div class="modal-mask" id="loginModal" aria-hidden="true">
@@ -3082,33 +3129,13 @@ body.demo-admin #view-gossip-admin { display: block; }
     <input id="loginModalUser" placeholder="请输入账号" />
     <label>密码</label>
     <input id="loginModalPass" type="password" placeholder="请输入密码" />
-    <label id="loginModalPass2Lab" class="hidden">确认密码</label>
+    <label id="agreeLab" class="hidden"><input type="checkbox" id="agree" style="width:auto;height:auto"> 已阅读并同意用户协议</label><label id="loginModalPass2Lab" class="hidden">确认密码</label>
     <input id="loginModalPass2" class="hidden" type="password" placeholder="请再次输入密码" />
     <p class="muted" style="margin:10px 0 0;font-size:12px"><button type="button" class="chip" id="loginModalSwitch" style="padding:4px 8px">没有账号？去注册</button></p>
     <div class="modal-actions">
       <button type="button" class="cancel" id="loginModalCancel">取消</button>
       <button type="button" class="submit" id="loginModalSubmit">登录</button>
     </div>
-  </div>
-</div>
-
-<div class="modal-mask" id="downloadModal" aria-hidden="true">
-  <div class="dl-modal-panel" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
-    <button type="button" class="modal-close" id="downloadModalClose" aria-label="关闭">×</button>
-    <div class="dl-pop-brand" id="downloadModalTitle"><span class="mark">51</span>51短视频</div>
-    <h2 id="dlTitle">下载 51 短视频 App</h2>
-    <p class="lead" id="dlLead">手机看完整短视频、短剧和吃瓜</p>
-    <div class="dl-qr-block">
-      <div class="dl-pop-qr" aria-hidden="true"></div>
-      <p>使用手机扫码安装</p>
-    </div>
-    <div class="dl-actions-split" aria-hidden="true">或点击下载</div>
-    <div class="dl-actions" id="dlH5Actions">
-      <button type="button" class="primary" id="dlApk">下载 Android APK</button>
-      <button type="button" class="ghost" id="dlIos">iOS 安装说明</button>
-      <button type="button" class="ghost" id="dlPwa">添加到主屏幕</button>
-    </div>
-    <p class="sub" id="dlSub">短视频 · 短剧 · 吃瓜，下载 App 继续看</p>
   </div>
 </div>
 
@@ -3135,14 +3162,14 @@ body.demo-admin #view-gossip-admin { display: block; }
     <h2 id="shareModalTitle">分享</h2>
     <p class="sub">分享视频给好友，一起观看精彩内容</p>
     <div class="share-card">
-      <div class="ph ph-cover poster">色块 · 分享封面</div>
+      <div class="ph ph-cover poster"></div>
       <div class="title" id="shareCardTitle">今日氛围感</div>
       <div class="desc" id="shareCardDesc">今日氛围感 · 街拍随手一帧 #美女 #穿搭</div>
       <div class="foot">
         <div class="brand">
           <div>51短视频</div>
           <div class="code">邀请码：WXLL</div>
-          <div class="muted" style="font-size:11px">注册自动绑定</div>
+          <div class="muted" style="font-size:11px">通过分享链接进入后自动关联邀请人</div>
         </div>
         <div class="qr-wrap">
           <div class="ph ph-qr">二维码</div>
@@ -3311,13 +3338,12 @@ body.demo-admin #view-gossip-admin { display: block; }
   </div>
 </div>
 
-<div class="demo-flag">
-  <div style="margin-bottom:6px;font-weight:600;color:var(--text)">引流版 Demo</div>
-  <label><input type="checkbox" id="toggleLogin" /> 模拟正式账号</label>
-  <button type="button" class="layout-btn" id="btnLayout">当前 PC · 切到 H5</button>
-  <div style="margin-top:6px">静态壳 · 无真接口</div>
-</div>
-
+<details class="demo-flag" id="lab"><summary>演示设置</summary>
+<button id="btnLayout"></button>
+<label>模拟设备 <select id="device"><option>自动</option><option>Android</option><option>iOS</option><option>其他</option></select></label>
+<select id="casePick"><option value="">选择评审场景</option><option value="guest">游客 A</option><option value="B">已有账号 B</option><option value="lost">账号暂不可用</option><option value="last">AI 剩最后一次</option><option value="offline">下次发送失败</option><option value="blocked">下载受阻</option><option value="fail">推荐加载失败</option><option value="zero">暂无视频</option><option value="one">仅一条</option><option value="normal">恢复推荐</option><option value="serviceOff">下次官方入口未配置</option><option value="reset">重置演示数据</option></select>
+<p>演示账号 Demo2026<br>密码 Demo1234<br>仅用虚构资料进行体验</p></details>
+<dialog id="wfBox"></dialog><div id="hoverQR" hidden></div>
 <div class="dl-fade" aria-hidden="true"></div>
 <button type="button" class="dl-dock" id="btnDockDownload">
   <img src="assets/logo-mark.png" alt="" width="28" height="28" />
@@ -3529,7 +3555,7 @@ body.demo-admin #view-gossip-admin { display: block; }
     { id: 'g3', published: true, title: 'AI 漫剧这一季的画风，粉丝分成两派', cover: 'assets/feed/beauty-portrait-3.jpg', tags: ['AI漫剧', '今日吃瓜'], author: '瓜农', views: 986, body: ['新一季 AI 漫剧上线后，封面点击很高，差评也集中在角色辨识度。', '频道页把「漫剧精选」和「恐怖怪谈」拆开了，方便只看其中一种的人。', '画风投票和作者说，App 里会继续更。'] },
     { id: 'g4', published: true, title: '心愿墙里票数最高的题，终于排进制作', cover: 'assets/feed/outdoor-portrait.jpg', tags: ['心愿墙', '制作中'], author: '站内编辑', views: 1520, body: ['「想看一部职场成长短剧」在许愿中挂了很久，这周状态改成制作中。', '提交人写的是通勤能看完、少注水。制作备注只写了题材方向，没有档期。', '进度仍以心愿墙展示为准。'] },
     { id: 'g5', published: true, title: '今日上新：古风探案加更两集', cover: 'assets/feed/city-landscape.jpg', tags: ['今日吃瓜', '古风'], author: '瓜姐', views: 640, body: ['古风探案今天加更两集，标签仍是连载中。', '免费集还在每组前段，后面的 VIP 和金币集角标保持原样。', '更新提醒以 App 推送为准，Web 只做展示。'] },
-    { id: 'g6', published: true, title: '新角色「晚星」进了发现页', cover: 'assets/feed/cat-portrait.jpg', tags: ['AI伴侣', '上新'], author: '站内编辑', views: 412, body: ['AI 伴侣发现页今天多了一张晚星。Slogan 写的是神秘、低语、适合谈心。', '游客账号可直接开始聊天。PC 在「我的女友」里开对话，H5 进入单独的聊天页。', '陪聊额度示意仍是今日剩余次数，正式环境以当前账号为准。'] },
+    { id: 'g6', published: true, title: '新角色「晚星」进了发现页', cover: 'assets/feed/cat-portrait.jpg', tags: ['AI伴侣', '上新'], author: '站内编辑', views: 412, body: ['AI 伴侣发现页今天多了一张晚星。Slogan 写的是神秘、低语、适合谈心。', '游客账号可直接开始聊天。PC 在「我的女友」里开对话，H5 进入单独的聊天页。', '最后一次回复可完整阅读，继续发送时可查看下载提示。'] },
     { id: 'g7', published: true, title: '真人短剧频道换了一组封面', cover: 'assets/feed/desk-landscape.jpg', tags: ['真人短剧', '封面'], author: '片场通', views: 288, body: ['真人短剧频道今天换封面，剧名和集数没有变。', '点进播放页仍是左播放、右详情；H5 布局下改成播放器、简介、选集、推荐上下排。', '封面只是 Demo 色块，正式环境会换成剧照。'] },
     { id: 'g8', published: true, title: '搜索页把短剧和博主拆开了', cover: 'assets/feed/fitness-portrait.jpg', tags: ['产品动态'], author: '站内编辑', views: 156, body: ['顶栏搜索进结果页后，三个 Tab 分开计数。', '视频和短剧点进去走各自的播放壳，返回回到这次搜索。', '博主行可进入主页，并在主页取消关注。'] }
   ];
@@ -3582,9 +3608,6 @@ body.demo-admin #view-gossip-admin { display: block; }
     dramaSecIdx: {},
     pages: {},
     isVip: false,
-    coinBalance: 1280,
-    unlocked: { video: {}, drama: {}, ep: {} },
-    paywall: { pay: 'vip', scope: 'video', id: '', ep: 0, price: 30 },
     searchQ: '',
     wishQ: '',
     roleCat: 'all',
@@ -3597,10 +3620,69 @@ body.demo-admin #view-gossip-admin { display: block; }
   function emptyProfile() {
     return { likes: {}, favs: {}, follows: {}, history: [], wishBoosts: {}, chatUsed: 0 };
   }
-  const guestProfile = emptyProfile();
-  const officialProfile = emptyProfile();
-  function profile() {
-    return state.loggedIn ? officialProfile : guestProfile;
+  const storeKey='51funnel.review.28';
+  function read(){try{return JSON.parse(localStorage.getItem(storeKey))}catch{return null}}
+  const fresh=()=>({who:'83921',names:{1024:'Demo2026'},profiles:{},notes:{},custom:[],views:{}});
+  let db=read()||fresh(), trail=[], temporary=emptyProfile(), feedCase='',blocked=false,failSend=false;
+  function profile(){return db.who?(db.profiles[db.who]??=emptyProfile()):temporary}
+  function currentName(){return db.names[db.who]||(db.who?'游客 '+db.who:'公开浏览')}
+  function persist(){try{
+    db.custom=wishes.filter(w=>w.custom);db.support=Object.fromEntries(wishes.map(w=>[w.id,w.support]));db.views=Object.fromEntries(gossipArticles.map(a=>[a.id,a.views]));
+    localStorage.setItem(storeKey,JSON.stringify(db))
+  }catch{}}
+  function switchUser(id,message){
+    if(id!==db.who){Object.keys(pos).forEach(k=>delete pos[k]);Object.keys(progress).forEach(k=>delete progress[k]);state.pages={};state.videoQueue=[]} db.who=id; state.loggedIn=!!db.names[id];trail=[];state.meDetail=false;state.me='history';state.feedTab='rec';
+    $('#chatInput').value=$('#chatPageInput').value='';closeLoginModal();paintChat();persist();setAuthUI();show('me',{list:true});showToast(message|| (id?'已切换到 '+currentName():'已退出，可继续浏览公开内容'));
+  }
+  function setAuthUI(){
+    state.loggedIn=!!db.names[db.who];
+    $('#meName').textContent=currentName();$('#meAv').textContent=$('#topAv').textContent=currentName()[0];
+    $('#meUid').innerHTML=db.who?'编号 '+db.who+' · 邀请码 W'+db.who+' <button class="chip" id="copyMe">复制账号信息</button>':'';
+    if(db.who)$('#copyMe').onclick=()=>copyText('账号编号 '+db.who+' · 个人邀请码 W'+db.who);
+    $('#meBio').textContent=state.loggedIn?'同一账号可在 Web 与 APP 登录':db.who?'可直接互动。注册当前账号后，在 APP 登录即可继续使用。':'登录后查看自己的关注、收藏和历史';
+    $('#btnMeLogin .t').textContent=state.loggedIn?'切换账号':'登录／注册';
+    $('#btnMeLoginSub').textContent=state.loggedIn?'登录其他账号':db.who?'注册保留当前记录，或登录已有账号':'使用已有账号或注册新账号';
+    $('#btnMeLogout').classList.toggle('hidden',!state.loggedIn);
+  }
+  function loginMode(reg){
+    state.loginMode=reg?'register':'login';
+    let lab=reg?(db.who?'注册当前账号':'注册新账号'):'登录已有账号';
+    $('#loginModalTitle').textContent=$('#loginModalSubmit').textContent=lab;
+    $('#loginModalSub').textContent=(reg?(db.who?'沿用编号 '+db.who+'，保留当前关注、收藏和历史。':'新账号不会继承原账号记录。'):(db.who?'登录后切换账号，当前记录不会转入其他账号。':'原账号无法使用？请联系官方客服。'))+' 仅用虚构账号。刷新后演示密码统一为 Demo1234。';
+    $('#loginModalSwitch').textContent=reg?'登录已有账号':db.who?'先注册当前账号':'注册新账号';
+    $('#loginModalSwitch').hidden=state.loggedIn;
+    for(const k of ['Pass2Lab','Pass2'])$('#loginModal'+k).classList.toggle('hidden',!reg);
+    $('#agreeLab').classList.toggle('hidden',!reg);
+    $('#loginModalUser').placeholder=reg?'6–20 位，字母开头，含数字':'演示账号 Demo2026';
+    $('#loginModalPass').placeholder=reg?'8–20 位，包含字母和数字':'演示密码 Demo1234';
+    $('#loginModalPass').value=$('#loginModalPass2').value='';$('#agree').checked=false;
+    $('#helpMe').hidden=!!db.who;
+  }
+  function openLoginModal(){
+    loginMode(false);$('#loginModalUser').value='';$('#loginModal').classList.add('open');$('#loginModal').setAttribute('aria-hidden','false');$('#loginModalUser').focus();
+  }
+  function closeLoginModal(){$('#loginModal').classList.remove('open');$('#loginModal').setAttribute('aria-hidden','true');$('#loginModalPass').value=$('#loginModalPass2').value=''}
+  let failures=Object.create(null),passwords={1024:'Demo1234'};
+  function submitLoginModal(){
+    const user=$('#loginModalUser').value.trim(),pass=$('#loginModalPass').value;
+    let id=Object.keys(db.names).find(k=>db.names[k]===user);
+    if(!user||!pass){$(user?'#loginModalPass':'#loginModalUser').focus();return showToast('请输入账号和密码')}
+    if(state.loginMode==='register'){
+      if(!/^(?=.*\d)[a-zA-Z][a-zA-Z0-9]{5,19}$/.test(user)&&!(user.length>=6&&user.length<=64&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(user)))return showToast('账号需 6–20 位，字母开头，包含数字');
+      if(id){$('#loginModalUser').focus();return showToast('该账号已注册，请更换或登录')}
+      if(!/^(?=.*[a-zA-Z])(?=.*\d).{8,20}$/.test(pass))return showToast('密码需 8–20 位，包含字母和数字');
+      if(pass!==$('#loginModalPass2').value){$('#loginModalPass2').focus();return showToast('两次密码不一致')}
+      if(!$('#agree').checked)return showToast('请先阅读并同意用户协议');
+      if(!db.who&&!confirm('新账号不会继承原账号记录，确认新建？'))return;
+      id=db.who||String(Date.now()).slice(-8);db.names[id]=user;passwords[id]=pass;return switchUser(id,'注册成功，已保留当前账号资料')
+    }
+    const f=failures[user]??={n:0,until:0};
+    if(f.until>Date.now())return showToast('登录受限，剩余 '+Math.ceil((f.until-Date.now())/1000)+' 秒');
+    if(!id||pass!==(passwords[id]||'Demo1234')){
+      if(++f.n>=5){f.n=0;f.until=Date.now()+900000;return showToast('登录受限，剩余 900 秒')}
+      return showToast('账号或密码不正确')
+    }
+    delete failures[user];switchUser(id)
   }
   function authorKey(name) {
     return String(name || '').replace(/^@/, '');
@@ -3623,14 +3705,12 @@ body.demo-admin #view-gossip-admin { display: block; }
     list.unshift(item);
   }
   function chatLeft() {
+    const day=new Date(Date.now()+28800000).toISOString().slice(0,10);if(profile().day!==day){profile().day=day;profile().chatUsed=0;}
     return Math.max(0, 10 - (profile().chatUsed || 0));
   }
-  function syncChatQuota() {
-    const text = `免费体验中 · 今日剩余 ${chatLeft()}/10`;
-    if ($('#chatQuota')) $('#chatQuota').textContent = text;
-    if ($('#chatPageQuota')) $('#chatPageQuota').textContent = text;
-  }
+  function syncChatQuota(){chatLeft()}
   function syncMeStats() {
+    persist();
     const p = profile();
     if ($('#meStatFollow')) $('#meStatFollow').textContent = String(Object.keys(p.follows).length);
     if ($('#meStatFav')) $('#meStatFav').textContent = String(Object.keys(p.favs).length);
@@ -3666,88 +3746,17 @@ body.demo-admin #view-gossip-admin { display: block; }
       </div>`;
   }
 
-  function markUnlocked(p) {
-    if (!p) return;
-    if (p.scope === 'video') state.unlocked.video[p.id] = true;
-    else if (p.scope === 'drama') state.unlocked.drama[p.id] = true;
-    else if (p.scope === 'ep') state.unlocked.ep[`${p.id}:${p.ep}`] = true;
-  }
-
-  function openCoinConfirm(p) {
-    state.paywall = p;
-    const isDrama = p.scope === 'drama' || p.scope === 'ep';
-    const ico = $('#paywallIco');
-    const primary = $('#paywallPrimary');
-    if (ico) { ico.classList.add('coin'); ico.textContent = '币'; }
-    if (primary) {
-      primary.classList.add('coin');
-      primary.textContent = `确认扣除 ${p.price} 金币`;
-    }
-    $('#paywallTitle').textContent = isDrama ? '使用金币解锁本集' : '使用金币解锁本视频';
-    $('#paywallSub').textContent = `需要 ${p.price} 金币，当前余额 ${state.coinBalance}。确认后立即扣除并解锁。`;
-    const m = $('#paywallModal');
-    m.classList.add('open');
-    m.setAttribute('aria-hidden', 'false');
-  }
-
-  function finishUnlock(p, toast) {
-    markUnlocked(p);
-    if (p.selectEp) state.dramaEp = p.ep;
-    const sub = $('#meWalletSub');
-    if (sub) sub.textContent = `余额 ${state.coinBalance}`;
-    showToast(toast);
-    refreshPayLocks();
-  }
-
-  function requestUnlock({ pay, scope, id, ep, price, selectEp }) {
-    const item = {
-      pay: pay === 'coin' ? 'coin' : 'vip',
-      scope: scope || 'video',
-      id: id || '',
-      ep: ep || 0,
-      price: price || 30,
-      selectEp: !!selectEp
-    };
-    if (isContentUnlocked(item.pay)) return;
-    openDownloadLanding('lock-need');
-  }
-
-  function closePaywall() {
-    const m = $('#paywallModal');
-    if (!m) return;
-    m.classList.remove('open');
-    m.setAttribute('aria-hidden', 'true');
-  }
-
-  function refreshPayLocks() {
-    if (state.route === 'feed') applyFeedContent();
-    if (state.route === 'video') applyVideoPayLock();
-    if (state.route === 'drama-play') renderDramaPlay();
-  }
-
-  function confirmPaywall() {
-    const p = state.paywall;
-    if (!p || p.pay !== 'coin' || !state.loggedIn || state.coinBalance < p.price) {
-      closePaywall();
-      openDownloadLanding('lock-need');
-      return;
-    }
-    state.coinBalance -= p.price;
-    closePaywall();
-    finishUnlock(p, `已用 ${p.price} 金币解锁`);
-  }
 
   function coverCard(item, kind) {
     const pay = item.pay === 'vip' ? '<span class="tag vip">VIP</span>' : item.pay === 'coin' ? '<span class="tag coin">金币</span>' : '';
     const rank = item.rank ? `<span class="rank-badge">${item.rank}</span>` : '';
     const sub = item.tags || item.author || '';
     const go = kind === 'drama' ? `data-open-drama="${item.id}"` : `data-open-video="${item.id}"`;
-    return `<div class="card" ${go}>
-      <div class="card-cover"><div class="ph ph-cover">色块 · ${kind === 'drama' ? '剧封面' : '视频封面'}<br/>${item.title}</div>${rank}</div>
-      <div class="meta"><div class="title">${item.title}</div><div class="sub">${pay}${sub}</div></div>
-    </div>`;
+    const drama=kind==='drama';
+    const label=drama?(item.update==='已完结'?'全 '+item.total+' 集 · 已完结':'更新至 '+item.total+' 集'):'▶ '+item.plays;
+    return `<div class="card" ${go}><div class="card-cover wfCover" style="background-image:url('${item.cover}')">${rank}<span>${pay}${item.mixed?' 金币':''}</span><em>${label}</em></div>
+      <div class="meta"><div class="title">${item.title}</div><div class="sub">${drama?item.theme:item.author+' ♡ '+(item.like+Number(!!profile().likes['video:'+item.id]))}</div></div></div>`
   }
-
   function pagerHTML(key, total) {
     const size = pageSizeFor(key);
     const pages = Math.max(1, Math.ceil(total / size));
@@ -3801,25 +3810,13 @@ body.demo-admin #view-gossip-admin { display: block; }
     renderGossip();
     renderSearchLists();
     fillDramaSideEpisodes(1);
-    $('#dramaRec').innerHTML = dramas.slice(0, 9).map(d => `
-      <div class="card" data-open-drama="${d.id}">
-        <div class="ph ph-cover">色块 · 封面</div>
-        <div class="title">${d.title}</div>
-        <div class="sub">${d.tags || '都市 · 40集'}</div>
-      </div>`).join('');
+    $('#dramaRec').innerHTML=dramas.slice(0,9).map(d=>coverCard(d,'drama')).join('');
   }
-
-  function epPayKind(n) {
-    const mod = ((n - 1) % 15);
-    if (mod < 5) return 'free';
-    if (mod < 10) return 'vip';
-    return 'coin';
-  }
-
+  function epPayKind(n){let d=dramas.find(x=>x.id===state.dramaId);return n<=3?'free':d.mixed&&n>6?'coin':d.pay}
   function fillDramaSideEpisodes(start) {
     const from = Math.max(1, start || 1);
     const dramaId = state.dramaId || 'd1';
-    $('#epGrid').innerHTML = Array.from({ length: 15 }, (_, i) => {
+    $('#epGrid').innerHTML = Array.from({ length: Math.min(15,DRAMA_TOTAL_EP-from+1) }, (_, i) => {
       const n = from + i;
       const pay = epPayKind(n);
       const unlocked = isContentUnlocked(pay, 'ep', dramaId, n);
@@ -3855,7 +3852,7 @@ body.demo-admin #view-gossip-admin { display: block; }
       if (f.kind && f.kind !== '全部' && d.kind !== f.kind) return false;
       if (f.theme && f.theme !== '全部' && d.theme !== f.theme) return false;
       if (f.update && f.update !== '全部' && d.update !== f.update) return false;
-      if (f.pay && f.pay !== '全部' && d.pay !== payMap[f.pay]) return false;
+      if (f.pay && f.pay !== '全部' && d.pay !== payMap[f.pay] && !(d.mixed&&f.pay==='金币')) return false;
       return true;
     });
     if (f.sort === '热播') list = list.slice().sort((a, b) => (b.heat || 0) - (a.heat || 0));
@@ -3893,48 +3890,30 @@ body.demo-admin #view-gossip-admin { display: block; }
       </div>`).join('') || '<div class="note" style="margin:12px">暂无会话 · 去发现挑一个角色聊聊</div>';
   }
 
-  function wishPlayRowHTML(w) {
-    if (w.status !== 'done' || !w.play) return '';
-    const title = String(w.play.title || '').replace(/[<>&"]/g, s => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[s]));
-    return `<div class="wish-play-row"><button type="button" class="wish-play" data-play-id="${w.play.id}" title="${title}"><svg class="wish-play-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2"/><path d="M15.5 10.2 21 7.2v9.6l-5.5-3"/></svg><span class="wish-play-title">${title}</span></button></div>`;
+  function renderWishes(){
+    const tab=state.wishTab;
+    $$('[data-wish-tab]').forEach(b=>b.classList.toggle('active',b.dataset.wishTab===tab));
+    let list=wishes.filter(w=>w.status===tab&&[w.title,w.desc,w.cat].join(' ').includes(state.wishQ.trim()));
+    $('#wishGrid').innerHTML=pageSlice(list,'wishes').map(w=>{
+      const done=tab==='done',ing=tab==='ing',voted=profile().wishBoosts[w.id];
+      return `<article class="wish-card wfWish" data-wish-id="${w.id}" role="button" tabindex="0">
+        <div class="wcText"><header><img alt="" src="${cover(w.idx||0)}">${escapeHtml(w.author)}
+        ${done?'':'<span class="'+tab+'">'+wishStatusLab[tab]+'</span>'}</header>
+        <h3 title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</h3><p>${escapeHtml(w.desc)}</p><footer>♡ ${w.support} 人支持
+        ${ing?'<button class="wish-boost" data-wish-boost="'+w.id+'">'+(voted?'已支持':'♥ 顶')+'</button>':done?'':'<span>查看进度 〉</span>'}</footer></div>
+        ${done?'<div class="wcMedia" style="background-image:url('+cover(w.idx+1)+')"><span>'+(w.play?'▶':'作品暂不可看')+'</span></div>':''}</article>`
+    }).join('')||'<div class="note">该状态下暂无心愿</div>';
+    setPagerHost('pager-wishes','wishes',list.length)
   }
-
-  function renderWishes() {
-    const tab = state.wishTab || 'done';
-    $$('[data-wish-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-wish-tab') === tab));
-    const q = (state.wishQ || '').trim();
-    const list = wishes.filter(w => {
-      if (w.status !== tab) return false;
-      if (!q) return true;
-      return [w.title, w.desc, w.cat].join(' ').indexOf(q) >= 0;
-    });
-    $('#wishGrid').innerHTML = pageSlice(list, 'wishes').map(w => `
-      <div class="wish-card" data-wish-id="${w.id}" role="button" tabindex="0">
-        <div class="wish-post-head">
-          <div class="ph ph-avatar">${(w.author || '愿').slice(0, 1)}</div>
-          <div class="wish-post-user">
-            <div class="wish-post-name">${w.author}</div>
-            <div class="wish-post-time">${w.time} · 发布心愿</div>
-          </div>
-          <span class="wish-post-st">${wishStatusLab[w.status]}</span>
-        </div>
-        <div class="wish-title">${w.title}</div>
-        <div class="wish-desc">${w.desc}</div>
-        ${wishPlayRowHTML(w)}
-        <div class="wish-post-foot">
-          <div class="wish-post-tags"><span class="tag-pill">${w.cat}</span></div>
-          <div class="wish-post-actions">
-            <span class="wish-post-support" title="${w.support} 人支持">${w.support}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6"/><path d="M7 11l5-5 5 5"/></svg></span>
-            <button type="button" class="chip wish-boost" data-wish-boost="${w.id}">顶</button>
-          </div>
-        </div>
-      </div>`).join('') || '<div class="note">该状态下暂无心愿</div>';
-    setPagerHost('pager-wishes', 'wishes', list.length);
-  }
-
   function openWishDetail(id) {
     const w = wishes.find(x => x.id === id);
     if (!w) return;
+    if(w.status==='done'){
+      if(!w.play)return showToast('作品暂不可看');
+      if(w.play.kind==='drama')openDrama(w.play.id,'wishes');else openVideo(w.play.id,'wishes');return;
+    }
+    $('#wishDetailBoost').hidden=w.status!=='ing';
+    $('#wishDetailBoost').textContent=profile().wishBoosts[id]?'已支持':'顶一下';
     state.wishDetailId = id;
     $('#wishDetailTitle').textContent = w.title;
     $('#wishDetailMeta').textContent =
@@ -3984,17 +3963,18 @@ body.demo-admin #view-gossip-admin { display: block; }
     }
     const catBtn = $('#wishNewCats .chip.active');
     wishes.unshift({
-      id: 'w' + Date.now(),
+      id: 'w' + Date.now(),custom:true,
       status: 'ing',
       support: 1,
       title,
       desc,
-      author: state.loggedIn ? '开心柑橘' : '游客 83921',
+      author: currentName(),
       time: '刚刚',
       cat: (catBtn && catBtn.textContent.trim()) || '短视频',
       play: null
     });
-    closeWishNew();
+    profile().wishBoosts[wishes[0].id]=true;persist();
+    state.wishQ=$('#wishSearch').value='';closeWishNew();
     state.wishTab = 'ing';
     state.pages.wishes = 1;
     renderWishes();
@@ -4004,22 +3984,23 @@ body.demo-admin #view-gossip-admin { display: block; }
   function boostWish(id) {
     const w = wishes.find(x => x.id === id);
     if (!w) return;
-    if (profile().wishBoosts[id]) {
+    if (w.status!=='ing')return;if (profile().wishBoosts[id]) {
       showToast('已经顶过了');
       return;
     }
     profile().wishBoosts[id] = true;
-    w.support += 1;
+    w.support += 1;persist();
+    if($('#wishDetailModal').classList.contains('open'))openWishDetail(id);
     renderWishes();
     showToast('已顶');
   }
 
   function searchHits() {
     const q = (state.searchQ || '').trim();
-    const videoHits = !q || q === '关键词' ? videos.slice() : videos.filter(v => `${v.title} ${v.author}`.indexOf(q) >= 0);
-    const dramaHits = !q || q === '关键词' ? dramas.slice() : dramas.filter(d => `${d.title} ${d.tags} ${d.theme}`.indexOf(q) >= 0);
+    const videoHits = !q ? videos.slice() : videos.filter(v => `${v.title} ${v.author}`.indexOf(q) >= 0);
+    const dramaHits = !q ? dramas.slice() : dramas.filter(d => `${d.title} ${d.tags} ${d.theme}`.indexOf(q) >= 0);
     const authors = [...new Map(videos.map(v => [v.author, v])).values()];
-    const userHits = !q || q === '关键词' ? authors : authors.filter(v => String(v.author).indexOf(q) >= 0);
+    const userHits = !q ? authors : authors.filter(v => String(v.author).indexOf(q) >= 0);
     return { videoHits, dramaHits, userHits };
   }
 
@@ -4034,7 +4015,7 @@ body.demo-admin #view-gossip-admin { display: block; }
     $('#searchUser').innerHTML = pageSlice(userHits, 'searchUser').map(v => `
       <div class="msg-item" data-open-blogger="${encodeURIComponent(v.author)}">
         <div class="ph ph-avatar">博</div>
-        <div><div style="font-weight:600">${v.author}</div><div class="muted" style="font-size:13px">作品 ${8 + (v.id.length % 20)} · 粉丝 ${(1.2 + (parseInt(v.id.slice(1), 10) % 40) / 10).toFixed(1)} 万</div></div>
+        <div><div style="font-weight:600">${v.author}</div><div class="muted" style="font-size:13px">作品 ${bloggerWorksFor(v.author).length} · 粉丝 ${1200+Number(isFollowed(v.author))}</div></div>
         <button type="button" class="chip" data-search-follow="${encodeURIComponent(v.author)}">${isFollowed(v.author) ? '已关注' : '关注 +'}</button>
       </div>`).join('') || '<div class="note">没有找到相关内容</div>';
     setPagerHost('pager-searchUser', 'searchUser', userHits.length);
@@ -4122,7 +4103,7 @@ body.demo-admin #view-gossip-admin { display: block; }
   function sortedGossip(tab) {
     const list = publishedGossip().slice();
     if (tab === 'new') list.sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
-    else list.sort((a, b) => (b.views || 0) - (a.views || 0));
+    else list.sort((a,b)=>b.views-a.views||b.publishedAt-a.publishedAt);
     return list;
   }
 
@@ -4158,7 +4139,7 @@ body.demo-admin #view-gossip-admin { display: block; }
   }
 
   function renderArticle(opts = {}) {
-    const a = publishedGossip().find(x => x.id === state.articleId) || publishedGossip()[0];
+    const a = publishedGossip().find(x => x.id === state.articleId);
     if (!a) {
       $('#articleTitle').textContent = '文章已下架';
       $('#articleMeta').textContent = '';
@@ -4168,7 +4149,7 @@ body.demo-admin #view-gossip-admin { display: block; }
       return;
     }
     if (opts.countView) {
-      a.views = (a.views || 0) + 1;
+      a.views = (a.views || 0) + 1;persist();
     }
     $('#articleTitle').textContent = a.title;
     $('#articleMeta').textContent = `${a.author || ''} · ${a.date || ''}`;
@@ -4196,7 +4177,7 @@ body.demo-admin #view-gossip-admin { display: block; }
         siteLayoutBeforeAdmin = false;
         applyLayout(true);
       }
-      if (state.route === 'gossip-article') renderArticle();
+      db.articles=gossipArticles;persist();if (state.route === 'gossip-article') renderArticle();
       if (state.route === 'gossip') renderGossip();
     }
   }
@@ -4304,7 +4285,7 @@ body.demo-admin #view-gossip-admin { display: block; }
     closeGossipAdminEditor();
     renderGossipAdmin();
     renderGossip();
-    if (state.route === 'gossip-article') renderArticle();
+    db.articles=gossipArticles;persist();if (state.route === 'gossip-article') renderArticle();
     showToast('文章已保存');
   }
 
@@ -4314,7 +4295,7 @@ body.demo-admin #view-gossip-admin { display: block; }
     article.published = article.published === false;
     renderGossipAdmin();
     renderGossip();
-    if (state.route === 'gossip-article') renderArticle();
+    db.articles=gossipArticles;persist();if (state.route === 'gossip-article') renderArticle();
     showToast(article.published ? '文章已上架' : '文章已下架');
   }
 
@@ -4343,7 +4324,7 @@ body.demo-admin #view-gossip-admin { display: block; }
     closeGossipAdminDelete();
     renderGossipAdmin();
     renderGossip();
-    if (state.route === 'gossip-article') renderArticle();
+    db.articles=gossipArticles;persist();if (state.route === 'gossip-article') renderArticle();
     showToast('文章已删除');
   }
 
@@ -4424,14 +4405,14 @@ body.demo-admin #view-gossip-admin { display: block; }
       vip: `<h2>会员中心</h2>
         <p class="panel-sub">当前：${state.isVip ? '已开通（示意）' : '未开通'}</p>
         <div class="note" style="margin:0 0 16px">
-          Web 端不能开通或续费会员。完整会员权益、支付与订单请在 51 短视频 App 内完成。点击下方按钮将前往下载落地页。
+          Web 端不能开通或续费会员。完整会员权益、支付与订单请在 51 短视频 App 内完成。
         </div>
         <div class="me-pkg">
           <div class="pkg on"><div class="tag vip">黑金卡</div><div class="price">¥30</div><div class="muted">30 天 · App 内开通</div></div>
           <div class="pkg"><div class="tag vip">骑士卡</div><div class="price">¥78</div><div class="muted">App 内开通</div></div>
           <div class="pkg"><div class="tag vip">皇冠卡</div><div class="price">¥258</div><div class="muted">App 内开通</div></div>
         </div>
-        <button type="button" class="login-btn" id="btnDemoVip" style="height:42px;width:100%;max-width:320px">前往下载落地页开通会员</button>`,
+        <button type="button" class="login-btn" id="btnDemoVip" data-open-dl="vip" style="height:42px;width:100%;max-width:320px">下载 APP 开通会员</button>`,
       history: meMediaListHTML('history', {
         h2: '观看历史',
         video: '最近看过的短视频',
@@ -4448,38 +4429,10 @@ body.demo-admin #view-gossip-admin { display: block; }
     return map[key] || map.history;
   }
 
-  function setAuthUI() {
-    const official = state.loggedIn;
-    const topAv = $('#topAv');
-    if (topAv) topAv.textContent = official ? '柑' : '游';
-    $('#toggleLogin').checked = official;
-    const vipTag = $('#meVipTag');
-    if (vipTag) vipTag.classList.add('hidden');
-    const vipSub = $('#meVipSub');
-    if (vipSub) vipSub.textContent = '开通会员请前往 App';
-    const meAv = $('#meAv');
-    const meName = $('#meName');
-    const meUid = $('#meUid');
-    const meBio = $('#meBio');
-    if (meAv) meAv.textContent = official ? '柑' : '游';
-    if (meName) meName.textContent = official ? '开心柑橘' : '游客 83921';
-    if (meUid) meUid.textContent = official ? '用户号 U-1024' : '游客号 G-83921';
-    if (meBio) {
-      meBio.textContent = official
-        ? 'Hi，我是开心柑橘！正式入驻 51 短视频，会持续分享喜欢的短剧与追剧心得。'
-        : '本机游客账号。浏览、点赞、评论、收藏、关注都可直接用。登录正式账号后切换到你的资料。';
-    }
-    const meLoginSub = $('#btnMeLoginSub');
-    if (meLoginSub) {
-      meLoginSub.textContent = official ? '登录其他正式账号' : '登录正式账号，切换到你的资料';
-    }
-    const meLogout = $('#btnMeLogout');
-    if (meLogout) meLogout.classList.toggle('hidden', !official);
-  }
-
   function bindChatSession(id) {
     const r = roles.find(x => x.id === id) || roles[0];
     state.roleId = r.id;
+    paintChat();
     const title = $('#chatTitle');
     if (title) title.textContent = r.name;
     const pageTitle = $('#chatPageTitle');
@@ -4625,147 +4578,68 @@ body.demo-admin #view-gossip-admin { display: block; }
     if (state.compTab === 'mine') bindChatSession(state.roleId || roles[0].id);
   }
 
-  function openLoginModal(reason, opts = {}) {
-    state.loginReason = reason || '';
-    if (opts.backTo) state.loginBackTo = safeRoute(opts.backTo);
-    const m = $('#loginModal');
-    const title = $('#loginModalTitle');
-    const sub = $('#loginModalSub');
-    state.loginMode = 'login';
-    if (title) title.textContent = '登录正式账号';
-    if (sub) sub.textContent = '登录后切换到正式账号资料。游客本机的点赞、收藏、关注、历史不会合并。';
-    $('#loginModalPass2Lab')?.classList.add('hidden');
-    $('#loginModalPass2')?.classList.add('hidden');
-    if ($('#loginModalSubmit')) $('#loginModalSubmit').textContent = '登录';
-    if ($('#loginModalSwitch')) $('#loginModalSwitch').textContent = '没有账号？去注册';
-    m.classList.add('open');
-    m.setAttribute('aria-hidden', 'false');
-    const input = $('#loginModalUser');
-    if (input) setTimeout(() => input.focus(), 0);
-  }
-
-  function closeLoginModal() {
-    const m = $('#loginModal');
-    m.classList.remove('open');
-    m.setAttribute('aria-hidden', 'true');
-  }
-
-  function finishLoginSuccess() {
-    state.loginReason = '';
-    state.loginBackTo = '';
-    state.loggedIn = true;
-    setAuthUI();
-    closeLoginModal();
-    showToast(state.loginMode === 'register' ? '注册成功，已登录正式账号' : '已登录正式账号');
-    if (state.route === 'feed') applyFeedContent();
-    if (state.route === 'me') renderMe();
-    syncMeStats();
-  }
-
-  function submitLoginModal() {
-    const user = ($('#loginModalUser').value || '').trim();
-    const pass = ($('#loginModalPass').value || '').trim();
-    if (!user) {
-      showToast('请输入账号');
-      $('#loginModalUser').focus();
-      return;
+  const wfBox=$('#wfBox'),floatQR=$('#hoverQR');
+  function panel(title,body,actions={},lock=false){
+    floatQR.hidden=true;wfBox.dataset.lock=lock?'1':'';
+    wfBox.innerHTML='<button class="cross" aria-label="关闭">×</button><h2>'+title+'</h2>'+body+'<footer></footer>';
+    wfBox.querySelector('.cross').onclick=()=>wfBox.close();
+    for(const [label,action] of Object.entries(actions)){
+      const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{wfBox.close();action()};wfBox.querySelector('footer').append(btn)
     }
-    if (!pass) {
-      showToast('请输入密码');
-      $('#loginModalPass').focus();
-      return;
-    }
-    if (state.loginMode === 'register') {
-      const pass2 = ($('#loginModalPass2').value || '').trim();
-      if (pass !== pass2) {
-        showToast('两次输入的密码不一致');
-        $('#loginModalPass2').focus();
-        return;
-      }
-    }
-    finishLoginSuccess();
+    if(!wfBox.open)wfBox.showModal()
   }
-
-  const DL_COPY = {
-    dock: {
-      title: '下载 51 短视频',
-      lead: '打开 App 看完整短视频、短剧与更多能力。Web 只做浏览与引导下载。',
-      note: '正在跳转现有下载落地页。PC 与 H5 使用同一地址。'
-    },
-    'lock-guest': {
-      title: '下载 App 解锁观看',
-      lead: '下载 51 短视频 App，即可继续观看完整内容。',
-      note: '将前往下载落地页。'
-    },
-    'lock-need': {
-      title: '下载 APP 继续观看',
-      lead: '下载 51 短视频 App，即可继续观看完整内容。',
-      note: '将前往下载落地页。'
-    },
-    vip: {
-      title: '开通会员请下载 App',
-      lead: '会员开通、续费与权益核销仅在 App 内完成。',
-      note: '将前往下载落地页，打开 App 后进入会员中心。'
-    }
-  };
-
-  function openDownloadLanding(source) {
-    const copy = DL_COPY[source] || DL_COPY.dock;
-    state.dlSource = source || 'dock';
-    showToast('正在跳转下载落地页');
-    show('download', { backTo: safeRoute(state.route === 'download' ? (state.backTo || 'feed') : state.route) });
-    const title = $('#dlLandingTitle');
-    const lead = $('#dlLandingLead');
-    const note = $('#dlLandingNote');
-    if (title) title.textContent = copy.title;
-    if (lead) lead.textContent = copy.lead;
-    if (note) note.textContent = copy.note || '';
+  wfBox.onclick=e=>{if(e.target===wfBox&&!wfBox.dataset.lock){let r=wfBox.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)wfBox.close()}};
+  function qrCanvas(text){
+    const qr=new QR(-1,1);qr.addData(text);qr.make();
+    const n=qr.getModuleCount(),c=document.createElement('canvas');c.width=c.height=(n+8)*6;
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#151521';
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))g.fillRect((j+4)*6,(i+4)*6,6,6);
+    return c
   }
-
-  /* 兼容旧调用名：统一改落地页，不再弹下载窗 */
-  function openDownloadModal(source) {
-    openDownloadLanding(source);
+  function qrBody(){return '<div class="qrMount"></div><p>手机扫码获取 51 短视频</p><small>演示码 · 仅预览下载流程</small>'}
+  function mountQR(host){
+    let dest=host.querySelector('.qrMount');
+    if(blocked){blocked=false;dest.innerHTML='<button>加载失败，点击重试</button>';dest.firstChild.onclick=()=>{dest.innerHTML='';mountQR(host)};return}
+    dest.append(qrCanvas(location.href.split('#')[0]+'#/install'))
   }
-  function closeDownloadModal() {}
-
+  function phoneDownload(os){
+    if(os==='自动')os=/iPhone|iPad/i.test(navigator.userAgent)?'iOS':/Android/i.test(navigator.userAgent)?'Android':'其他';
+    if(os==='其他')return panel('选择设备','<p>未识别手机系统，请选择下载方式</p>',{Android:()=>phoneDownload('Android'),iOS:()=>phoneDownload('iOS')});
+    const file=os==='iOS'?'描述文件':'安装包';
+    if(blocked){blocked=false;return panel('下载受阻','<p>请用'+(os==='iOS'?' Safari ':'系统浏览器')+'打开后重试</p>',{'重试':()=>phoneDownload(os)})}
+    panel(os+' · 系统确认','<p>是否允许下载 51 短视频'+file+'？</p><small>模拟系统提示，演示不会安装文件</small>',{'取消':()=>{},'允许':()=>panel('已发起下载','<p>请在'+(os==='iOS'?'设置中查看已下载的描述文件':'浏览器下载列表查看安装包')+'，核对来源和权限后再安装。</p><small>演示结果</small>',{'完成':()=>{}})})
+  }
+  function triggerDownload(){
+    if(document.body.classList.contains('layout-h5'))return phoneDownload($('#device').value);
+    panel('扫码下载 APP',qrBody());mountQR(wfBox)
+  }
+  let hoverTimer, serviceOff=false;
+  for(let h of [$('#btnSideDownload'),floatQR]){
+    h.onmouseenter=()=>{clearTimeout(hoverTimer);if(wfBox.open||!floatQR.hidden)return;floatQR.hidden=false;floatQR.innerHTML='<h3>扫码下载 APP</h3>'+qrBody();mountQR(floatQR)};
+    h.onmouseleave=()=>hoverTimer=setTimeout(()=>floatQR.hidden=true,300)
+  }
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')floatQR.hidden=true});
+  async function copyText(value){try{await navigator.clipboard.writeText(value);showToast('已复制')}catch{panel('请手动复制','<textarea readonly>'+escapeHtml(value)+'</textarea>');wfBox.querySelector('textarea').select()}}
   function openVideoCommentDrawer() {
-    const m = $('#videoCommentDrawer');
+    paintComments();const m = $('#videoCommentDrawer');
     m.classList.add('open');
     m.setAttribute('aria-hidden', 'false');
   }
 
   function closeVideoCommentDrawer() {
-    const m = $('#videoCommentDrawer');
+    paintComments();const m = $('#videoCommentDrawer');
     m.classList.remove('open');
     m.setAttribute('aria-hidden', 'true');
   }
 
-  function bloggerWorksFor(name) {
-    const nm = name || '@创作者';
-    return [
-      { id: 'bw1', title: '老城区的一条小巷', cover: 'assets/feed/beauty-portrait-1.jpg', plays: 163, pay: 'free', orient: 'portrait' },
-      { id: 'bw2', title: '凌晨四点的菜市场', cover: 'assets/feed/beauty-portrait-2.jpg', plays: 69, pay: 'free', orient: 'portrait' },
-      { id: 'bw3', title: '夜色街角花絮合集', cover: 'assets/feed/beauty-portrait-3.jpg', plays: 2104, pay: 'vip', orient: 'portrait' },
-      { id: 'bw4', title: '周末城市漫游加长版', cover: 'assets/feed/city-landscape.jpg', plays: 886, pay: 'coin', orient: 'landscape' },
-      { id: 'bw5', title: '雨后霓虹延时', cover: 'assets/feed/desk-landscape.jpg', plays: 421, pay: 'vip', orient: 'landscape' },
-      { id: 'bw6', title: '幕后花絮精剪', cover: 'assets/feed/fitness-portrait.jpg', plays: 308, pay: 'coin', orient: 'portrait' }
-    ].map(w => ({
-      ...w,
-      author: nm,
-      desc: `${w.title} · ${nm}`,
-      like: Math.max(12, Math.floor(w.plays / 8)),
-      comment: Math.max(3, Math.floor(w.plays / 40)),
-      fav: Math.max(2, Math.floor(w.plays / 60))
-    }));
-  }
-
+  function bloggerWorksFor(name){return videos.filter(v=>v.author===name).reverse()}
   function openVideoQueue(items, startIndex, backTo) {
     const list = (items && items.length) ? items.slice() : [];
     if (!list.length) return;
     const idx = Math.max(0, Math.min(startIndex || 0, list.length - 1));
     state.videoQueue = list;
     state.videoQueueIndex = idx;
-    state.videoId = list[idx].id;
+    state.videoId = list[idx].id;recordVideo(state.videoId);
     show('video', { backTo: safeRoute(backTo || state.route || 'feed') });
   }
 
@@ -4795,15 +4669,15 @@ body.demo-admin #view-gossip-admin { display: block; }
   }
 
   function openBloggerDrawer(name) {
-    const nm = name || '@创作者';
+    const nm = '@'+authorKey(name);
     const works = bloggerWorksFor(nm);
     const payLab = { free: '免费', vip: '完整版', coin: '完整版' };
     $('#bloggerName').textContent = nm.replace(/^@/, '') || '创作者';
-    $('#bloggerId').textContent = 'BZ-SV51-' + String((nm.length * 7) % 90 + 10);
+    $('#bloggerId').textContent = 'BZ-SV51-' + String(videos.findIndex(v=>v.author===nm) + 10);
     $('#bloggerAv').textContent = (nm.replace(/^@/, '') || '博').slice(0, 1);
     $('#bloggerBio').textContent = '带你逛遍城市角落。点作品先进入播放页，完整内容在播放页内引导下载 App。';
-    $('#bloggerFans').textContent = '1.2万';
-    $('#bloggerLikes').textContent = '8.6万';
+    $('#bloggerFans').textContent=1200+Number(isFollowed(nm));
+    $('#bloggerLikes').textContent=works.reduce((a,v)=>a+v.like+Number(!!profile().likes['video:'+v.id]),0);
     $('#bloggerWorks').textContent = String(works.length);
     $('#bloggerWorksLab').textContent = String(works.length);
     const hint = $('#bloggerPayHint');
@@ -4813,7 +4687,7 @@ body.demo-admin #view-gossip-admin { display: block; }
     $('#bloggerWorksTip').textContent = `已展示全部 ${works.length} 个作品`;
     $('#bloggerWorksGrid').innerHTML = works.map((w, i) => `
       <button type="button" class="wcard" data-blogger-idx="${i}">
-        <div class="cover" style="background-image:url('${w.cover}')"><span class="pay ${w.pay === 'free' ? 'free' : 'vip'}">${payLab[w.pay] || '完整版'}</span></div>
+        <div class="cover" style="background-image:url('${w.cover}')"><span class="pay ${w.pay === 'free' ? 'free' : 'vip'}">${i===0?'置顶 · ':''}${payLab[w.pay] || '完整版'}</span></div>
         <div class="wt">${w.title}</div>
         <div class="ws">${nm} · ${w.plays} 次播放</div>
       </button>`).join('');
@@ -4821,7 +4695,7 @@ body.demo-admin #view-gossip-admin { display: block; }
       btn.onclick = () => {
         const i = parseInt(btn.getAttribute('data-blogger-idx'), 10) || 0;
         closeBloggerDrawer();
-        openVideoQueue(works, i, 'feed');
+        openVideoQueue(works,i,state.route==='video'?state.backTo:state.route);
       };
     });
     const follow = $('#bloggerFollow');
@@ -4829,7 +4703,7 @@ body.demo-admin #view-gossip-admin { display: block; }
       follow.textContent = isFollowed(nm) ? '已关注' : '关注';
       follow.onclick = () => {
         if (isFollowed(nm)) {
-          unfollowAuthor(nm);
+          if(!confirm('确定取消关注 '+nm+' 吗？'))return;unfollowAuthor(nm);
           follow.textContent = '关注';
           showToast('已取消关注');
         } else {
@@ -4837,7 +4711,7 @@ body.demo-admin #view-gossip-admin { display: block; }
           follow.textContent = '已关注';
           showToast('已关注');
         }
-        if (state.route === 'feed') applyFeedContent();
+        $('#bloggerFans').textContent=1200+Number(isFollowed(nm));if(state.route==='video')renderVideoSwipe();if(state.route==='search')renderSearchLists();if (state.route === 'feed') applyFeedContent();
         if (state.route === 'me') renderMe();
         syncMeStats();
       };
@@ -4845,7 +4719,7 @@ body.demo-admin #view-gossip-admin { display: block; }
     const whisper = $('#bloggerWhisper');
     if (whisper) whisper.onclick = () => {
       closeBloggerDrawer();
-      openDownloadLanding('dock');
+      triggerDownload('dock');
     };
     const m = $('#bloggerMask');
     m.classList.add('open');
@@ -4881,19 +4755,7 @@ body.demo-admin #view-gossip-admin { display: block; }
     const safe = Math.max(0, Math.min(idx, slides.length - 1));
     state.videoQueueIndex = safe;
     const id = slides[safe].getAttribute('data-video-id');
-    if (id) state.videoId = id;
-  }
-
-  function openShareModal() {
-    const slide = getActiveFeedSlide();
-    const author = (slide && $('.author', slide) || {}).textContent || '@博主';
-    const desc = (slide && $('.desc', slide) || {}).textContent || '精彩内容';
-    const title = (desc.split('·')[0] || desc).trim();
-    $('#shareCardTitle').textContent = title;
-    $('#shareCardDesc').textContent = desc || author;
-    const m = $('#shareModal');
-    m.classList.add('open');
-    m.setAttribute('aria-hidden', 'false');
+    if (id){state.videoId=id;recordVideo(id)}
   }
 
   function closeShareModal() {
@@ -4938,7 +4800,7 @@ body.demo-admin #view-gossip-admin { display: block; }
       const key = (state.route === 'drama-play' ? 'drama:' : 'video:') + itemId;
       if (type === 'like') {
         if (on) profile().likes[key] = true;
-        else delete profile().likes[key];
+        else delete profile().likes[key];persist();
       } else {
         if (on) profile().favs[key] = true;
         else delete profile().favs[key];
@@ -4975,50 +4837,73 @@ body.demo-admin #view-gossip-admin { display: block; }
         ${payLockHTML(pay, 'video', id)}
       </div>
       <div class="info">
-        <div class="author">${item.author}</div>
+        <div class="author">${badge(item)}${escapeHtml(item.author)}</div><progress max="100" value="0"></progress>
         <div class="desc">${item.desc}</div>
       </div>
       <div class="actions">
         <div class="act" data-act="avatar" data-open-blogger="${encodeURIComponent(item.author)}"><div class="ph ph-avatar">头像</div><span class="follow-lab">${isFollowed(item.author) ? '已关注' : '+关注'}</span></div>
         <div class="act${profile().likes['video:' + id] ? ' on' : ''}" data-act="like" data-item-id="${id}"><span class="ico">${profile().likes['video:' + id] ? '♥' : '♡'}</span><span class="num">${item.like + (profile().likes['video:' + id] ? 1 : 0)}</span></div>
-        <div class="act" data-act="comment"><span class="ico">💬</span><span class="num">${item.comment}</span></div>
+        <div class="act" data-act="comment"><span class="ico">💬</span><span class="num">${comments(id).length}</span></div>
         <div class="act${profile().favs['video:' + id] ? ' on' : ''}" data-act="fav" data-item-id="${id}"><span class="ico">${profile().favs['video:' + id] ? '★' : '☆'}</span><span class="num">${item.fav + (profile().favs['video:' + id] ? 1 : 0)}</span></div>
         <div class="act" data-act="share"><span class="ico">↗</span><span class="num">分享</span></div>
       </div>
     </div>`;
   }
 
-  function applyFeedContent() {
-    const follow = state.feedTab === 'follow';
-    const recItems = [
-      /* 推荐流：每博主 1～2 条精彩免费，其余在播放页内引导下载 */
-      { id: 'v1', pay: 'free', author: '@镜头里的她', desc: '今日氛围感 · 街拍随手一帧 #美女 #穿搭', like: 1288, comment: 214, fav: 96, orient: 'portrait', cover: 'assets/feed/beauty-portrait-1.jpg' },
-      { id: 'v1b', pay: 'free', author: '@镜头里的她', desc: '夜色街角第二镜 · 同系列精选免费 #美女', like: 986, comment: 168, fav: 72, orient: 'portrait', cover: 'assets/feed/beauty-portrait-2.jpg' },
-      { id: 'v1c', pay: 'vip', author: '@镜头里的她', desc: '完整花絮合集 · 下载 APP 观看此内容 #美女', like: 2104, comment: 320, fav: 188, orient: 'portrait', cover: 'assets/feed/beauty-portrait-3.jpg' },
-      { id: 'v2', pay: 'free', author: '@城市漫游记', desc: '周末城市漫游 · 免费精选 #旅行', like: 640, comment: 88, fav: 41, orient: 'landscape', cover: 'assets/feed/city-landscape.jpg' },
-      { id: 'v2b', pay: 'coin', author: '@城市漫游记', desc: '加长版完整剪辑 · 下载 APP 观看此内容 #旅行', like: 886, comment: 120, fav: 66, orient: 'landscape', cover: 'assets/feed/desk-landscape.jpg' },
-      { id: 'v3', pay: 'free', author: '@健身时刻', desc: '居家训练打卡 · 免费示范 #健身', like: 512, comment: 64, fav: 38, orient: 'portrait', cover: 'assets/feed/fitness-portrait.jpg' },
-      { id: 'v3b', pay: 'vip', author: '@健身时刻', desc: '进阶计划合集 · 下载 APP 观看此内容 #健身', like: 1204, comment: 190, fav: 102, orient: 'portrait', cover: 'assets/feed/outdoor-portrait.jpg' }
-    ];
-    const followed = Object.keys(profile().follows);
-    const items = follow
-      ? recItems.filter(item => followed.indexOf(authorKey(item.author)) >= 0)
-      : recItems;
-    const swipe = $('#feedSwipe');
-    if (swipe) {
-      swipe.innerHTML = items.length
-        ? items.map(feedSlideHTML).join('')
-        : '<div class="note" style="margin:48px 24px;color:#fff">还没有关注的创作者<br/><button type="button" class="chip" data-feed-tab="rec" style="margin-top:12px">去推荐看看</button></div>';
-      swipe.scrollTop = 0;
-    }
+  const tabs=['follow','original','rec'],pos={},progress={};
+  function badge(item){
+    let t=state.route==='feed'?state.feedTab:'';
+    return (item.last?'<small>已看完关注的作品，继续上滑看推荐</small>':'')+(item.extra?'<small>为你推荐</small>':'')+(t==='rec'&&item.original?'<b class="own">原创</b>':'')
   }
-
+  function recordVideo(id){if(!db.who)return;let v=videos.find(x=>x.id===id);if(v){pushHistory({kind:'video',id,title:v.title});syncMeStats()}}
+  function applyFeedContent(){
+    const tab=state.feedTab,host=$('#feedSwipe');
+    let list=videos.slice();
+    if(tab==='original')list=list.filter(v=>v.original);
+    if(tab==='follow'){
+      let followed=list.filter(v=>isFollowed(v.author)).reverse();
+      if(!followed.length&&Object.keys(profile().follows).length){host.innerHTML='<div class="discover">暂无作品</div>';return}
+      if(!followed.length){
+        host.scrollTop=0;host.innerHTML='<div class="discover"><h3>暂无关注</h3><p>关注喜欢的博主，随时看到新作品</p><div>'+videos.slice(0,10).map(v=>coverCard(v,'video')).join('')+'</div></div>';return
+      }
+      followed[followed.length-1]={...followed.at(-1),last:true};
+      list=followed.concat(list.filter(v=>!isFollowed(v.author)).map(v=>({...v,extra:true})))
+    }
+    if(feedCase==='zero'){host.scrollTop=0;host.innerHTML='<div class="discover">暂无视频 <button id="reloadList">刷新</button></div>';return}
+    if(feedCase==='one')list=list.slice(0,1);
+    host.innerHTML=list.map(feedSlideHTML).join('');
+    const idx=Math.min(pos[tab]||0,list.length-1);
+    host.scrollTop=host.clientHeight*idx;
+    recordVideo(list[idx].id)
+  }
+  function feedEvents(){
+    const host=$('#feedSwipe');let start;
+    host.ontouchstart=e=>{start=e.changedTouches[0]};
+    host.ontouchend=e=>{
+      if(!start)return;
+      let end=e.changedTouches[0],dx=end.clientX-start.clientX;
+      if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(end.clientY-start.clientY)*1.4){
+        let tab=tabs[tabs.indexOf(state.feedTab)+(dx>0?-1:1)];if(tab)setFeedTab(tab)
+      }
+    };
+    host.onscroll=()=>{
+      if(state.route!=='feed'||!host.clientHeight)return;
+      const i=Math.round(host.scrollTop/host.clientHeight),slide=host.children[i];
+      if(slide?.dataset.videoId&&pos[state.feedTab]!==i){pos[state.feedTab]=i;recordVideo(slide.dataset.videoId)}
+    };
+    setInterval(()=>{
+      if(document.hidden||wfBox.open||$('.modal-mask.open,.drawer-mask.open,.blogger-mask.open')||!['feed','video'].includes(state.route))return;
+      let el=getActiveFeedSlide();if(!el||el.dataset.pay!=='free')return;
+      const key=state.feedTab+state.route+el.dataset.videoId;
+      progress[key]=((progress[key]||0)+1)%101;el.querySelector('progress').value=progress[key]
+    },200)
+  }
   function applyVideoPayLock() {
     renderVideoSwipe();
   }
 
   function setFeedTab(tab) {
-    const want = tab === 'follow' ? 'follow' : 'rec';
+    const want = tab;
     state.feedTab = want;
     $$('[data-feed-tab]').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-feed-tab') === state.feedTab);
@@ -5075,7 +4960,7 @@ body.demo-admin #view-gossip-admin { display: block; }
       return `AI伴侣 / ${r.name}`;
     },
     'gossip-article': () => {
-      const a = publishedGossip().find(x => x.id === state.articleId) || publishedGossip()[0];
+      const a = publishedGossip().find(x => x.id === state.articleId);
       return `吃瓜 / ${a ? a.title : '正文'}`;
     },
     search: () => '搜索',
@@ -5098,9 +4983,12 @@ body.demo-admin #view-gossip-admin { display: block; }
       closeWishNew();
       closeWishDetail();
     }
+    if(route!==state.route && ['video','drama-play','search','drama-lib','role','companion-chat','gossip-article'].includes(route)) {
+      if(!opts.restore)trail.push({route:state.route,backTo:state.backTo,scroll:$('.shell-main').scrollTop,y:scrollY});
+    } else if(!opts.restore && route!==state.route) trail.length=0;
     if (opts.backTo) state.backTo = safeRoute(opts.backTo);
     if (opts.crumb) state.crumb = opts.crumb;
-    state.route = route;
+    if(route!==state.route){$('.shell-main').scrollTop=0;scrollTo(0,0)}state.route = route;
     $$('.view').forEach(v => v.classList.remove('active'));
     const viewId = ({
       feed: 'view-feed',
@@ -5115,7 +5003,7 @@ body.demo-admin #view-gossip-admin { display: block; }
       role: 'view-role',
       wishes: 'view-wishes',
       search: 'view-search',
-      download: 'view-download',
+
       me: 'view-me'
     })[route] || 'view-feed';
     const el = document.getElementById(viewId);
@@ -5163,14 +5051,15 @@ body.demo-admin #view-gossip-admin { display: block; }
     if (route === 'gossip-article') renderArticle({ countView: true });
     if (route === 'drama') setDramaCat(state.dramaMenuId || 'featured');
     if (route === 'search') {
+      if(opts.q!=null && !opts.restore)$('[data-search-tab=video]').click();
       const q = (opts.q != null ? opts.q : ($('#searchInput').value || $('#searchPageInput').value || '关键词')).trim() || '关键词';
       state.searchQ = q;
       $('#searchQ').textContent = q;
       $('#searchInput').value = q;
       $('#searchPageInput').value = q;
-      state.pages.searchVideo = 1;
+      if(opts.q!=null){state.pages.searchVideo = 1;
       state.pages.searchDrama = 1;
-      state.pages.searchUser = 1;
+      state.pages.searchUser = 1;}
       renderSearchLists();
     }
     if (route === 'me') {
@@ -5180,12 +5069,12 @@ body.demo-admin #view-gossip-admin { display: block; }
       renderMe();
     }
     if (route === 'feed') {
-      setFeedTab(opts.feedTab || 'rec');
+      setFeedTab(opts.feedTab || state.feedTab);
     } else {
       closeLoginModal();
     }
-    if (route === 'wishes') renderWishes();
-    location.hash = '#/' + route + (route === 'me' ? '/' + state.me : '');
+    if(route==='wishes')renderWishes();
+    history.replaceState(null,'','#/'+route+(route==='gossip-article'?'/'+state.articleId:route==='me'?'/'+state.me:''));
   }
 
   const meNames = {
@@ -5215,7 +5104,7 @@ body.demo-admin #view-gossip-admin { display: block; }
     '闪婚当晚发现丈夫身份不简单，假戏真做开始了。'
   ];
 
-  const DRAMA_TOTAL_EP = 77;
+  let DRAMA_TOTAL_EP = 24;
   let dramaAutoTimer = null;
   let dramaAutoRaf = 0;
 
@@ -5231,19 +5120,19 @@ body.demo-admin #view-gossip-admin { display: block; }
   }
 
   function dramaPlayerHTML(d, ep, totalEp) {
-    const solid = dramaPlaySolids[(ep - 1) % dramaPlaySolids.length];
+
     const tags = (d.tags || '都市 · 40集').split('·').map(s => s.trim()).filter(Boolean);
     const tagHtml = tags.slice(0, 4).map(t => `<span>${t}</span>`).join('');
     const blurb = dramaPlayBlurbs[(ep - 1) % dramaPlayBlurbs.length];
-    const fav = (1.2 + (ep % 9) * 0.3).toFixed(1) + '万';
-    const cmt = 180 + ep * 12;
-    const like = 800 + ep * 37;
+    const fav=1200+Number(!!profile().favs['drama:'+d.id]);
+
+    const like=800+Number(!!profile().likes['drama:'+d.id]);
     const pay = epPayKind(ep);
     const scope = pay === 'free' ? 'drama' : 'ep';
     const lock = payLockHTML(pay, scope, d.id, ep);
     return `<div class="drama-slide" data-drama-id="${d.id}" data-pay="${pay}" data-ep="${ep}">
       <div class="dp-stage">
-        <div class="dp-frame" style="background:${solid}">色块 · 第${ep}集<br/><span style="opacity:.7;font-size:11px">9:16 · 播完自动下一集</span></div>
+        <div class="dp-frame" style="background-image:linear-gradient(transparent 45%,#000a),url('${d.cover}')"></div>
         ${lock}
       </div>
       <div class="dp-info">
@@ -5254,17 +5143,17 @@ body.demo-admin #view-gossip-admin { display: block; }
       </div>
       <div class="dp-acts">
         <div class="act${profile().favs['drama:' + d.id] ? ' on' : ''}" data-act="fav" data-item-id="${d.id}"><span class="ico">${profile().favs['drama:' + d.id] ? '★' : '☆'}</span><span class="num">${fav}</span></div>
-        <div class="act" data-drama-comment data-act="comment"><span class="ico">💬</span><span class="num">${cmt}</span></div>
+        <div class="act" data-drama-comment data-act="comment"><span class="ico">💬</span><span class="num">${comments(d.id+'-'+ep).length}</span></div>
         <div class="act${profile().likes['drama:' + d.id] ? ' on' : ''}" data-act="like" data-item-id="${d.id}"><span class="ico">${profile().likes['drama:' + d.id] ? '♥' : '♡'}</span><span class="num">${like}</span></div>
         <div class="act" data-act="share"><span class="ico">↗</span><span class="num">分享</span></div>
       </div>
       <div class="dp-bar">
         <button type="button" data-drama-play aria-label="播放">▶</button>
         <button type="button" data-drama-next>下一集</button>
-        <span class="dp-time" id="dramaPlayTime">00:00 / 03:40</span>
-        <div class="dp-progress" aria-hidden="true"><i id="dramaPlayBar"></i></div>
+        <span class="dp-time" id="dramaPlayTime">00:00 / 00:18</span>
+        <div class="dp-progress" title="点击调整进度"><i id="dramaPlayBar"></i></div>
         <div class="dp-tools">
-          <button type="button" data-drama-speed>倍速</button>
+          <button type="button" data-drama-speed>${state.dramaSpeed}x</button>
           <button type="button" data-drama-full>全屏</button>
         </div>
       </div>
@@ -5283,11 +5172,13 @@ body.demo-admin #view-gossip-admin { display: block; }
 
   function syncDramaSide(d) {
     if (!d) return;
+    $('#dramaDetail .expand').textContent='展开';$('#dramaIntro').classList.remove('unfold');
+    $('#dramaSideCover').textContent='';$('#dramaSideCover').style.backgroundImage='url('+d.cover+')';
     $('#dramaTitle').textContent = d.title;
     const tags = (d.tags || '都市 · 40集').split('·').map(s => s.trim()).filter(Boolean);
-    const extra = ['逆袭', '连载中'];
+    const extra = [d.update];
     $('#dramaSideTags').innerHTML = [...tags, ...extra].slice(0, 5).map(t => `<span>${t}</span>`).join('');
-    $('#dramaIntro').textContent = `简介：${d.title}。${dramaPlayBlurbs[0]}数据对齐 APP C03-08。`;
+    $('#dramaIntro').textContent = `简介：${d.title}。${dramaPlayBlurbs[0]}`;
     const h5 = $('#dramaH5Info');
     if (h5) {
       h5.innerHTML = `<div class="t">${d.title}</div><div class="s">${d.tags || ''}</div><p>${dramaPlayBlurbs[0]}</p>`;
@@ -5295,29 +5186,24 @@ body.demo-admin #view-gossip-admin { display: block; }
     syncDramaEpRange(state.dramaEp || 1);
   }
 
-  function startDramaAutoPlay() {
-    clearDramaAutoPlay();
-    const slide = $('#dramaSwipe .drama-slide');
-    if (!slide) return;
-    const pay = slide.getAttribute('data-pay') || 'free';
-    const ep = parseInt(slide.getAttribute('data-ep') || '1', 10) || 1;
-    const id = slide.getAttribute('data-drama-id') || state.dramaId;
-    if (!isContentUnlocked(pay, pay === 'free' ? 'drama' : 'ep', id, ep)) return;
-    const bar = $('#dramaPlayBar');
-    if (bar) {
-      bar.style.transition = 'none';
-      bar.style.width = '0%';
-      dramaAutoRaf = requestAnimationFrame(() => {
-        bar.style.transition = 'width 6s linear';
-        bar.classList.add('is-playing');
-        bar.style.width = '100%';
-      });
-    }
-    dramaAutoTimer = setTimeout(() => {
-      goNextDramaEp({ auto: true });
-    }, 6200);
+  let elapsed=0,paused=false;
+  function startDramaAutoPlay(){
+    clearDramaAutoPlay();elapsed=0;paused=false;
+    let btn=$('[data-drama-play]');if(!btn||epPayKind(state.dramaEp)!=='free')return;
+    btn.textContent='Ⅱ';
+    dramaAutoTimer=setInterval(()=>{
+      if(document.hidden||paused||wfBox.open||$('.modal-mask.open'))return;
+      elapsed+=.1*state.dramaSpeed;
+      $('#dramaPlayBar').style.width=Math.min(100,elapsed/18*100)+'%';
+      $('#dramaPlayTime').textContent='00:'+String(Math.floor(elapsed)).padStart(2,'0')+' / 00:18';
+      if(elapsed>=18){btn.textContent='▶';goNextDramaEp({auto:true})}
+    },100)
   }
-
+  function toggleEpisode(){
+    if(epPayKind(state.dramaEp)!=='free')return showToast('下载 APP 观看全集');
+    if(elapsed>=18)return startDramaAutoPlay();
+    paused=!paused;$('[data-drama-play]').textContent=paused?'▶':'Ⅱ'
+  }
   function selectDramaEp(n, opts = {}) {
     const ep = Math.max(1, Math.min(DRAMA_TOTAL_EP, n || 1));
     const pay = epPayKind(ep);
@@ -5348,13 +5234,15 @@ body.demo-admin #view-gossip-admin { display: block; }
   function renderDramaPlay(opts = {}) {
     const cur = dramas.find(x => x.id === state.dramaId) || dramas[0];
     if (!state.dramaEp) state.dramaEp = 1;
+    DRAMA_TOTAL_EP=cur.total;
+    $('#epRanges').innerHTML=Array.from({length:Math.ceil(cur.total/15)},(_,i)=>`<button>${i*15+1}—${Math.min(cur.total,(i+1)*15)}</button>`).join('');
     const ep = state.dramaEp;
     const swipe = $('#dramaSwipe');
     clearDramaAutoPlay();
     if (swipe) {
       swipe.innerHTML = dramaPlayerHTML(cur, ep, DRAMA_TOTAL_EP);
     }
-    syncDramaSide(cur);
+    syncDramaSide(cur);paintComments();
     if (!opts.keepTab) setDramaSideTab('detail');
     startDramaAutoPlay();
   }
@@ -5369,7 +5257,7 @@ body.demo-admin #view-gossip-admin { display: block; }
   }
 
   function openDramaDrawer(tab) {
-    setDramaSideTab(tab);
+    setDramaSideTab(tab);if(document.body.classList.contains('layout-h5'))$('#dramaComment').scrollIntoView({block:'start'});
   }
 
   function closeDramaDrawer() {}
@@ -5378,35 +5266,18 @@ body.demo-admin #view-gossip-admin { display: block; }
     state.dramaId = id;
     state.dramaEp = 1;
     const d = dramas.find(x => x.id === id);
-    if (d) pushHistory({ kind: 'drama', id: d.id, title: d.title });
+    if (db.who && d) pushHistory({ kind: 'drama', id: d.id, title: d.title });
     syncMeStats();
     show('drama-play', { backTo: safeRoute(backTo || 'feed') });
   }
-  function openVideo(id, backTo) {
-    const v = videos.find(x => x.id === id) || videos[0];
-    const idx = Math.max(0, videos.findIndex(x => x.id === v.id));
-    const covers = [
-      'assets/feed/beauty-portrait-1.jpg',
-      'assets/feed/city-landscape.jpg',
-      'assets/feed/fitness-portrait.jpg',
-      'assets/feed/beauty-portrait-2.jpg',
-      'assets/feed/beauty-portrait-3.jpg'
-    ];
-    const pack = videos.map((item, i) => ({
-      id: item.id,
-      pay: item.pay || ((i % 3 === 0) ? 'free' : (i % 3 === 1 ? 'vip' : 'coin')),
-      author: item.author,
-      desc: item.title,
-      like: 80 + i * 12,
-      comment: 10 + i * 3,
-      fav: 5 + i,
-      orient: i % 3 === 1 ? 'landscape' : 'portrait',
-      cover: covers[i % covers.length]
-    }));
-    /* 点封面先进二级上下滑播放页；付费条在播放页内点「下载 APP」再去落地页 */
-    pushHistory({ kind: 'video', id: v.id, title: v.title });
-    syncMeStats();
-    openVideoQueue(pack, idx < 0 ? 0 : idx, backTo || 'feed');
+  function openVideo(id,backTo){
+    let list=videos;
+    if(backTo==='search')list=searchHits().videoHits;
+    if(backTo==='me') list=state.me==='fav'?videos.filter(v=>profile().favs['video:'+v.id]):profile().history.map(h=>videos.find(v=>v.id===h.id)).filter(Boolean);
+    if(backTo==='wishes')list=wishes.filter(w=>w.status==='done'&&[w.title,w.desc,w.cat].join(' ').includes(state.wishQ)).map(w=>videos.find(v=>v.id===w.play?.id)).filter(Boolean);
+    if(backTo==='feed'&&state.feedTab==='follow')list=videos.slice(0,10);
+    let idx=list.findIndex(v=>v.id===id);if(idx<0)return showToast('作品暂不可看');
+    openVideoQueue(list,idx,backTo)
   }
   function bindRoleProfile(id) {
     const r = roles.find(x => x.id === id) || roles[0];
@@ -5449,7 +5320,7 @@ body.demo-admin #view-gossip-admin { display: block; }
   document.body.addEventListener('click', (e) => {
     const dlBtn = e.target.closest('[data-open-dl]');
     if (dlBtn) {
-      openDownloadLanding(dlBtn.getAttribute('data-open-dl') || 'dock');
+      triggerDownload(dlBtn.getAttribute('data-open-dl') || 'dock');
       return;
     }
 
@@ -5458,7 +5329,7 @@ body.demo-admin #view-gossip-admin { display: block; }
       const name = decodeURIComponent(searchFollow.getAttribute('data-search-follow') || '');
       if (!isFollowed(name)) {
         followAuthor(name);
-        searchFollow.textContent = '已关注';
+        renderSearchLists();
         showToast('已关注');
         syncMeStats();
       }
@@ -5466,16 +5337,12 @@ body.demo-admin #view-gossip-admin { display: block; }
     }
 
     const meAct = e.target.closest('[data-me-act]');
-    if (meAct) {
-      const act = meAct.getAttribute('data-me-act');
-      if (act === 'join-group') showToast('已打开官方用户交流群');
-      else if (act === 'follow-x') showToast('已打开官方推特');
-      else if (act === 'copy-home') showToast('主站地址已复制');
-      else if (act === 'open-x') showToast('已打开 Twitter / X');
-      else if (act === 'open-backup') showToast('已进入备用线路');
-      return;
+    if(meAct){
+      const k=meAct.dataset.meAct;
+      if(serviceOff){serviceOff=false;return showToast('入口暂不可用')}
+      if(k==='copy-home')return copyText('https://51video.example/');
+      return panel(meAct.parentElement.firstElementChild.textContent,'<p>外部页面预览 · '+escapeHtml(meAct.textContent)+'</p><small>演示环境，正式地址取自运营配置</small>')
     }
-
     const roleCat = e.target.closest('[data-role-cat]');
     if (roleCat) {
       state.roleCat = roleCat.getAttribute('data-role-cat') || 'all';
@@ -5485,6 +5352,7 @@ body.demo-admin #view-gossip-admin { display: block; }
       return;
     }
 
+    if(e.target.closest('.dp-progress')&&epPayKind(state.dramaEp)==='free'){let r=e.target.closest('.dp-progress').getBoundingClientRect();elapsed=18*(e.clientX-r.x)/r.width;return}
     const speedBtn = e.target.closest('[data-drama-speed]');
     if (speedBtn) {
       const steps = [1, 1.25, 1.5, 2];
@@ -5497,8 +5365,8 @@ body.demo-admin #view-gossip-admin { display: block; }
     const fullBtn = e.target.closest('[data-drama-full]');
     if (fullBtn) {
       const stage = $('#dramaSwipe');
-      if (stage && stage.requestFullscreen) stage.requestFullscreen().catch(() => showToast('已进入全屏'));
-      else showToast('已进入全屏');
+      if (stage && stage.requestFullscreen) stage.requestFullscreen().catch(() => showToast('当前浏览器暂不支持全屏'));
+      else showToast('当前浏览器暂不支持全屏');
       return;
     }
 
@@ -5527,6 +5395,7 @@ body.demo-admin #view-gossip-admin { display: block; }
         syncDramaSide(d);
       }
       setDramaSideTab('detail');
+      $('#epRanges').scrollIntoView({block:'center',behavior:'smooth'});
       return;
     }
 
@@ -5539,29 +5408,13 @@ body.demo-admin #view-gossip-admin { display: block; }
       return;
     }
 
-    const payCta = e.target.closest('[data-open-paywall]');
-    if (payCta) {
-      const lock = payCta.closest('.pay-lock');
-      if (lock) {
-        requestUnlock({
-          pay: lock.getAttribute('data-pay'),
-          scope: lock.getAttribute('data-pay-scope'),
-          id: lock.getAttribute('data-pay-id'),
-          ep: parseInt(lock.getAttribute('data-pay-ep') || '0', 10) || 0,
-          price: 30
-        });
-      }
-      return;
-    }
-
     const nextEpBtn = e.target.closest('[data-drama-next]');
     if (nextEpBtn) {
       goNextDramaEp();
       return;
     }
     if (e.target.closest('[data-drama-play]')) {
-      startDramaAutoPlay();
-      showToast('Demo 模拟播放中，播完自动下一集');
+      toggleEpisode();
       return;
     }
 
@@ -5732,6 +5585,7 @@ body.demo-admin #view-gossip-admin { display: block; }
       renderMe();
       return;
     }
+    if(trail.length){let last=trail.pop();show(last.route,{restore:true,backTo:last.backTo});$('.shell-main').scrollTop=last.scroll;scrollTo(0,last.y);return}
     const map = {
       video: state.backTo || 'feed',
       'drama-lib': 'drama',
@@ -5755,7 +5609,7 @@ body.demo-admin #view-gossip-admin { display: block; }
   };
 
   function runSearch(fromInput) {
-    const q = (fromInput || '').trim() || '关键词';
+    const q = (fromInput || '').trim();if(!q)return showToast('请输入有效搜索词');
     show('search', { q, backTo: state.route === 'search' ? (state.backTo || 'feed') : safeRoute(state.route) });
   }
   $('#searchForm').onsubmit = (e) => {
@@ -5769,16 +5623,8 @@ body.demo-admin #view-gossip-admin { display: block; }
 
   $('#btnAvatar').onclick = () => show('me', { list: true });
   $('#btnStartChat').onclick = () => openChat(state.roleId);
-  $('#toggleLogin').onchange = () => {
-    state.loggedIn = $('#toggleLogin').checked;
-    setAuthUI();
-    refreshPayLocks();
-    if (state.route === 'feed') applyFeedContent();
-    if (state.route === 'me') renderMe();
-    syncMeStats();
-  };
-
   function applyLayout(h5) {
+    floatQR.hidden=true;
     document.body.classList.toggle('layout-h5', !!h5);
     const btn = $('#btnLayout');
     if (btn) btn.textContent = h5 ? '当前 H5 · 切到 PC' : '当前 PC · 切到 H5';
@@ -5802,29 +5648,17 @@ body.demo-admin #view-gossip-admin { display: block; }
   setCompTab('discover');
   setDramaCat('featured');
 
-  $('#btnDockDownload').onclick = () => openDownloadLanding('dock');
+  $('#btnDockDownload').onclick = () => triggerDownload('dock');
   const sideDl = $('#btnSideDownload');
-  if (sideDl) sideDl.onclick = () => openDownloadLanding('dock');
+  if (sideDl) sideDl.onclick = () => triggerDownload('dock');
   const meLogin = $('#btnMeLogin');
   if (meLogin) meLogin.onclick = () => openLoginModal('auth', { backTo: 'me' });
-  const meLogout = $('#btnMeLogout');
-  if (meLogout) {
-    meLogout.onclick = () => {
-      state.loggedIn = false;
-      setAuthUI();
-      showToast('已退出，回到本机游客账号');
-      if (state.route === 'feed') applyFeedContent();
-      if (state.route === 'me') renderMe();
-      syncMeStats();
-    };
-  }
+  $('#btnMeLogout').onclick=()=>switchUser('');
   const bloggerClose = $('#bloggerClose');
   if (bloggerClose) bloggerClose.onclick = () => closeBloggerDrawer();
   $('#bloggerMask')?.addEventListener('click', (e) => {
     if (e.target === $('#bloggerMask')) closeBloggerDrawer();
   });
-  const dlJump = $('#dlLandingJump');
-  if (dlJump) dlJump.onclick = () => showToast('正在跳转下载落地页');
   function applyLibFilter(key, value) {
     state.lib[key] = value;
     state.pages.dramaLib = 1;
@@ -5854,57 +5688,56 @@ body.demo-admin #view-gossip-admin { display: block; }
   });
   $('#btnLayout').onclick = () => applyLayout(!document.body.classList.contains('layout-h5'));
   $('#btnMeBack').onclick = () => { state.meDetail = false; renderMe(); };
-  $('#dlApk').onclick = () => showToast('Demo 不跳转安装包 · Android APK');
-  $('#dlIos').onclick = () => showToast('Demo 不跳转 · iOS 安装说明');
-  $('#dlPwa').onclick = () => showToast('Demo 不执行添加到主屏幕');
   $('#videoCommentClose').onclick = () => closeVideoCommentDrawer();
   $('#videoCommentDrawer').addEventListener('click', (e) => {
     if (e.target === $('#videoCommentDrawer')) closeVideoCommentDrawer();
   });
-  $('#videoCommentSend').onclick = () => {
-    const input = $('#videoCommentInput');
-    const text = (input.value || '').trim();
-    if (!text) { input.focus(); return; }
-    const list = $('#videoCommentList');
-    const row = document.createElement('div');
-    row.className = 'comment';
-    row.innerHTML = `<div class="ph ph-avatar">我</div><div class="body"><div class="name">我</div>${text.replace(/[<>&]/g, s => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[s]))}<div class="time">刚刚 · 回复</div></div>`;
-    list.appendChild(row);
-    input.value = '';
-    list.scrollTop = list.scrollHeight;
-    const n = $('#videoCommentCount');
-    if (n) n.textContent = String(parseInt(n.textContent, 10) + 1);
-    const active = getActiveFeedSlide();
-    const feedComment = active && $('[data-act="comment"] .num', active);
-    if (feedComment) feedComment.textContent = n.textContent;
-  };
+  function comments(key){return db.notes[key]??=[]}
+  function commentKey(){return state.route==='drama-play'?state.dramaId+'-'+state.dramaEp:getActiveFeedSlide()?.dataset.videoId}
+  function paintComments(){
+    const drama=state.route==='drama-play',key=commentKey();if(!key)return;
+    let input=$(drama?'#dramaCommentInput':'#videoCommentInput');
+    if(input.dataset.target!==key){input.value='';input.dataset.target=key}
+    const rows=comments(key);
+    const visible=drama?[{name:'剧迷 · 整剧',text:'期待接下来的故事！'},...rows]:rows;
+    $(drama?'#dramaComment .comment-scroll':'#videoCommentList').innerHTML=visible.map(row=>'<div class="comment"><div class="ph ph-avatar">评</div><div class="body"><div class="name">'+escapeHtml(row.name)+' · 刚刚</div>'+escapeHtml(row.text)+'</div></div>').join('')||'<p class="note">暂无评论，来说点什么吧</p>';
+    if(drama){input.placeholder='评论第 '+state.dramaEp+' 集';$('[data-drama-comment] .num').textContent=visible.length}
+    else{$('#videoCommentCount').textContent=rows.length;getActiveFeedSlide().querySelector('[data-act="comment"] .num').textContent=rows.length}
+  }
+  for(let k of ['video','drama']){
+    let input=$('#'+k+'CommentInput'),btn=$('#'+k+'CommentSend');
+    btn.onclick=()=>{
+      if(!input.value.trim())return input.focus();
+      if(failSend){failSend=false;return showToast('评论发布失败，请稍后重试')}
+      comments(commentKey()).push({name:currentName(),text:input.value.trim()});input.value='';persist();paintComments();let host=k==='video'?$('#videoCommentList'):$('#dramaComment .comment-scroll');host.scrollTop=host.scrollHeight
+    };
+    input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)btn.click()}
+  }
   $('#shareModalClose').onclick = () => closeShareModal();
   $('#shareModal').addEventListener('click', (e) => {
     if (e.target === $('#shareModal')) closeShareModal();
   });
-  $('#shareSave').onclick = () => { closeShareModal(); showToast('分享卡片已保存'); };
-  $('#shareCopy').onclick = () => { closeShareModal(); showToast('链接已复制'); };
-  $('#paywallClose').onclick = () => closePaywall();
-  $('#paywallSecondary').onclick = () => closePaywall();
-  $('#paywallPrimary').onclick = () => confirmPaywall();
-  /* 解锁弹窗为编辑/确认类：点遮罩不关闭 */
-  $('#dramaCommentSend').onclick = () => {
-    const input = $('#dramaCommentInput');
-    const text = (input.value || '').trim();
-    if (!text) { input.focus(); return; }
-    const list = $('#dramaComment .comment-scroll');
-    const row = document.createElement('div');
-    row.className = 'comment';
-    row.innerHTML = `<div class="ph ph-avatar">我</div><div class="body"><div class="name">我</div>${text.replace(/[<>&]/g, s => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[s]))}<div class="time">刚刚 · 回复</div></div>`;
-    list.appendChild(row);
-    input.value = '';
-    list.scrollTop = list.scrollHeight;
-  };
-  $('#downloadModalClose').onclick = () => closeDownloadModal();
-  /* 下载二维码为预览说明类：点遮罩可关 */
-  $('#downloadModal').addEventListener('click', (e) => {
-    if (e.target === $('#downloadModal')) closeDownloadModal();
-  });
+  let shareLink,poster;
+  function openShareModal(){
+    const drama=state.route==='drama-play',item=drama?dramas.find(d=>d.id===state.dramaId):videos.find(v=>v.id===getActiveFeedSlide()?.dataset.videoId);
+    if(!item)return;
+    let title=item.title+(drama?' · 第'+state.dramaEp+'集':''),sub=drama?item.tags:item.author;
+    shareLink=location.href.split('#')[0]+'#/'+(drama?'drama-play/'+item.id+'/'+state.dramaEp:'video/'+item.id)+(db.who?'?invite=W'+db.who:'');
+    $('#shareCardTitle').textContent=title;$('#shareCardDesc').textContent=sub;
+    $('#shareModal .code').textContent=db.who?'邀请码 W'+db.who:'51短视频';
+    $('#shareModal .poster').innerHTML='<img src="'+item.cover+'" style="width:100%;height:100%;object-fit:cover">';
+    let qr=qrCanvas(shareLink);$('#shareModal .ph-qr').replaceChildren(qr);
+    $('#shareModal').classList.add('open');$('#shareModal').setAttribute('aria-hidden','false');
+    poster=document.createElement('canvas');poster.width=640;poster.height=900;
+    let canvas=poster,g=canvas.getContext('2d'),img=new Image();
+    img.onload=()=>{
+      g.fillStyle='#15151b';g.fillRect(0,0,640,900);
+      const scale=Math.max(640/img.width,640/img.height);g.drawImage(img,(640-img.width*scale)/2,(640-img.height*scale)/2,img.width*scale,img.height*scale);
+      g.fillRect(0,640,640,260);g.fillStyle='white';g.font='bold 30px sans-serif';g.fillText(title,26,710,350);g.font='24px sans-serif';g.fillText(sub,26,765,340);g.fillText('51短视频 · '+$('#shareModal .code').textContent,26,840,360);g.drawImage(qr,397,660,222,222)
+    };img.src=item.cover
+  }
+  $('#shareCopy').onclick=()=>{closeShareModal();copyText(shareLink)};
+  $('#shareSave').onclick=()=>{try{let a=document.createElement('a');a.href=poster.toDataURL();a.download='51-video.png';a.click();closeShareModal();showToast('已发起保存')}catch{showToast('浏览器限制保存，请截图或复制链接')}};
   $('#wishDetailClose').onclick = () => closeWishDetail();
   $('#wishDetailOk').onclick = () => closeWishDetail();
   $('#wishDetailBoost').onclick = () => {
@@ -5920,7 +5753,7 @@ body.demo-admin #view-gossip-admin { display: block; }
   /* 填写心愿为编辑弹窗：点遮罩不关闭 */
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    closeDownloadModal();
+    if(wfBox.open)return;closeBloggerDrawer();
     closeVideoCommentDrawer();
     closeShareModal();
     closeWishDetail();
@@ -5928,7 +5761,7 @@ body.demo-admin #view-gossip-admin { display: block; }
     closeGossipAdminEditor();
     closeGossipAdminDelete();
     closeDramaDrawer();
-    closePaywall();
+    closeLoginModal();
   });
 
   $$('#demoModeSwitch [data-demo-mode]').forEach(btn => {
@@ -5983,42 +5816,25 @@ body.demo-admin #view-gossip-admin { display: block; }
   $('#loginModalClose').onclick = () => closeLoginModal();
   $('#loginModalCancel').onclick = () => closeLoginModal();
   $('#loginModalSubmit').onclick = () => submitLoginModal();
-  $('#loginModalSwitch').onclick = () => {
-    const toRegister = state.loginMode !== 'register';
-    state.loginMode = toRegister ? 'register' : 'login';
-    $('#loginModalTitle').textContent = toRegister ? '注册正式账号' : '登录正式账号';
-    $('#loginModalSubmit').textContent = toRegister ? '注册' : '登录';
-    $('#loginModalSwitch').textContent = toRegister ? '已有账号？去登录' : '没有账号？去注册';
-    $('#loginModalPass2Lab').classList.toggle('hidden', !toRegister);
-    $('#loginModalPass2').classList.toggle('hidden', !toRegister);
-  };
+  $('#loginModalSwitch').onclick=()=>loginMode(state.loginMode!=='register');
   $('#wishSearch')?.addEventListener('input', () => {
     state.wishQ = $('#wishSearch').value || '';
     state.pages.wishes = 1;
     renderWishes();
   });
-  function sendChat(inputId, listId) {
-    const input = $(inputId);
-    const text = (input.value || '').trim();
-    if (!text) { input.focus(); return; }
-    if (chatLeft() <= 0) {
-      showToast('今日免费次数已用完');
-      openDownloadLanding('dock');
-      return;
+  function paintChat(){
+    for(const list of [$('#chatMsgs'),$('#chatPageMsgs')]){
+      list.innerHTML='<div class="bubble ai">你好，今天过得怎么样？</div>';
+      for(let [who,msg] of profile().chats?.[state.roleId]||[]){let row=document.createElement('div');row.className='bubble '+who;row.textContent=msg;list.append(row)}
+      list.scrollTop=list.scrollHeight
     }
-    profile().chatUsed += 1;
-    const list = $(listId);
-    const mine = document.createElement('div');
-    mine.className = 'bubble me';
-    mine.textContent = text;
-    list.appendChild(mine);
-    const reply = document.createElement('div');
-    reply.className = 'bubble ai';
-    reply.textContent = '收到。想继续聊刚才这件事，还是换个话题？';
-    list.appendChild(reply);
-    input.value = '';
-    list.scrollTop = list.scrollHeight;
-    syncChatQuota();
+  }
+  function sendChat(inputId){
+    let input=$(inputId),text=input.value.trim();if(!text)return input.focus();
+    if(!chatLeft())return panel('今日免费次数已用完','<p>明日 0 点恢复</p>',{'下载 APP 继续聊':triggerDownload});
+    if(failSend){failSend=false;return showToast('回复失败，请稍后重试')}
+    let chats=profile().chats??={};(chats[state.roleId]??=[]).push(['me',text],['ai','收到。想继续聊刚才这件事，还是换个话题？']);
+    profile().chatUsed++;input.value='';persist();paintChat()
   }
   $('#chatSend')?.addEventListener('click', () => sendChat('#chatInput', '#chatMsgs'));
   $('#chatPageSend')?.addEventListener('click', () => sendChat('#chatPageInput', '#chatPageMsgs'));
@@ -6030,12 +5846,1545 @@ body.demo-admin #view-gossip-admin { display: block; }
     }, { passive: true });
   }
 
-  applyLayout(false);
+/*
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+*/
+const qrModules={};
+qrModules['./QRUtil']=function(module,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+
+        switch (maskPattern) {
+
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0;
+        var col = 0;
+
+
+        // LEVEL1
+
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row, col + 1) &&
+                         qrCode.isDark(row, col + 2) &&
+                         qrCode.isDark(row, col + 3) &&
+                         qrCode.isDark(row, col + 4) &&
+                        !qrCode.isDark(row, col + 5) &&
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+qrModules['./QRErrorCorrectLevel']=function(module,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+qrModules['./index']=function(module,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+
+	makeImpl : function(test, maskPattern) {
+
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+
+		for (var row = 0; row < this.moduleCount; row++) {
+
+			this.modules[row] = new Array(this.moduleCount);
+
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+
+		for (var r = -1; r <= 7; r++) {
+
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+
+			for (var c = -1; c <= 7; c++) {
+
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) ||
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) ||
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}
+		}
+	},
+
+	getBestMaskPattern : function() {
+
+		var minLostPoint = 0;
+		var pattern = 0;
+
+		for (var i = 0; i < 8; i++) {
+
+			this.makeImpl(true, i);
+
+			var lostPoint = QRUtil.getLostPoint(this);
+
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+
+		return pattern;
+	},
+
+	createMovieClip : function(target_mc, instance_name, depth) {
+
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+
+			var y = row * cs;
+
+			for (var col = 0; col < this.modules[row].length; col++) {
+
+				var x = col * cs;
+				var dark = this.modules[row][col];
+
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+
+	setupPositionAdjustPattern : function() {
+
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+
+		for (var i = 0; i < pos.length; i++) {
+
+			for (var j = 0; j < pos.length; j++) {
+
+				var row = pos[i];
+				var col = pos[j];
+
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+
+				for (var r = -2; r <= 2; r++) {
+
+					for (var c = -2; c <= 2; c++) {
+
+						if (Math.abs(r) === 2 ||
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+
+	setupTypeNumber : function(test) {
+
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+
+	setupTypeInfo : function(test, maskPattern) {
+
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+
+		// vertical
+		for (var v = 0; v < 15; v++) {
+
+			mod = (!test && ( (bits >> v) & 1) === 1);
+
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+
+			mod = (!test && ( (bits >> h) & 1) === 1);
+
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+
+	},
+
+	mapData : function(data, maskPattern) {
+
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+
+			if (col === 6) col--;
+
+			while (true) {
+
+				for (var c = 0; c < 2; c++) {
+
+					if (this.modules[row][col - c] === null) {
+
+						var dark = false;
+
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+
+						if (mask) {
+							dark = !dark;
+						}
+
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+
+				row += inc;
+
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+
+	var buffer = new QRBitBuffer();
+
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" +
+            buffer.getLengthInBits() +
+            ">" +
+            totalDataCount * 8 +
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+
+		dcdata[r] = new Array(dcCount);
+
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+qrModules['./QR8bitByte']=function(module,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+qrModules['./QRRSBlock']=function(module,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+
+	// 7
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+
+	// 10
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+
+	var list = [];
+
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );
+		}
+	}
+
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+qrModules['./QRMath']=function(module,require){
+var QRMath = {
+
+	glog : function(n) {
+
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+
+		return QRMath.LOG_TABLE[n];
+	},
+
+	gexp : function(n) {
+
+		while (n < 0) {
+			n += 255;
+		}
+
+		while (n >= 256) {
+			n -= 255;
+		}
+
+		return QRMath.EXP_TABLE[n];
+	},
+
+	EXP_TABLE : new Array(256),
+
+	LOG_TABLE : new Array(256)
+
+};
+
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+qrModules['./QRPolynomial']=function(module,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+
+	getLength : function() {
+		return this.num.length;
+	},
+
+	multiply : function(e) {
+
+		var num = new Array(this.getLength() + e.getLength() - 1);
+
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+
+		return new QRPolynomial(num, 0);
+	},
+
+	mod : function(e) {
+
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+
+		var num = new Array(this.getLength() );
+
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+qrModules['./QRMode']=function(module,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+qrModules['./QRBitBuffer']=function(module,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+
+	getLengthInBits : function() {
+		return this.length;
+	},
+
+	putBit : function(bit) {
+
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+qrModules['./QRMaskPattern']=function(module,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+function qrRequire(k){const m={};qrModules[k](m,qrRequire);return m.exports}const QR=qrRequire('./index');
+  function cover(i){return 'assets/feed/'+['beauty-portrait-1','beauty-portrait-2','beauty-portrait-3','fitness-portrait','outdoor-portrait','city-landscape','desk-landscape','food-portrait','cat-portrait'][i%9]+'.jpg'}
+  videos.forEach((v,i)=>Object.assign(v,{original:[0,3,6,9].includes(i%10),pay:['free','free','free','coin','free','coin','free','vip','free','vip'][i%10],cover:cover(i),plays:10203+i*148,like:312+i*9,fav:75+i,desc:v.title}));
+  dramas.forEach((d,i)=>{d.total=i===0?24:i===1?8:parseInt(d.tags.split('·')[1]);d.tags=d.theme+' · '+d.total+'集';d.mixed=i===0;d.cover=cover(i+2)});
+  wishes.forEach((w,i)=>{
+    w.idx=Math.floor(i/3);w.author=['小满','可可','阿城','林澈','阿川','柚子','南川','陆陆'][w.idx%8];
+    if(w.idx===0){w.title='希望推出一部职场成长题材的AI短剧';w.desc='从新人到团队负责人，人物成长清晰、剧情紧凑。'}
+    if(w.idx===1){w.title='想看《星河之约》后续番外';w.desc='想补充主角团婚后的温暖日常故事。'}
+    if(w.status==='making'){w.title=['AI博主校园主题视频正在制作','古风逆袭题材短剧进入拍摄阶段','城市夜景舞蹈视频进入剪辑阶段'][w.idx%3];w.desc=['已完成策划，正在制作内容。','角色方案已确定，持续推进中。','正在剪辑，敬请期待。'][w.idx%3]}
+    if(w.status==='done')w.play=w.idx===5?null:w.idx%2?{kind:'video',id:videos[w.idx].id}:{kind:'drama',id:dramas[w.idx].id};
+    w.support=({ing:253,done:538,making:326})[w.status]-w.idx*5;
+  });
+  if(db.articles)gossipArticles.splice(0,gossipArticles.length,...db.articles);wishes.unshift(...db.custom);wishes.forEach(w=>w.support=db.support?.[w.id]??w.support);wishes.sort((a,b)=>b.support-a.support);gossipArticles.forEach(a=>a.views=db.views[a.id]??a.views);
+  $('#loginModalSub').insertAdjacentHTML('afterend','<button class="chip" id="helpMe">联系客服</button>');
+  $('#helpMe').onclick=()=>panel('联系客服','<p>请提供账号编号或个人邀请码，供客服核验。</p><small>官方客服入口预览</small>');
+  document.addEventListener('click',e=>{
+    if(e.target.closest('#reloadList')){feedCase='';applyFeedContent()}
+    if(!db.who&&e.target.closest('[data-act="like"],[data-act="fav"],.follow-lab,#bloggerFollow,[data-search-follow],.wish-boost,#wishDetailBoost,#wishFab,#videoCommentSend,#dramaCommentSend,#chatSend,#chatPageSend')){
+      e.preventDefault();e.stopImmediatePropagation();closeWishDetail();closeBloggerDrawer();closeVideoCommentDrawer();openLoginModal()
+    }
+  },true);
+  window.addEventListener('storage',e=>{if(e.key!==storeKey||!e.newValue)return;const prev=db.who;db=JSON.parse(e.newValue);if(prev!==db.who)location.reload();else{setAuthUI();if(state.route==='me')renderMe()}});
+  $('#lab').addEventListener('toggle',()=>{if($('#lab').open)floatQR.hidden=true});
+  $('#casePick').onchange=e=>{
+    let k=e.target.value;e.target.value='';$('#lab').open=false;
+    if(k==='reset'){db=fresh();try{localStorage.removeItem(storeKey)}catch{}location.replace(location.href.split('#')[0]);location.reload();return}
+    if(k==='guest'){delete db.names['83921'];return switchUser('83921')}
+    if(k==='lost'||k==='B')return switchUser(k==='B'?'1024':'');
+    if(k==='serviceOff'){serviceOff=true;return showToast('下次官方入口未配置')}
+    if(k==='blocked'){blocked=true;return showToast('下次下载模拟受阻')}
+    if(k==='offline'){failSend=true;return showToast('下次聊天或评论模拟失败')}
+    if(k==='last'){chatLeft();profile().chatUsed=9;persist();openChat(state.roleId);return}
+    feedCase=k;state.feedTab='rec';show('feed');
+    if(k==='fail')panel('加载失败','<p>已保留当前观看位置</p>',{'点击重试':()=>applyFeedContent()})
+  };
+  $('#btnLayout').addEventListener('click',()=>{$('#lab').open=false;requestAnimationFrame(()=>{if(state.route==='feed')applyFeedContent();if(state.route==='video')renderVideoSwipe()})});
+  $('#wishGrid').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('.wfWish'))e.target.click()};
+  const narrow=matchMedia('(max-width:768px)');
+  narrow.addEventListener('change',e=>{if(!document.body.classList.contains('demo-admin'))applyLayout(e.matches)});
+  $('#dramaDetail .expand').onclick=e=>{
+    let on=$('#dramaIntro').classList.toggle('unfold');
+    e.target.textContent=on?'收起':'展开';
+    $('#dramaIntro').textContent=on?dramaPlayBlurbs.join(' '):dramaPlayBlurbs[0]
+  };
+  function initialRoute(){
+    const [,route,id,ep]=location.hash.split('?')[0].split('/');
+    if(route==='gossip-article'&&id){state.articleId=id;show(route,{backTo:'gossip'})}
+    else if(route==='video'&&videos.some(v=>v.id===id))openVideo(id,'feed');
+    else if(route==='drama-play'&&dramas.some(d=>d.id===id)){openDrama(id,'drama');selectDramaEp(+ep||1)}
+    else if(['drama','gossip','wishes','me','companion'].includes(route))show(route);
+    else {show('feed');if(route==='install')phoneDownload('自动')}
+  }
+  document.body.append($('#wishFab'));feedEvents();paintChat();
+
+  applyLayout(innerWidth<=768);
   fillHome();
   setAuthUI();
   syncMeStats();
   syncChatQuota();
-  show('feed');
+  initialRoute();
 })();
 </script>
 </body>
